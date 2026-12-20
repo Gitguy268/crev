@@ -17,6 +17,8 @@ def bundle(config, stop_s, parent=None, pause=None):
     files = [f"src/train/{name}.py" for name in ("model","objective","validation","fit")]
     if "split" in config:
         files += ["src/train/predict.py","scripts/calibrate.py","src/train/score.py"]
+        if "baseline" in config:
+            files.append("src/train/baseline.py")
     for path in files:
         lines = (ROOT / path).read_text().splitlines()
         parts.append("\n".join(line for line in lines if not line.startswith(("from train.","from calibrate import"))))
@@ -47,7 +49,11 @@ def submit(name, launch):
             parent = dict(step=data["step"], sha256=data["checkpoint"], ref=ref)
             path = ROOT / p["student"]["checkpoint"]
             assert hashlib.sha256(path.read_bytes()).hexdigest() == parent["sha256"]
-    if launch and "split" in config:
+    if "baseline" in config:
+        assert config["baseline"] in ("0.8B","2B") and config["split"] == "test"
+        if launch:
+            assert p["student"].get("test") == "COMPLETE"
+    elif launch and "split" in config:
         assert p["student"]["training"] == "COMPLETE" and p["student"]["resume"] == "PASS"
         best = p["student"]["best"]
         digest = hashlib.sha256((ROOT / best).read_bytes()).hexdigest()
@@ -74,7 +80,7 @@ def submit(name, launch):
     if "split" in config:
         assert config["split"] in ("calibration","validation","test")
         metadata["dataset_sources"] = ["lucasvandeweerd/veldiq-" + config["split"] + "-v1"]
-        if config["split"] == "test" and launch:
+        if config["split"] == "test" and launch and "baseline" not in config:
             assert p["student"].get("calibration") == "COMPLETE"
             assert p["metrics"][p["student"]["calibration_ref"]]["parent"] == parent
     elif not config["sanity"] and not recipe.get("pause"):
@@ -117,7 +123,7 @@ def submit(name, launch):
     p["active_kaggle_runs"].append(ref)
     p["kaggle_runs"][ref] = "SUBMITTED"
     p["student"]["dataset"] = dataset
-    key = config.get("split") or ("overfit" if config["sanity"] else "training")
+    key = config.get("baseline") or config.get("split") or ("overfit" if config["sanity"] else "training")
     p["student"][key] = "SUBMITTED"
     write("state/quota_ledger.json",ledger)
     record(p, ["state/quota_ledger.json",f"configs/{name}.json",f"state/{name}/student.py"])

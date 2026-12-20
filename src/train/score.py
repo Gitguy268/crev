@@ -23,18 +23,28 @@ def score(config, start, versions, devices, stop_s, parent):
     split = config["split"]
     rows, media = read_inputs(root, config["manifest"], split)
     assert len(rows) == config["groups"]
-    file, = root.rglob("best.pt")
-    assert hashlib.sha256(file.read_bytes()).hexdigest() == parent["sha256"]
-    head = DecisionHead()
-    head.load_state_dict(torch.load(file, map_location="cpu", weights_only=True))
-    head.eval().cuda()
-    tokenfile = hf_hub_download(BASE, "tokenizer.json", revision=REVISION)
-    assert hashlib.sha256(Path(tokenfile).read_bytes()).hexdigest() == config["vocab_sha256"]
-    tokenizer = Tokenizer.from_file(tokenfile)
-    backbone = SmolVLMModel.from_pretrained(BASE,revision=REVISION,dtype=torch.float16,
-        trust_remote_code=False,use_safetensors=True,attn_implementation="sdpa").eval().cuda()
-    total = sum(p.numel() for m in (backbone,head) for p in m.parameters())
-    assert total == 460994498
+    if "baseline" in config:
+        rows = comparison_panel(rows)
+        assert len(rows) == config["panel"]
+        baseline = Baseline(config["baseline"])
+        total = sum(p.numel() for p in baseline.model.parameters())
+        def predict(row):
+            return baseline.predict(row,media)
+    else:
+        file, = root.rglob("best.pt")
+        assert hashlib.sha256(file.read_bytes()).hexdigest() == parent["sha256"]
+        head = DecisionHead()
+        head.load_state_dict(torch.load(file, map_location="cpu", weights_only=True))
+        head.eval().cuda()
+        tokenfile = hf_hub_download(BASE, "tokenizer.json", revision=REVISION)
+        assert hashlib.sha256(Path(tokenfile).read_bytes()).hexdigest() == config["vocab_sha256"]
+        tokenizer = Tokenizer.from_file(tokenfile)
+        backbone = SmolVLMModel.from_pretrained(BASE,revision=REVISION,dtype=torch.float16,
+            trust_remote_code=False,use_safetensors=True,attn_implementation="sdpa").eval().cuda()
+        total = sum(p.numel() for m in (backbone,head) for p in m.parameters())
+        assert total == 460994498
+        def predict(row):
+            return predict_case(backbone,tokenizer,head,row,media)
     counts, files = Counter(), {}
     report = dict(versions=versions,devices=devices,parameters=total,split=split,parent=parent,
                   manifest=config["manifest"],counts=counts,files=files)
@@ -49,10 +59,10 @@ def score(config, start, versions, devices, stop_s, parent):
             commit(offset)
             return
         path = Path(f"{split}-{offset:06d}.jsonl.gz")
-        end = min(offset+250,len(rows))
+        end = min(offset+config.get("shard",250),len(rows))
         with gzip.open(path,"wt",encoding="utf-8",compresslevel=2) as f:
             for row in rows[offset:end]:
-                for r in predict_case(backbone,tokenizer,head,row,media):
+                for r in predict(row):
                     counts[r["variant"]] += 1
                     f.write(json.dumps(r,separators=(",",":"),allow_nan=False)+"\n")
         files[path.name] = hashlib.sha256(path.read_bytes()).hexdigest()

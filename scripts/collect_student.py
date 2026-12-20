@@ -32,14 +32,19 @@ def collect_scores(p, ledger, job, ref, config, name, v):
     data = read(report)
     assert data["devices"] == ["Tesla T4","Tesla T4"] and data["versions"] == config["versions"]
     assert data["split"] == split and data["manifest"] == config["manifest"]
-    assert data["parent"]["sha256"] == p["artifacts"][p["student"]["best"]]["sha256"]
-    assert 0 < data["seconds"] < job["limit_s"] and data["parameters"] == 460994498
+    assert 0 < data["seconds"] < job["limit_s"]
+    if "baseline" not in config:
+        assert data["parent"]["sha256"] == p["artifacts"][p["student"]["best"]]["sha256"]
+        assert data["parameters"] == 460994498
+    else:
+        assert data["parameters"] > 0 and not data["parent"]
     counts = Counter()
     paths, calibration = [report], []
     offset = config.get("offset",0)
     end = data["completed_groups"]
-    assert offset < end <= config["groups"]
-    assert sorted(data["files"]) == [f"{split}-{i:06d}.jsonl.gz" for i in range(offset,end,250)]
+    groups = config.get("panel",config["groups"])
+    assert offset < end <= groups
+    assert sorted(data["files"]) == [f"{split}-{i:06d}.jsonl.gz" for i in range(offset,end,config.get("shard",250))]
     for filename,digest in sorted(data["files"].items()):
         path = folder / filename
         if not (ROOT / path).exists():
@@ -55,7 +60,7 @@ def collect_scores(p, ledger, job, ref, config, name, v):
                 if split == "calibration":
                     calibration.append(r)
     assert counts == data["counts"]
-    complete = not offset and end == config["groups"]
+    complete = not offset and end == groups
     if complete:
         assert counts["clean"] == config["clean"]
         if split == "calibration":
@@ -66,11 +71,12 @@ def collect_scores(p, ledger, job, ref, config, name, v):
                     assert math.isclose(value,data["calibrator"]["parameters"][k][field],rel_tol=1e-7)
             write(folder/"temperatures.json", data["calibrator"])
             paths.append(folder/"temperatures.json")
-        if split == "test":
+        if split == "test" and "baseline" not in config:
             for k in ("reverse","shuffle1","shuffle2"):
                 assert counts[k] == 39060
             for k in ("text_attack","image_attack","nonsense"):
                 assert counts[k] == 2880
+    split = config.get("baseline",split)
     p["student"][split] = "COMPLETE" if complete else "PARTIAL"
     p["student"][split+"_ref"] = ref
     p["metrics"][ref] = data
@@ -104,7 +110,7 @@ def collect():
     if ledger["account"][0]["refreshAt"] == ledger["last_account_check"][0]["refreshAt"]:
         ledger["observed_account_delta_h"] = round(after-before, 3)
     write("state/quota_ledger.json", ledger)
-    key = config.get("split") or ("overfit" if config["sanity"] else "training")
+    key = config.get("baseline") or config.get("split") or ("overfit" if config["sanity"] else "training")
     p["kaggle_runs"][ref] = status
     p["student"][key] = status if status != "COMPLETE" else "VERIFYING"
     record(p, ["state/quota_ledger.json"])

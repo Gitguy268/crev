@@ -1,0 +1,19 @@
+# Held-out scoring protocol
+
+All comparisons use source IDs selected independently of predictions. Run tests/check_panel.py and tests/check_stress.py with PYTHONPATH=src:scripts. The private validation fixture has 851 groups. The separate calibration set has 1964 groups and 3164 decisions. The full test set has 40300 groups with 50286 clean decisions. Ten non-English languages are represented separately.
+
+Use scripts/submit_student.py with a config stem and the --launch flag. Collect each exact version with scripts/collect_student.py before the next submission. The 0.5B sequence after training is calibration-05b, test-05b, openjev-08b, openjev-2b. Each export must use the chosen EMA and the same temperatures. An interrupted or partial prediction file does not establish a result.
+
+Temperature is fit by minimizing negative log likelihood over inverse temperatures in [0.05,20] for each primitive. A second temperature calibrates the log odds of the highest probability against observed top-label correctness for choice and score. Do not select candidates using test ECE. Report deterioration even when the calibration objective improved.
+
+Score calibration on 15 equal-width bins. Binary ECE and Brier use positive-class probability. Multiclass ECE uses maximum probability versus correctness. Multiclass Brier sums squared class errors. Report confidence reliability separately. NLL clips probability below 1e-30. AUROC uses exact tie credit for binary positive labels and pooled one-vs-rest candidate scores for variable sets. Macro F1 averages observed or predicted labels, which can be sparse for procedural digit codes. Report undefined AUROC as null. Score MAE uses the expected level. Grounding metrics exclude absent targets from localization while scoring both conditions for presence.
+
+## Stress tests
+
+Use the original, reversed and two seeded shuffled orders for all 39060 test choice decisions. Repeated permutations are unavoidable for two labels. Compare probabilities by label. The 480 procedural groups also receive an instruction in the state, a rendered image with an incorrect but valid decoy and a nonsense state. Each adds 2880 decisions per condition. A positive accuracy drop means performance deteriorated. These tests are narrow probes, not a security guarantee.
+
+## Matched panel
+
+The [pinned repository tree](https://huggingface.co/AlexWortega/openjev/tree/a20448012c213128955ca0c693e7c943865cab77) has 0.8B v2s-long and 2B v5. The v5 card mentions a missing 0.8B folder. The 2B training panel lists benchmark test examples, including MMLU and ARC. None of the twelve named panel sources are used here. Upstream pretraining overlap remains unknown. Prior OpenJev evaluation on FinCalc rules out calling it an unseen task for that developer.
+
+Compare on the same 6886 groups including every test scene, route, Roboarm window, FinCalc record and moderation case plus a seeded sample of 100 iMet images and 20 MASSIVE texts per language. This yields 15912 clean non-box decisions. Veldiq also has a separate full-set report. Exclude box from matched comparisons. FinCalc uses the native three-way NLI classifier and no artificial reordering of those class weights. For other tasks normalize entailment probabilities over independently formatted hypotheses. The visual adaptation uses the matching pinned Qwen processor with a 1024-pixel thumbnail and inputs in chronological order. It is an evaluation adapter, not an upstream published score. The comparison models have no decision-specific retraining in this project.
