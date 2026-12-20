@@ -1,0 +1,50 @@
+{
+  "HuggingFaceTB/SmolVLM2-500M-Video-Instruct": {
+    "sha256": "5ece781dc8d2b2f3e2f289ca0ae50b17cfc27dd27bfe7971bb8241e0b964331a",
+    "tokens": {
+      "en": 8,
+      "es": 16,
+      "fr": 12,
+      "de": 8,
+      "nl": 8,
+      "it": 12,
+      "pt": 13,
+      "pl": 20,
+      "zh": 19,
+      "ja": 28,
+      "ko": 32
+    }
+  },
+  "Qwen/Qwen3.5-0.8B": {
+    "sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+    "tokens": {
+      "en": 8,
+      "es": 10,
+      "fr": 8,
+      "de": 7,
+      "nl": 8,
+      "it": 7,
+      "pt": 7,
+      "pl": 13,
+      "zh": 6,
+      "ja": 8,
+      "ko": 8
+    }
+  },
+  "Qwen/Qwen3.5-2B": {
+    "sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+    "tokens": {
+      "en": 8,
+      "es": 10,
+      "fr": 8,
+      "de": 7,
+      "nl": 8,
+      "it": 7,
+      "pt": 7,
+      "pl": 13,
+      "zh": 6,
+      "ja": 8,
+      "ko": 8
+    }
+  }
+}

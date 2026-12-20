@@ -1,0 +1,162 @@
+[
+  {
+    "name": "HuggingFaceTB/SmolVLM2-500M-Video-Instruct",
+    "url": "https://huggingface.co/HuggingFaceTB/SmolVLM2-500M-Video-Instruct/tree/4cde9d208e19519c36917aa170fffc7e381aa0ad",
+    "revision": "4cde9d208e19519c36917aa170fffc7e381aa0ad",
+    "spdx": "Apache-2.0",
+    "role": "base",
+    "evidence": "Publisher card explicitly releases the complete SigLIP + SmolLM2 checkpoint under Apache 2.0."
+  },
+  {
+    "name": "Qwen/Qwen3.5-0.8B",
+    "url": "https://huggingface.co/Qwen/Qwen3.5-0.8B/tree/2fc06364715b967f1860aea9cf38778875588b17",
+    "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+    "spdx": "Apache-2.0",
+    "role": "base",
+    "evidence": "Publisher metadata and LICENSE, complete VLM including tokenizer."
+  },
+  {
+    "name": "Qwen/Qwen3.5-2B",
+    "url": "https://huggingface.co/Qwen/Qwen3.5-2B/tree/15852e8c16360a2fea060d615a32b45270f8a8fc",
+    "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+    "spdx": "Apache-2.0",
+    "role": "base",
+    "evidence": "Publisher metadata and LICENSE, complete VLM including tokenizer."
+  },
+  {
+    "name": "Qwen/Qwen3.5-4B",
+    "url": "https://huggingface.co/Qwen/Qwen3.5-4B/tree/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "spdx": "Apache-2.0",
+    "role": "teacher",
+    "evidence": "Publisher metadata and LICENSE. Local inference on free Kaggle accelerators only."
+  },
+  {
+    "name": "AlexWortega/openjev",
+    "url": "https://huggingface.co/AlexWortega/openjev/tree/a20448012c213128955ca0c693e7c943865cab77",
+    "revision": "a20448012c213128955ca0c693e7c943865cab77",
+    "spdx": "MIT",
+    "role": "eval",
+    "evidence": "Publisher card and metadata, v5 0.8B and 2B only. Retain Apache base notices. Exclude openjev/openjev."
+  },
+  {
+    "name": "datasets/anespo28/fincalc-nli",
+    "url": "https://huggingface.co/datasets/anespo28/fincalc-nli/tree/498b53ab487ece83d38a2ab95ac601b959d319a0",
+    "revision": "498b53ab487ece83d38a2ab95ac601b959d319a0",
+    "spdx": "MIT",
+    "role": "eval",
+    "evidence": "Tony Esposito, synthetic computed labels. Test only. Prior OpenJev evaluation disclosed."
+  },
+  {
+    "name": "datasets/AmazonScience/massive",
+    "url": "https://huggingface.co/datasets/AmazonScience/massive/tree/ff6bd8e4b27c3543e4f8fe2108f32bb95a6f8740",
+    "revision": "ff6bd8e4b27c3543e4f8fe2108f32bb95a6f8740",
+    "spdx": "CC-BY-4.0",
+    "role": "train/eval",
+    "evidence": "MASSIVE, copyright Amazon.com Inc. or its affiliates. Raw data only. Convert utterances to intent decisions, preserve official splits and source IDs, credit and link under CC BY 4.0."
+  },
+  {
+    "name": "datasets/timm/imet-open-access",
+    "url": "https://huggingface.co/datasets/timm/imet-open-access/tree/9e3ebbf5c1165343e0521641ad950b06aca839f5",
+    "revision": "9e3ebbf5c1165343e0521641ad950b06aca839f5",
+    "spdx": "CC0-1.0",
+    "role": "train/eval",
+    "evidence": "Card covers both derived labels and original Met Open Access images. Public domain dedication permits commercial reuse. Keep object URLs."
+  },
+  {
+    "name": "qvac/VisionPsy-Nano-460M",
+    "url": "https://huggingface.co/qvac/VisionPsy-Nano-460M/tree/a779cb695f7627c36ded60a82a8c3cc73f03fa24",
+    "revision": "a779cb695f7627c36ded60a82a8c3cc73f03fa24",
+    "spdx": "Apache-2.0",
+    "role": "comparison",
+    "evidence": "Card and LICENSE. Configuration only, no remote code."
+  },
+  {
+    "name": "python",
+    "url": "https://github.com/python/cpython",
+    "revision": "3.15.3",
+    "spdx": "PSF-2.0",
+    "role": "runtime",
+    "evidence": "Installed metadata or upstream license. External dependency only. Commercial use permitted with notices retained. No binaries vendored."
+  },
+  {
+    "name": "torch",
+    "url": "https://github.com/pytorch/pytorch",
+    "revision": "2.15.0",
+    "spdx": "BSD-3-Clause",
+    "role": "runtime",
+    "evidence": "Installed metadata or upstream license. External dependency only. Commercial use permitted with notices retained. No binaries vendored."
+  },
+  {
+    "name": "tokenizers",
+    "url": "https://github.com/huggingface/tokenizers",
+    "revision": "0.23.3",
+    "spdx": "Apache-2.0",
+    "role": "runtime",
+    "evidence": "Installed metadata or upstream license. External dependency only. Commercial use permitted with notices retained. No binaries vendored."
+  },
+  {
+    "name": "transformers",
+    "url": "https://github.com/huggingface/transformers",
+    "revision": "5.27.0",
+    "spdx": "Apache-2.0",
+    "role": "runtime",
+    "evidence": "Installed metadata or upstream license. External dependency only. Commercial use permitted with notices retained. No binaries vendored."
+  },
+  {
+    "name": "safetensors",
+    "url": "https://github.com/safetensors/safetensors",
+    "revision": "0.8.0",
+    "spdx": "Apache-2.0",
+    "role": "runtime",
+    "evidence": "Installed metadata or upstream license. External dependency only. Commercial use permitted with notices retained. No binaries vendored."
+  },
+  {
+    "name": "huggingface_hub",
+    "url": "https://github.com/huggingface/huggingface_hub",
+    "revision": "2.7.0",
+    "spdx": "Apache-2.0",
+    "role": "runtime",
+    "evidence": "Installed metadata or upstream license. External dependency only. Commercial use permitted with notices retained. No binaries vendored."
+  },
+  {
+    "name": "numpy",
+    "url": "https://github.com/numpy/numpy",
+    "revision": "2.5.5",
+    "spdx": "BSD-3-Clause",
+    "role": "runtime",
+    "evidence": "Installed metadata or upstream license. External dependency only. Commercial use permitted with notices retained. No binaries vendored."
+  },
+  {
+    "name": "Pillow",
+    "url": "https://github.com/python-pillow/Pillow",
+    "revision": "13.0.0",
+    "spdx": "MIT-CMU",
+    "role": "runtime",
+    "evidence": "Installed metadata or upstream license. External dependency only. Commercial use permitted with notices retained. No binaries vendored."
+  },
+  {
+    "name": "pyarrow",
+    "url": "https://github.com/apache/arrow",
+    "revision": "26.0.1",
+    "spdx": "Apache-2.0",
+    "role": "runtime",
+    "evidence": "Installed metadata or upstream license. External dependency only. Commercial use permitted with notices retained. No binaries vendored."
+  },
+  {
+    "name": "MASSIVE 1.0",
+    "url": "https://amazon-massive-nlu-dataset.s3.amazonaws.com/amazon-massive-dataset-1.0.tar.gz",
+    "revision": "1.0",
+    "spdx": "CC-BY-4.0",
+    "role": "train/eval",
+    "evidence": "Original Amazon archive. Publisher NOTICE github.com/alexa/massive at f966f21846043aabef9b0f974fa7970027f43738. Text only, no SLURP audio."
+  },
+  {
+    "name": "SLURP text",
+    "url": "https://github.com/pswietojanski/slurp/blob/8eb16545762be97ace75334109d73824217311f1/LICENSE.txt",
+    "revision": "8eb16545762be97ace75334109d73824217311f1",
+    "spdx": "CC-BY-4.0",
+    "role": "upstream raw text",
+    "evidence": "Bastianelli et al., SLURP (2020). Text rights checked separately, localized by Amazon. Never use the audio."
+  }
+]

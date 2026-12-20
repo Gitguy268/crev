@@ -1,0 +1,32 @@
+# License audit
+
+Reviewed 2026-12-20. Scope covers direct inputs, including each whole VLM, and the indicated local tools. Approval is revision specific. Upstream pretraining corpora were not acquired or independently audited. Recheck new versions and Kaggle images before use. Preserve copyright, license and NOTICE files with derivatives. No upstream code is vendored.
+
+* [HuggingFaceTB/SmolVLM2-500M-Video-Instruct](https://huggingface.co/HuggingFaceTB/SmolVLM2-500M-Video-Instruct/tree/4cde9d208e19519c36917aa170fffc7e381aa0ad) 4cde9d208e19519c36917aa170fffc7e381aa0ad · base · Apache-2.0. Publisher card explicitly releases the complete SigLIP + SmolLM2 checkpoint under Apache 2.0.
+* [Qwen/Qwen3.5-0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B/tree/2fc06364715b967f1860aea9cf38778875588b17) 2fc06364715b967f1860aea9cf38778875588b17 · base · Apache-2.0. Publisher metadata and LICENSE, complete VLM including tokenizer.
+* [Qwen/Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B/tree/15852e8c16360a2fea060d615a32b45270f8a8fc) 15852e8c16360a2fea060d615a32b45270f8a8fc · base · Apache-2.0. Publisher metadata and LICENSE, complete VLM including tokenizer.
+* [Qwen/Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B/tree/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a) 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a · teacher · Apache-2.0. Publisher metadata and LICENSE. Local inference on free Kaggle accelerators only.
+* [AlexWortega/openjev](https://huggingface.co/AlexWortega/openjev/tree/a20448012c213128955ca0c693e7c943865cab77) a20448012c213128955ca0c693e7c943865cab77 · eval · MIT. Publisher card and metadata, v5 0.8B and 2B only. Retain Apache base notices. Exclude openjev/openjev.
+* [datasets/anespo28/fincalc-nli](https://huggingface.co/datasets/anespo28/fincalc-nli/tree/498b53ab487ece83d38a2ab95ac601b959d319a0) 498b53ab487ece83d38a2ab95ac601b959d319a0 · eval · MIT. Tony Esposito, synthetic computed labels. Test only. Prior OpenJev evaluation disclosed.
+* [datasets/AmazonScience/massive](https://huggingface.co/datasets/AmazonScience/massive/tree/ff6bd8e4b27c3543e4f8fe2108f32bb95a6f8740) ff6bd8e4b27c3543e4f8fe2108f32bb95a6f8740 · train/eval · CC-BY-4.0. MASSIVE, copyright Amazon.com Inc. or its affiliates. Raw data only. Convert utterances to intent decisions, preserve official splits and source IDs, credit and link under CC BY 4.0.
+* [datasets/timm/imet-open-access](https://huggingface.co/datasets/timm/imet-open-access/tree/9e3ebbf5c1165343e0521641ad950b06aca839f5) 9e3ebbf5c1165343e0521641ad950b06aca839f5 · train/eval · CC0-1.0. Card covers both derived labels and original Met Open Access images. Public domain dedication permits commercial reuse. Keep object URLs.
+* [qvac/VisionPsy-Nano-460M](https://huggingface.co/qvac/VisionPsy-Nano-460M/tree/a779cb695f7627c36ded60a82a8c3cc73f03fa24) a779cb695f7627c36ded60a82a8c3cc73f03fa24 · comparison · Apache-2.0. Card and LICENSE. Configuration only, no remote code.
+* [python](https://github.com/python/cpython) 3.15.3 · runtime · PSF-2.0. Installed metadata or upstream license. External dependency only. Commercial use permitted with notices retained. No binaries vendored.
+* [torch](https://github.com/pytorch/pytorch) 2.15.0 · runtime · BSD-3-Clause. Installed metadata or upstream license. External dependency only. Commercial use permitted with notices retained. No binaries vendored.
+* [tokenizers](https://github.com/huggingface/tokenizers) 0.23.3 · runtime · Apache-2.0. Installed metadata or upstream license. External dependency only. Commercial use permitted with notices retained. No binaries vendored.
+* [transformers](https://github.com/huggingface/transformers) 5.27.0 · runtime · Apache-2.0. Installed metadata or upstream license. External dependency only. Commercial use permitted with notices retained. No binaries vendored.
+* [safetensors](https://github.com/safetensors/safetensors) 0.8.0 · runtime · Apache-2.0. Installed metadata or upstream license. External dependency only. Commercial use permitted with notices retained. No binaries vendored.
+* [huggingface_hub](https://github.com/huggingface/huggingface_hub) 2.7.0 · runtime · Apache-2.0. Installed metadata or upstream license. External dependency only. Commercial use permitted with notices retained. No binaries vendored.
+* [numpy](https://github.com/numpy/numpy) 2.5.5 · runtime · BSD-3-Clause. Installed metadata or upstream license. External dependency only. Commercial use permitted with notices retained. No binaries vendored.
+* [Pillow](https://github.com/python-pillow/Pillow) 13.0.0 · runtime · MIT-CMU. Installed metadata or upstream license. External dependency only. Commercial use permitted with notices retained. No binaries vendored.
+* [pyarrow](https://github.com/apache/arrow) 26.0.1 · runtime · Apache-2.0. Installed metadata or upstream license. External dependency only. Commercial use permitted with notices retained. No binaries vendored.
+* [MASSIVE 1.0](https://amazon-massive-nlu-dataset.s3.amazonaws.com/amazon-massive-dataset-1.0.tar.gz) 1.0 · train/eval · CC-BY-4.0. Original Amazon archive. Publisher NOTICE github.com/alexa/massive at f966f21846043aabef9b0f974fa7970027f43738. Text only, no SLURP audio.
+* [SLURP text](https://github.com/pswietojanski/slurp/blob/8eb16545762be97ace75334109d73824217311f1/LICENSE.txt) 8eb16545762be97ace75334109d73824217311f1 · upstream raw text · CC-BY-4.0. Bastianelli et al., SLURP (2020). Text rights checked separately, localized by Amazon. Never use the audio.
+
+MASSIVE attribution applies to raw data only under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Do not relicense examples. Credit The Metropolitan Museum of Art, Open Access for iMet. No dataset redistribution planned. MIT-CMU, PSF and BSD allow commercial use with notice retention. PyTorch and NumPy distributions include additional permissive components. Use external installations and preserve their bundled terms. Export runtimes require separate review before acquisition.
+
+## Exclusions
+
+* [AI2 GUI data](https://huggingface.co/datasets/allenai/MolmoPoint-GUISyn/tree/24bb3e990bb1e48796d80ade9dbc858dda695e75) has conflicting Apache metadata and ODC-BY terms in the card, plus third party terms.
+* [Decision Index](https://huggingface.co/spaces/multimodalart/jev-decision-index/tree/bc93d1d519daa7151ea620382197a748a0c63481) lacks a blanket license for benchmark redistribution. Review individual task sources. No leaderboard assets copied.
+* No LFM weights, CC BY-NC OpenJev fork, unlicensed scripts or benchmark test rows in training.

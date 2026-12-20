@@ -1,0 +1,18 @@
+Veldiq
+Copyright 2026 Lucas Van De Weerd
+
+The input registry and license audit list external checkpoints and tools.
+No upstream model or dataset files are bundled here.
+
+MASSIVE, Copyright Amazon.com Inc. or its affiliates.
+https://github.com/alexa/massive
+Derived from SLURP text, Bastianelli et al. (2020).
+https://github.com/pswietojanski/slurp
+Text under https://creativecommons.org/licenses/by/4.0/
+Planned changes include selecting languages and mapping intent annotations to decision labels.
+
+iMet Open Access, The Metropolitan Museum of Art, Open Access.
+https://huggingface.co/datasets/timm/imet-open-access (CC0 1.0)
+
+FinCalc-NLI by Tony Esposito, MIT.
+https://huggingface.co/datasets/anespo28/fincalc-nli

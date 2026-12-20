@@ -1,0 +1,30 @@
+{
+  "HuggingFaceTB/SmolVLM2-500M-Video-Instruct": {
+    "parts": {
+      "vision_model": 86433024,
+      "connector": 11796480,
+      "text_model": 361944000
+    },
+    "backbone": 460173504,
+    "proposed_head": 820994,
+    "projected_total": 460994498
+  },
+  "Qwen/Qwen3.5-0.8B": {
+    "parts": {
+      "visual": 100592896,
+      "language_model": 752393024
+    },
+    "backbone": 852985920,
+    "proposed_head": 853762,
+    "projected_total": 853839682
+  },
+  "Qwen/Qwen3.5-2B": {
+    "parts": {
+      "visual": 331416576,
+      "language_model": 1881825088
+    },
+    "backbone": 2213241664,
+    "proposed_head": 1378050,
+    "projected_total": 2214619714
+  }
+}
