@@ -59,3 +59,9 @@ Kaggle private T4 spike version 1 completed on 2026-12-20. PyTorch 2.11.0+cu130 
 | 5 | 115.417 | 116.227 | 8.641 | 1063537152 |
 
 This is a warm synthetic backbone test only. The numbers exclude image preprocessing, decision heads and any server costs.
+
+## Numeric region experiment
+
+The first 0.5B fit localized numeric controls poorly. The next experiment adds a 1,315,456-parameter spatial branch and 9,905-parameter query module, a projected total of 462,319,859 before calibration. A convolutional grid predicts objectness and geometry. Parallel sampling of the twelve highest local peaks supplies a highlight score and six simultaneous decimal character distributions per proposal. All positions are computed directly. No generated tokens or sequential crop requests are involved. Check grid sampling, peak selection and reductions on each native target.
+
+Use the original 4000 training scenes with all numeric controls annotated, plus 1200 additional deterministic layouts with one to six digits. The region validation pack contains the original 240 validation scenes and 120 additional layouts. Text questions in the second training step pair each valid code with a one-digit near miss in the same language. The query branch learns from evidence in the first and final frames. Keep the original head for other questions. Evaluate the combined result separately, including text-only tasks. This is a narrow transfer experiment. No evidence yet establishes recall on natural photographs or real interfaces.

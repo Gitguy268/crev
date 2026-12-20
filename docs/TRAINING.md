@@ -27,3 +27,18 @@ The initial training session pauses at update 32. The continuation loads its exa
 Validation uses 240 procedural scenes, 180 text routes, 220 MASSIVE utterances (20 per language), 100 iMet images and 111 Roboarm windows. Choose EMA by the mean of 20 equally weighted cells, five per domain. The cells measure binary, choice and ordinal accuracy, paired presence accuracy and mean IoU on present boxes. This selection metric is separate from the release gates. No calibration or test rows are included. Keep scores by source and language for evaluation because the overall mean can hide regressions.
 
 This T4 path uses one GPU of the provisioned pair. TPU execution, full task evaluation and runtime parity require separate verification.
+
+## First run, 2026-12-20
+
+The private T4 sanity run reached loss 0.012141 from 2.834119 on two groups. Update 51 replayed with zero maximum parameter drift. The full curriculum run wrote its first checkpoint after 32 updates (512 groups). A second T4 session loaded the verified SHA-256, resumed at step 32 and finished at 3060 with zero skipped optimizer updates. Step 2040 won the validation mean. The full training and continuation scripts took 205.24 and 2695.90 seconds, excluding provisioning. The numerical results below are validation only.
+
+| Domain | Noul accuracy | Choice accuracy | Score accuracy | Box presence accuracy | mIoU |
+|---|---:|---:|---:|---:|---:|
+| General | .600 | .248 | 1.000 | .500 | .053 |
+| GUI | .567 | .328 | 1.000 | .500 | .178 |
+| Documents | .638 | .377 | 1.000 | .500 | .151 |
+| Streams | .400 | .443 | 1.000 | .500 | .038 |
+
+Score questions here only ask for counts from two through five. Success does not establish ordinal reasoning on unseen tasks. The documents choice result trails uniform expected accuracy of .384. Stream binary decisions trail .500. Box presence is balanced on validation but the primary training pool has 4160 present boxes against only 160 absent examples, all English. All four domains are weak on target localization.
+
+[First calibration fit](../evals/first_fit.json) includes raw and fitted scores on the fitting examples. Choice ECE improved from .0419 to .0353, binary ECE worsened from .0138 to .0277. Extreme fitted temperatures for count and box tasks hit the optimization bounds. Do not treat these fit statistics as test performance. This checkpoint is ineligible for promotion.

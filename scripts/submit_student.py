@@ -15,8 +15,10 @@ def bundle(config, stop_s, parent=None, pause=None):
     assert "nvidia-smi" in prefix and "torch.cuda.is_available()" in prefix and "sys.exit(2)" in prefix
     parts = [prefix]
     files = [f"src/train/{name}.py" for name in ("model","objective","validation","fit")]
-    if config.get("regions"):
+    if config.get("regions") or config.get("binding"):
         files += ["src/train/regions.py","src/train/region_fit.py"]
+    if config.get("binding"):
+        files += ["src/train/binding.py","src/train/binding_fit.py"]
     if "split" in config:
         files += ["src/train/predict.py","scripts/calibrate.py","src/train/score.py"]
         if "baseline" in config:
@@ -24,7 +26,9 @@ def bundle(config, stop_s, parent=None, pause=None):
     for path in files:
         lines = (ROOT / path).read_text().splitlines()
         parts.append("\n".join(line for line in lines if not line.startswith(("from train.","from calibrate import"))))
-    if config.get("regions"):
+    if config.get("binding"):
+        parts.append(f"binding_run({config!r}, start, versions, devices, {stop_s}, {parent!r})\n")
+    elif config.get("regions"):
         parts.append(f"region_run({config!r}, start, versions, devices, {stop_s}, {parent!r})\n")
     elif "split" in config:
         parts.append(f"score({config!r}, start, versions, devices, {stop_s}, {parent!r})\n")
@@ -65,6 +69,13 @@ def submit(name, launch):
         refs = [key for key,v in p["metrics"].items() if isinstance(v,dict) and v.get("best_sha256") == digest]
         ref, = refs
         parent = dict(ref=ref,sha256=digest)
+    elif config.get("binding"):
+        if launch:
+            assert p["student"]["regions"]=="COMPLETE"
+            det=p["student"]["region_branch"]
+            digest=p["artifacts"][det["best"]]["sha256"]
+            assert hashlib.sha256((ROOT / det["best"]).read_bytes()).hexdigest()==digest
+            parent=dict(ref=det["last_training"],sha256=digest)
     elif config.get("regions"):
         assert p["student"]["training"] == "COMPLETE" and p["student"]["resume"] == "PASS"
     elif launch and not config["sanity"]:
@@ -91,7 +102,7 @@ def submit(name, launch):
             assert p["metrics"][p["student"]["calibration_ref"]]["parent"] == parent
     elif config.get("regions"):
         metadata["dataset_sources"] = ["lucasvandeweerd/veldiq-regions-v1"]
-    elif not config["sanity"] and not recipe.get("pause"):
+    elif config.get("binding") or (not config["sanity"] and not recipe.get("pause")):
         metadata["dataset_sources"].append("lucasvandeweerd/veldiq-validation-v1")
     stop_s = recipe.get("stop_s", config["stop_s"])
     assert 0 < stop_s <= 39000 and stop_s+120 <= recipe["limit_s"] <= 39500
@@ -131,7 +142,7 @@ def submit(name, launch):
     p["active_kaggle_runs"].append(ref)
     p["kaggle_runs"][ref] = "SUBMITTED"
     p["student"]["dataset"] = dataset
-    key = ("regions" if config.get("regions") else None) or config.get("baseline") or config.get("split") or ("overfit" if config["sanity"] else "training")
+    key = next((k for k in ("regions","binding") if config.get(k)),None) or config.get("baseline") or config.get("split") or ("overfit" if config["sanity"] else "training")
     p["student"][key] = "SUBMITTED"
     write("state/quota_ledger.json",ledger)
     record(p, ["state/quota_ledger.json",f"configs/{name}.json",f"state/{name}/student.py"])

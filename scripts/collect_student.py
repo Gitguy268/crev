@@ -110,7 +110,7 @@ def collect():
     if ledger["account"][0]["refreshAt"] == ledger["last_account_check"][0]["refreshAt"]:
         ledger["observed_account_delta_h"] = round(after-before, 3)
     write("state/quota_ledger.json", ledger)
-    key = ("regions" if config.get("regions") else None) or config.get("baseline") or config.get("split") or ("overfit" if config["sanity"] else "training")
+    key = next((k for k in ("regions","binding") if config.get(k)),None) or config.get("baseline") or config.get("split") or ("overfit" if config["sanity"] else "training")
     p["kaggle_runs"][ref] = status
     p["student"][key] = status if status != "COMPLETE" else "VERIFYING"
     record(p, ["state/quota_ledger.json"])
@@ -135,7 +135,11 @@ def collect():
         assert hashlib.file_digest(f, "sha256").hexdigest() == data["checkpoint"]
     assert data["start_step"] < data["step"] <= data["steps"]
     branch = p["student"]
-    if config.get("regions"):
+    if config.get("binding"):
+        assert data["parent"]["sha256"] == p["artifacts"][p["student"]["region_branch"]["best"]]["sha256"]
+        assert data["manifest"]==config["manifest"] and data["steps"]*config["batch"]==21000*config["epochs"]
+        branch=p["student"].setdefault("binding_branch",{})
+    elif config.get("regions"):
         assert data["manifest"] == config["manifest"]
         assert data["steps"]*config["batch"] == 5200*config["epochs"]
         branch = p["student"].setdefault("region_branch",{})
@@ -159,7 +163,7 @@ def collect():
     write("state/quota_ledger.json",ledger)
     p["metrics"][ref] = data
     p["active_kaggle_runs"].remove(ref)
-    if config.get("regions"):
+    if config.get("regions") or config.get("binding"):
         p["student"][key] = "COMPLETE" if data["step"] == data["steps"] else "PAUSED"
         branch.update(checkpoint=str(ckpt),last_training=ref)
     elif config["sanity"]:
