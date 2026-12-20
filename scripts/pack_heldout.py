@@ -10,7 +10,7 @@ import pyarrow.parquet as pq
 
 from materialize import binary
 from public_pools import LOCALES, RAW, encode
-from resume_data import preflight, read, record, ROOT, save, write
+from resume_data import v1_notice, preflight, read, record, ROOT, save, write
 from scenes import DOMAINS, pixels, render
 
 
@@ -117,7 +117,7 @@ def build(split):
     assert train.isdisjoint(r["source_id"] for r in rows)
     store("cases.jsonl", b"".join(map(encode, rows)))
     for name in ["NOTICE","LICENSE","licenses.json"]:
-        store(name,(ROOT / name).read_bytes())
+        store(name,v1_notice(name))
     write(folder / f"{split}.json",hashes)
     write(folder / "dataset-metadata.json",dict(title=f"Veldiq {split.title()} V1",
           id=f"lucasvandeweerd/veldiq-{split}-v1",licenses=[dict(name="other")],

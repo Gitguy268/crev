@@ -37,7 +37,7 @@
     "revision": "a20448012c213128955ca0c693e7c943865cab77",
     "spdx": "MIT",
     "role": "eval",
-    "evidence": "Publisher card and metadata, v5 0.8B and 2B only. Retain Apache base notices. Exclude openjev/openjev."
+    "evidence": "MIT publisher metadata. Pinned file tree contains qwen3.5-0.8b-nli-v2s-long and qwen3.5-2b-nli-v5. The 0.8B v5 card link has no corresponding weights here. Evaluation only. Retain Apache base notices. Exclude openjev/openjev."
   },
   {
     "name": "datasets/anespo28/fincalc-nli",

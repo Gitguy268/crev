@@ -2,7 +2,7 @@
 import hashlib
 import json
 
-from resume_data import preflight, read, record, ROOT, save, write
+from resume_data import v1_notice, preflight, read, record, ROOT, save, write
 
 p = read("state/progress.json")
 assert p["gates"][:2] == ["PASS", "PASS"]
@@ -39,7 +39,7 @@ for name, meta in media["train"].items():
             add(name, data)
 assert not missing
 for name in ["NOTICE", "LICENSE", "licenses.json"]:
-    add(name, (ROOT / name).read_bytes())
+    add(name, v1_notice(name))
 write(folder / "inputs.json", manifest)
 dataset = "lucasvandeweerd/veldiq-student-v1"
 write(folder / "dataset-metadata.json", dict(title="Veldiq Student V1", id=dataset,

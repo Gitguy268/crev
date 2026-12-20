@@ -18,6 +18,12 @@ def command(*args):
     return p.stdout
 
 
+def v1_notice(name):
+    # Preserve the byte-identical notices in existing private data packs.
+    assert name in ("NOTICE","LICENSE","licenses.json")
+    return subprocess.check_output(["git","show",f"2d31ff015069ddd7fb2bf196f3b84296d4aed8c4:{name}"],cwd=ROOT)
+
+
 def read(name):
     return json.loads((ROOT / name).read_bytes())
 
