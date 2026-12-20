@@ -1,0 +1,248 @@
+{
+  "cells": {
+    "documents/box": {
+      "previous": 0.5,
+      "current": 1.0,
+      "change": 0.5,
+      "uniform": 0.5
+    },
+    "documents/choice": {
+      "previous": 0.3767123287671233,
+      "current": 0.6506849315068494,
+      "change": 0.27397260273972607,
+      "uniform": 0.3841324200913242
+    },
+    "documents/iou": {
+      "previous": 0.1511912951318586,
+      "current": 0.9923170966159163,
+      "change": 0.8411258014840577,
+      "uniform": null
+    },
+    "documents/noul": {
+      "previous": 0.6382978723404256,
+      "current": 1.0,
+      "change": 0.36170212765957444,
+      "uniform": 0.5
+    },
+    "documents/score": {
+      "previous": 1.0,
+      "current": 1.0,
+      "change": 0.0,
+      "uniform": 0.25
+    },
+    "general/box": {
+      "previous": 0.5,
+      "current": 1.0,
+      "change": 0.5,
+      "uniform": 0.5
+    },
+    "general/choice": {
+      "previous": 0.24772727272727274,
+      "current": 0.4431818181818182,
+      "change": 0.19545454545454544,
+      "uniform": 0.11931818181818182
+    },
+    "general/iou": {
+      "previous": 0.05269108916299069,
+      "current": 0.9967384135592056,
+      "change": 0.9440473243962149,
+      "uniform": null
+    },
+    "general/noul": {
+      "previous": 0.6,
+      "current": 1.0,
+      "change": 0.4,
+      "uniform": 0.5
+    },
+    "general/score": {
+      "previous": 1.0,
+      "current": 1.0,
+      "change": 0.0,
+      "uniform": 0.25
+    },
+    "gui/box": {
+      "previous": 0.5,
+      "current": 1.0,
+      "change": 0.5,
+      "uniform": 0.5
+    },
+    "gui/choice": {
+      "previous": 0.3277777777777778,
+      "current": 0.5722222222222222,
+      "change": 0.2444444444444444,
+      "uniform": 0.25287037037037036
+    },
+    "gui/iou": {
+      "previous": 0.1778178478962477,
+      "current": 0.9950657755568918,
+      "change": 0.8172479276606441,
+      "uniform": null
+    },
+    "gui/noul": {
+      "previous": 0.5666666666666667,
+      "current": 1.0,
+      "change": 0.43333333333333335,
+      "uniform": 0.5
+    },
+    "gui/score": {
+      "previous": 1.0,
+      "current": 1.0,
+      "change": 0.0,
+      "uniform": 0.25
+    },
+    "streams/box": {
+      "previous": 0.5,
+      "current": 1.0,
+      "change": 0.5,
+      "uniform": 0.5
+    },
+    "streams/choice": {
+      "previous": 0.44329896907216493,
+      "current": 0.5807560137457045,
+      "change": 0.13745704467353959,
+      "uniform": 0.34919816723940433
+    },
+    "streams/iou": {
+      "previous": 0.037617227117229056,
+      "current": 0.9967449750312481,
+      "change": 0.9591277479140191,
+      "uniform": null
+    },
+    "streams/noul": {
+      "previous": 0.4,
+      "current": 1.0,
+      "change": 0.6,
+      "uniform": 0.5
+    },
+    "streams/score": {
+      "previous": 1.0,
+      "current": 1.0,
+      "change": 0.0,
+      "uniform": 0.25
+    }
+  },
+  "mean": 0.9113855623209928,
+  "regressed_or_at_chance": [],
+  "source": {
+    "imet/choice": {
+      "n": 100,
+      "accuracy": 0.51,
+      "auroc": 0.9161666666666667,
+      "macro_f1": 0.42519511854452297,
+      "nll": 1.3140953811829632,
+      "brier": 0.6171025751259043,
+      "ece": 0.1576842719447011,
+      "correct": 51
+    },
+    "massive/choice": {
+      "n": 220,
+      "accuracy": 0.10909090909090909,
+      "auroc": 0.764260750805435,
+      "macro_f1": 0.018151191407640047,
+      "nll": 3.5923125092847585,
+      "brier": 0.9563498678690067,
+      "ece": 0.03671479392125728,
+      "correct": 24
+    },
+    "roboarm/choice": {
+      "n": 111,
+      "accuracy": 0.4954954954954955,
+      "auroc": 0.7164597029461894,
+      "macro_f1": 0.22088353413654618,
+      "nll": 0.9873008534057326,
+      "brier": 0.5910462947792899,
+      "ece": 0.06054730310000764,
+      "correct": 55
+    },
+    "routes-documents/choice": {
+      "n": 26,
+      "accuracy": 0.3076923076923077,
+      "auroc": 0.35281065088757396,
+      "macro_f1": 0.1568627450980392,
+      "nll": 1.1456812554815212,
+      "brier": 0.6965709275996311,
+      "ece": 0.09060043205629179,
+      "correct": 8
+    },
+    "routes-documents/noul": {
+      "n": 34,
+      "accuracy": 1.0,
+      "auroc": 1.0,
+      "macro_f1": 1.0,
+      "nll": 0.0005130636336628482,
+      "brier": 4.827985510576101e-07,
+      "ece": 0.0005128220453408469,
+      "correct": 34
+    },
+    "routes-gui/choice": {
+      "n": 60,
+      "accuracy": 0.5666666666666667,
+      "auroc": 0.7614583333333333,
+      "macro_f1": 0.02893617021276596,
+      "nll": 1.2775751633918033,
+      "brier": 0.6266460108097788,
+      "ece": 0.03290954996929498,
+      "correct": 34
+    },
+    "routes-streams/choice": {
+      "n": 60,
+      "accuracy": 0.23333333333333334,
+      "auroc": 0.4734259259259259,
+      "macro_f1": 0.0945945945945946,
+      "nll": 1.3907264015625895,
+      "brier": 0.7522016760336921,
+      "ece": 0.027437337774222956,
+      "correct": 14
+    },
+    "scenes/box": {
+      "n": 480,
+      "accuracy": 1.0,
+      "auroc": 1.0,
+      "macro_f1": 1.0,
+      "nll": 0.0012803663288365314,
+      "brier": 1.1702319464289133e-05,
+      "ece": 0.0012744530552533135,
+      "miou": 0.9952165651908155,
+      "present": 240,
+      "acc50": 1,
+      "acc75": 1,
+      "correct": 480
+    },
+    "scenes/choice": {
+      "n": 480,
+      "accuracy": 0.7833333333333333,
+      "auroc": 0.9617056074766355,
+      "macro_f1": 0.9789503503809444,
+      "nll": 0.3599162856280201,
+      "brier": 0.2201055041616566,
+      "ece": 0.035447285981061304,
+      "correct": 376
+    },
+    "scenes/noul": {
+      "n": 240,
+      "accuracy": 1.0,
+      "auroc": 1.0,
+      "macro_f1": 1.0,
+      "nll": 0.005472262862102528,
+      "brier": 0.0010733080808328242,
+      "ece": 0.004689422619719136,
+      "correct": 240
+    },
+    "scenes/score": {
+      "n": 240,
+      "accuracy": 1.0,
+      "auroc": 1.0,
+      "macro_f1": 1.0,
+      "nll": 0.01276336679718591,
+      "brier": 0.0008292955303132911,
+      "ece": 0.012523127201733488,
+      "mae": 0.01461533667384417,
+      "correct": 240
+    }
+  },
+  "checkpoint_digests": {
+    "base": "39a2bd384c8c255906d6bc15cb4ce440f6a36f05acce62abe8018ee8a3a97161",
+    "region_branch": "f79a465fee3eba3e495d1f5f2e4ad5328e94cdc36de054dbdb48b8931e13709e",
+    "binding_branch": "66dc77f2dc783bafa2e2e43fcaeec856d492106395efa827f3a8243cadac7841"
+  }
+}

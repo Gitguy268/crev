@@ -1,18 +1,33 @@
 # Veldiq
 
-Private research on single-pass multimodal decisions and visual grounding. No trained models or release results yet.
+Private research on single-pass multimodal decisions and visual grounding. The first 0.5B model has completed training and validation. Test comparisons, calibration on unseen data, native exports and release approval are pending. The 1B and 2B tiers have not started.
 
-[Architecture](docs/ARCHITECTURE_DECISION.md) · [License audit](LICENSE_AUDIT.md) · [Pinned inputs](licenses.json)
+[Architecture](docs/ARCHITECTURE_DECISION.md) · [Data](docs/DATA.md) · [Training](docs/TRAINING.md) · [Evaluation](docs/EVALUATION.md) · [License audit](LICENSE_AUDIT.md) · [Pinned inputs](licenses.json)
 
-The sizing probe constructs backbone shapes on the PyTorch meta device. The tokenizer probe tests one question in eleven languages. From the project root on SDrive with the audited packages available, run
+## 0.5B validation
+
+The current checkpoint combines a frozen SmolVLM2 backbone, a decision head, a numeric region reader and a small network associating queries with regions. There are 462,319,859 model parameters before post-hoc calibration. The validation run used 851 groups and 2,051 clean questions. These examples informed model selection.
+
+| Domain | Noul accuracy | Choice accuracy | Score accuracy | Box presence accuracy | Mean IoU |
+|---|---:|---:|---:|---:|---:|
+| General | 100% | 44.3% | 100% | 100% | .997 |
+| GUI | 100% | 57.2% | 100% | 100% | .995 |
+| Documents | 100% | 65.1% | 100% | 100% | .992 |
+| Streams | 100% | 58.1% | 100% | 100% | .997 |
+
+The perfect columns reflect narrow procedural tasks. The score task counts two to five codes. Localization and presence use numeric controls in rendered layouts, with one present and one absent query per scene. The numbers do not establish performance on natural photographs or real interfaces. The binary documents column includes 34 generated policy questions. Independent moderation evaluation is pending.
+
+[Per-source validation results](evals/combined_validation.json) show the remaining gaps. Choice accuracy was 24/220 on multilingual MASSIVE intents, 51/100 on iMet classes, 55/111 on simulated Roboarm movements and 34/60 on generated browser routes. Invoice classification (8/26) and grid direction (14/60) were below uniform chance. Do not rely on this checkpoint for live decisions.
+
+## Reproduction checks
+
+From the project root on SDrive with the audited packages available, run
 
 ```sh
 python3 -B scripts/count_parameters.py
 python3 -B scripts/probe_tokenizers.py
 ```
 
-The Kaggle spike measures FP16 backbone throughput on one of two T4s. It uses synthetic input tensors only. No task quality can be inferred from it. Check quota immediately before submission and record each version and its costs in local state.
+The sizing probe constructs backbone shapes on the PyTorch meta device. The tokenizer probe tests one question in eleven languages. The training and evaluation programs require private Kaggle datasets produced by the data preparation scripts. Model execution uses free Kaggle accelerators only. A successful encoder timing run does not measure end-to-end server latency.
 
 Original code is MIT. Upstream models and data retain their own licenses.
-
-[Data preparation and held-out splits](docs/DATA.md)
