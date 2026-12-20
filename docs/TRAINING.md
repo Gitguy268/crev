@@ -20,7 +20,7 @@ python3 -B scripts/submit_student.py sanity-05b --launch
 python3 -B scripts/watch_student.py
 ```
 
-The two local packs need private Kaggle dataset creation before submission. The submitter requires the names and hashes from the matching configs and reads quota before each job. The watcher polls every two minutes for up to four hours and exits on a failed check. Running the watcher again uses the current ledger. Use scripts/collect_student.py alone to verify a pending run without submitting another job.
+The two local packs need private Kaggle dataset creation before submission. The submitter requires the names and hashes from the matching configs and reads quota before each job. The watcher polls every 90 seconds for up to 24 hours and exits on a failed check. Running the watcher again uses the current ledger. Use scripts/collect_student.py alone to verify a pending run without submitting another job.
 
 The initial training session pauses at update 32. The continuation loads its exact verified checkpoint in a fresh Kaggle kernel and checks the scheduler, optimizer, dataset offset and RNG. Shuffle deterministically each epoch. FP16 gradient scaling retries the same batch on overflow. Cache frozen features in host memory for subsequent epochs. Save at most 25 minutes apart during the update loop, before and after each validation, and at exit. Script time does not include provisioning.
 
@@ -42,3 +42,5 @@ The private T4 sanity run reached loss 0.012141 from 2.834119 on two groups. Upd
 Score questions here only ask for counts from two through five. Success does not establish ordinal reasoning on unseen tasks. The documents choice result trails uniform expected accuracy of .384. Stream binary decisions trail .500. Box presence is balanced on validation but the primary training pool has 4160 present boxes against only 160 absent examples, all English. All four domains are weak on target localization.
 
 [First calibration fit](../evals/first_fit.json) includes raw and fitted scores on the fitting examples. Choice ECE improved from .0419 to .0353, binary ECE worsened from .0138 to .0277. Extreme fitted temperatures for count and box tasks hit the optimization bounds. Do not treat these fit statistics as test performance. This checkpoint is ineligible for promotion.
+
+After training, the watcher follows calibration, spatial training, query binding, combined validation, recalibration, test and matched comparisons. It stops before test on a validation regression, an incomplete result or a failed check. It never advances a release gate or publishes. Individual missions can still be submitted via scripts/submit_student.py using the corresponding config stem.

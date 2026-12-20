@@ -23,3 +23,5 @@ __pycache__/
 /evals/*-v[0-9]*/
 *.jsonl.gz
 *.log
+/evals/*-metrics.json
+/evals/combined_validation.json

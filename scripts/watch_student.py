@@ -5,6 +5,8 @@ import time
 from collect_student import collect, incident
 from resume_data import preflight, read, ROOT
 from submit_student import submit
+from compare_validation import compare
+from report_scores import report
 
 
 def advance():
@@ -23,6 +25,26 @@ def advance():
         submit("start-05b",True)
     elif student["training"] == "PAUSED" and student["last_training"].startswith("lucasvandeweerd/veldiq-start-05b/"):
         submit("train-05b",True)
+    elif student["training"]=="COMPLETE" and student["resume"]=="PASS":
+        sequence=[("calibration","calibration-05b"),("regions","regions-05b"),
+                  ("binding","binding-05b"),("joined_validation","joined-validation-05b"),
+                  ("joined_calibration","joined-calibration-05b"),("joined_test","joined-test-05b"),
+                  ("0.8B","openjev-08b"),("2B","openjev-2b")]
+        for key,recipe in sequence:
+            if key not in student:
+                submit(recipe,True)
+                return True
+            if student[key]!="COMPLETE":
+                return False
+            if key=="joined_validation":
+                review=p["metrics"].get("validation_review") or compare()
+                if review["regressed_or_at_chance"]:
+                    return False
+            if key in ("joined_calibration","joined_test","0.8B","2B"):
+                path=f"evals/{key}-metrics.json"
+                if path not in p["artifacts"]:
+                    report(key)
+        return False
     else:
         return False
     return True
@@ -32,7 +54,7 @@ if __name__ == "__main__":
     preflight()
     with (ROOT / "state/student.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        for _ in range(120):
+        for _ in range(960):
             try:
                 if not advance():
                     break
@@ -40,4 +62,4 @@ if __name__ == "__main__":
                 incident(str(read("state/progress.json")["active_kaggle_runs"]),
                          f"Student watcher stopped ({type(exc).__name__}). Check ledger and status.")
                 raise
-            time.sleep(120)
+            time.sleep(90)

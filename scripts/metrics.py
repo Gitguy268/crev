@@ -104,18 +104,3 @@ def paired(rows, params):
                                      int(a["label"]==r["target"])-int(b["label"]==r["target"])))
     return {k:dict(n=len(v),flip_rate=mean(x[0] for x in v),mean_l1=mean(x[1] for x in v),
                    accuracy_drop=mean(x[2] for x in v)) for k,v in results.items()}
-
-
-def evaluate(rows, params):
-    groups = defaultdict(list)
-    for r in rows:
-        assert r["split"] == "test"
-        if r["variant"] != "clean":
-            continue
-        domain, kind, lang = r["domain"], r["primitive"], r["lang"]
-        for key in ["all","domain/"+domain,"language/"+lang,"source/"+r["source"],
-                    "domain_language/"+domain+"/"+lang]:
-            groups[key+"/"+kind].append(r)
-        if lang != "en":
-            groups["language/non-en/"+kind].append(r)
-    return dict(metrics={k:summarize(v,params) for k,v in groups.items()},stress=paired(rows,params))

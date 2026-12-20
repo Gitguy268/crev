@@ -12,7 +12,7 @@ from storage import ROOT, preflight, save
 
 def command(*args):
     preflight(15_000_000)
-    p = subprocess.run(args, cwd=ROOT, capture_output=True, text=True, timeout=300)
+    p = subprocess.run(args, cwd=ROOT, capture_output=True, text=True, timeout=1800 if args[:3]==("kaggle","kernels","output") else 300)
     if p.returncode:
         raise RuntimeError(f"{args[0]} {args[1]} exited {p.returncode}")
     return p.stdout
