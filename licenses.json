@@ -170,7 +170,7 @@
   {
     "name": "Veldiq fixtures",
     "url": "https://github.com/Gitguy268/veldiq",
-    "revision": "scenes-v1, routes-v1, challenge-1",
+    "revision": "scenes-v1, routes-v1, challenge-1, regions-v1",
     "spdx": "MIT",
     "role": "train/eval",
     "evidence": "Original procedural scenes and authored questions. Keep generator versions and split seeds separate from external benchmarks."

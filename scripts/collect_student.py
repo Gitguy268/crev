@@ -110,7 +110,7 @@ def collect():
     if ledger["account"][0]["refreshAt"] == ledger["last_account_check"][0]["refreshAt"]:
         ledger["observed_account_delta_h"] = round(after-before, 3)
     write("state/quota_ledger.json", ledger)
-    key = config.get("baseline") or config.get("split") or ("overfit" if config["sanity"] else "training")
+    key = ("regions" if config.get("regions") else None) or config.get("baseline") or config.get("split") or ("overfit" if config["sanity"] else "training")
     p["kaggle_runs"][ref] = status
     p["student"][key] = status if status != "COMPLETE" else "VERIFYING"
     record(p, ["state/quota_ledger.json"])
@@ -130,12 +130,18 @@ def collect():
                 "--file-pattern",r"^(runtime\.json|checkpoint\.pt)$")
     data = read(report)
     assert data["devices"] == ["Tesla T4","Tesla T4"] and data["versions"] == config["versions"]
-    assert 0 < data["seconds"] < job["limit_s"] and data["parameters"] == 460994498
+    assert 0 < data["seconds"] < job["limit_s"] and data["parameters"] == config.get("parameters",460994498)
     with (ROOT / ckpt).open("rb") as f:
         assert hashlib.file_digest(f, "sha256").hexdigest() == data["checkpoint"]
     assert data["start_step"] < data["step"] <= data["steps"]
-    assert data["samples"] == (2 if config["sanity"] else 8160)
-    assert data["steps"] * config["batch"] == data["samples"] * config["epochs"]
+    branch = p["student"]
+    if config.get("regions"):
+        assert data["manifest"] == config["manifest"]
+        assert data["steps"]*config["batch"] == 5200*config["epochs"]
+        branch = p["student"].setdefault("region_branch",{})
+    else:
+        assert data["samples"] == (2 if config["sanity"] else 8160)
+        assert data["steps"] * config["batch"] == data["samples"] * config["epochs"]
     files = ["state/quota_ledger.json",report,ckpt]
     if data.get("validation"):
         best = folder / "best.pt"
@@ -146,14 +152,17 @@ def collect():
         winner = max(data["validation"],key=lambda r:r["mean"])
         assert winner["mean"] == data["best_mean"] and winner["step"] == data["best_step"]
         files.append(best)
-        if winner["mean"] > p["student"].get("best_mean",-1):
-            p["student"].update(best=str(best),best_mean=winner["mean"],best_step=winner["step"])
+        if winner["mean"] > branch.get("best_mean",-1):
+            branch.update(best=str(best),best_mean=winner["mean"],best_step=winner["step"])
     job.update(actual_gpu_h=data["seconds"]/3600,
                actual_basis="Script wall time on T4 pair, excluding provisioning and teardown")
     write("state/quota_ledger.json",ledger)
     p["metrics"][ref] = data
     p["active_kaggle_runs"].remove(ref)
-    if config["sanity"]:
+    if config.get("regions"):
+        p["student"][key] = "COMPLETE" if data["step"] == data["steps"] else "PAUSED"
+        branch.update(checkpoint=str(ckpt),last_training=ref)
+    elif config["sanity"]:
         passed = data.get("overfit") and data["step"] == data["steps"] and data["restore"] == 50
         passed = passed and data["replay_max_abs"] <= 1e-6 and data["losses"][-1][1] < .03
         p["student"][key] = "PASS" if passed else "FAILED"
