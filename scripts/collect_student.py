@@ -17,6 +17,71 @@ def incident(ref, reason):
         save(path, prior + f"\n{datetime.datetime.now(datetime.UTC).isoformat()} {entry}\n".encode())
 
 
+def collect_scores(p, ledger, job, ref, config, name, v):
+    import gzip
+    from collections import Counter
+    from calibrate import fit
+    split = config["split"]
+    folder = Path("evals") / f"{name}-v{v}"
+    preflight(1_500_000_000)
+    (ROOT / folder).mkdir(exist_ok=True)
+    report = folder/"runtime.json"
+    if not (ROOT / report).is_file():
+        command("kaggle","kernels","output",ref,"-q","-p",str(folder),
+                "--file-pattern",rf"^(runtime\.json|{split}-[0-9]{{6}}\.jsonl\.gz)$")
+    data = read(report)
+    assert data["devices"] == ["Tesla T4","Tesla T4"] and data["versions"] == config["versions"]
+    assert data["split"] == split and data["manifest"] == config["manifest"]
+    assert data["parent"]["sha256"] == p["artifacts"][p["student"]["best"]]["sha256"]
+    assert 0 < data["seconds"] < job["limit_s"] and data["parameters"] == 460994498
+    counts = Counter()
+    paths, calibration = [report], []
+    offset = config.get("offset",0)
+    end = data["completed_groups"]
+    assert offset < end <= config["groups"]
+    assert sorted(data["files"]) == [f"{split}-{i:06d}.jsonl.gz" for i in range(offset,end,250)]
+    for filename,digest in sorted(data["files"].items()):
+        path = folder / filename
+        if not (ROOT / path).exists():
+            preflight(100_000_000)
+            command("kaggle","kernels","output",ref,"-q","-p",str(folder),
+                    "--file-pattern","^"+re.escape(filename)+"$")
+        assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == digest
+        paths.append(path)
+        with gzip.open(ROOT / path,"rb") as f:
+            for r in map(json.loads,f):
+                assert r["split"] == split
+                counts[r["variant"]] += 1
+                if split == "calibration":
+                    calibration.append(r)
+    assert counts == data["counts"]
+    complete = not offset and end == config["groups"]
+    if complete:
+        assert counts["clean"] == config["clean"]
+        if split == "calibration":
+            import math
+            check = fit(calibration)
+            for k,entry in check.items():
+                for field,value in entry.items():
+                    assert math.isclose(value,data["calibrator"]["parameters"][k][field],rel_tol=1e-7)
+            write(folder/"temperatures.json", data["calibrator"])
+            paths.append(folder/"temperatures.json")
+        if split == "test":
+            for k in ("reverse","shuffle1","shuffle2"):
+                assert counts[k] == 39060
+            for k in ("text_attack","image_attack","nonsense"):
+                assert counts[k] == 2880
+    p["student"][split] = "COMPLETE" if complete else "PARTIAL"
+    p["student"][split+"_ref"] = ref
+    p["metrics"][ref] = data
+    p["active_kaggle_runs"].remove(ref)
+    job.update(actual_gpu_h=data["seconds"]/3600,
+               actual_basis="Script wall time on T4 pair, excluding provisioning and teardown")
+    write("state/quota_ledger.json",ledger)
+    record(p, ["state/quota_ledger.json",*paths])
+    print(split, counts)
+
+
 def collect():
     p = read("state/progress.json")
     if not p["active_kaggle_runs"]:
@@ -39,7 +104,7 @@ def collect():
     if ledger["account"][0]["refreshAt"] == ledger["last_account_check"][0]["refreshAt"]:
         ledger["observed_account_delta_h"] = round(after-before, 3)
     write("state/quota_ledger.json", ledger)
-    key = "overfit" if config["sanity"] else "training"
+    key = config.get("split") or ("overfit" if config["sanity"] else "training")
     p["kaggle_runs"][ref] = status
     p["student"][key] = status if status != "COMPLETE" else "VERIFYING"
     record(p, ["state/quota_ledger.json"])
@@ -48,6 +113,8 @@ def collect():
     if status != "COMPLETE":
         incident(ref, f"Kernel {status}. Inspect filtered logs and recover before retry.")
         raise RuntimeError(status)
+    if "split" in config:
+        return collect_scores(p,ledger,job,ref,config,name,v)
     folder = Path("checkpoints/0.5b") / f"{name}-v{v}"
     preflight(200_000_000)
     (ROOT / folder).mkdir(exist_ok=True)

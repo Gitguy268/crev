@@ -14,10 +14,16 @@ def bundle(config, stop_s, parent=None, pause=None):
     prefix = (ROOT / "scripts/kaggle/teacher/teacher.py").read_text().split("import base64")[0]
     assert "nvidia-smi" in prefix and "torch.cuda.is_available()" in prefix and "sys.exit(2)" in prefix
     parts = [prefix]
-    for name in ("model", "objective", "validation", "fit"):
-        lines = (ROOT / f"src/train/{name}.py").read_text().splitlines()
-        parts.append("\n".join(line for line in lines if not line.startswith("from train.")))
-    parts.append(f"run({config!r}, start, versions, devices, {stop_s}, {parent!r}, {pause!r})\n")
+    files = [f"src/train/{name}.py" for name in ("model","objective","validation","fit")]
+    if "split" in config:
+        files += ["src/train/predict.py","scripts/calibrate.py","src/train/score.py"]
+    for path in files:
+        lines = (ROOT / path).read_text().splitlines()
+        parts.append("\n".join(line for line in lines if not line.startswith(("from train.","from calibrate import"))))
+    if "split" in config:
+        parts.append(f"score({config!r}, start, versions, devices, {stop_s}, {parent!r})\n")
+    else:
+        parts.append(f"run({config!r}, start, versions, devices, {stop_s}, {parent!r}, {pause!r})\n")
     code = "\n\n".join(parts)
     compile(code, "student.py", "exec")
     return code.encode()
@@ -41,7 +47,15 @@ def submit(name, launch):
             parent = dict(step=data["step"], sha256=data["checkpoint"], ref=ref)
             path = ROOT / p["student"]["checkpoint"]
             assert hashlib.sha256(path.read_bytes()).hexdigest() == parent["sha256"]
-    if launch and not config["sanity"]:
+    if launch and "split" in config:
+        assert p["student"]["training"] == "COMPLETE" and p["student"]["resume"] == "PASS"
+        best = p["student"]["best"]
+        digest = hashlib.sha256((ROOT / best).read_bytes()).hexdigest()
+        assert digest == p["artifacts"][best]["sha256"]
+        refs = [key for key,v in p["metrics"].items() if isinstance(v,dict) and v.get("best_sha256") == digest]
+        ref, = refs
+        parent = dict(ref=ref,sha256=digest)
+    elif launch and not config["sanity"]:
         assert p["student"]["overfit"] == "PASS"
         if not parent:
             assert p["student"]["training"] == "PENDING"
@@ -57,7 +71,13 @@ def submit(name, launch):
     assert metadata["machine_shape"] == "NvidiaTeslaT4"
     if parent:
         metadata["kernel_sources"] = [parent["ref"].rsplit("/",1)[0]]
-    if not config["sanity"] and not recipe.get("pause"):
+    if "split" in config:
+        assert config["split"] in ("calibration","validation","test")
+        metadata["dataset_sources"] = ["lucasvandeweerd/veldiq-" + config["split"] + "-v1"]
+        if config["split"] == "test" and launch:
+            assert p["student"].get("calibration") == "COMPLETE"
+            assert p["metrics"][p["student"]["calibration_ref"]]["parent"] == parent
+    elif not config["sanity"] and not recipe.get("pause"):
         metadata["dataset_sources"].append("lucasvandeweerd/veldiq-validation-v1")
     stop_s = recipe.get("stop_s", config["stop_s"])
     assert 0 < stop_s <= 39000 and stop_s+120 <= recipe["limit_s"] <= 39500
@@ -97,7 +117,8 @@ def submit(name, launch):
     p["active_kaggle_runs"].append(ref)
     p["kaggle_runs"][ref] = "SUBMITTED"
     p["student"]["dataset"] = dataset
-    p["student"]["overfit" if config["sanity"] else "training"] = "SUBMITTED"
+    key = config.get("split") or ("overfit" if config["sanity"] else "training")
+    p["student"][key] = "SUBMITTED"
     write("state/quota_ledger.json",ledger)
     record(p, ["state/quota_ledger.json",f"configs/{name}.json",f"state/{name}/student.py"])
     print(ref, flush=True)
