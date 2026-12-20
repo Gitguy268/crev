@@ -35,7 +35,7 @@ The integrity check compares normalized text hashes, original iMet bytes, simula
 
 ## Golden and stress inputs
 
-The parity file has 256 distinct test states, 64 per domain and 128 each in English and other languages. Each state includes four primary questions. The stress file indexes all 480 test groups with original, reversed and two shuffled orders, unrelated text, an incorrect answer instruction and the hashes of attacked images. Two-option questions have only two distinct permutations. Use render(domain, source_id, attack=True) for image injection. Pair results by source ID and align by label before scoring. The scene generator is deterministic for the pinned environment. Check frame hashes on each host.
+The parity file has 256 distinct test states, 64 per domain and 128 each in English and other languages. Each state includes four primary questions. The stress file indexes all 480 test groups with original, reversed and two shuffled orders, unrelated text, an incorrect answer instruction and the hashes of attacked images. Two-option questions have only two distinct permutations. Use render(domain, source_id, attack=True, decoy=decoy) for image injection. Both attacks name a valid incorrect label. Separate presence files for validation, calibration and test pair each positive box with a one-digit near miss in the same language. Score AUROC on the pairs and localization only on the positives. Pair results by source ID and align by label before scoring. The scene generator is deterministic for the pinned environment. Check frame hashes on each host.
 
 ## Teacher gate
 
