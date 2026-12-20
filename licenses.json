@@ -222,5 +222,13 @@
     "spdx": "BSD-3-Clause",
     "role": "runtime",
     "evidence": "Kaggle preinstalled dependency. PyPI release license metadata. Retain all distribution notices."
+  },
+  {
+    "name": "python",
+    "revision": "3.13.16",
+    "spdx": "PSF-2.0",
+    "role": "runtime",
+    "url": "https://github.com/python/cpython/blob/v3.13.16/LICENSE",
+    "evidence": "Kaggle preinstalled interpreter. PSF section 2 grants royalty-free commercial use with notice retention. No redistribution."
   }
 ]

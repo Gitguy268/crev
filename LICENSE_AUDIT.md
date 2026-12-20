@@ -40,6 +40,8 @@ Preinstalled packages reported by the two T4 jobs. Versions checked against PyPI
 * [tokenizers](https://pypi.org/project/tokenizers/0.23.3/) 0.23.3 · runtime · Apache-2.0
 * [numpy](https://pypi.org/project/numpy/2.1.3/) 2.1.3 · runtime · BSD-3-Clause
 
+* [Python 3.13.16](https://github.com/python/cpython/blob/v3.13.16/LICENSE) · runtime · PSF-2.0. Kaggle preinstalled interpreter. PSF section 2 grants royalty-free commercial use with notice retention. No redistribution. Challenge also confirmed Pillow 13.0.0 as audited above.
+
 ## Exclusions
 
 * [AI2 GUI data](https://huggingface.co/datasets/allenai/MolmoPoint-GUISyn/tree/24bb3e990bb1e48796d80ade9dbc858dda695e75) has conflicting Apache metadata and ODC-BY terms in the card, plus third party terms.
