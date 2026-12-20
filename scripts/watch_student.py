@@ -7,6 +7,7 @@ from resume_data import preflight, read, ROOT
 from submit_student import submit
 from compare_validation import compare
 from report_scores import report
+from matched import matched
 
 
 def advance():
@@ -44,6 +45,8 @@ def advance():
                 path=f"evals/{key}-metrics.json"
                 if path not in p["artifacts"]:
                     report(key)
+                if key in ("0.8B","2B") and f"evals/matched-{key}-metrics.json" not in p["artifacts"]:
+                    matched(key)
         return False
     else:
         return False

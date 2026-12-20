@@ -17,3 +17,18 @@ for label,params in [("raw",{}),("fitted",truth["temperatures"])]:
         for field,v in data[label].items():
             assert v==actual[field],(name,field)
 print("Reconciled all first-fit calibration diagnostics by domain and primitive.")
+from matched import aligned
+reference=rows[:80]
+assert len(list(aligned(reference, reversed(rows))))==len(reference)
+try:
+    list(aligned(reference, rows[1:]))
+except AssertionError:
+    pass
+else:
+    raise AssertionError("Missing comparison row went undetected")
+try:
+    list(aligned(reference, [dict(rows[0],source="mismatch")]+rows[1:]))
+except AssertionError:
+    pass
+else:
+    raise AssertionError("Mismatched source went undetected")
