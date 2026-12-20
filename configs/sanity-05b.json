@@ -1,0 +1,24 @@
+{
+  "limit_s": 900,
+  "estimated_gpu_h": 0.1,
+  "config": {
+    "sanity": true,
+    "batch": 2,
+    "epochs": 400,
+    "lr": 0.0015,
+    "seed": 220,
+    "stop_s": 750,
+    "manifest": "9928face2580ae03de96129ceed4b69ab832cf6a234160ddd74ae2388df22c59",
+    "vocab_sha256": "5ece781dc8d2b2f3e2f289ca0ae50b17cfc27dd27bfe7971bb8241e0b964331a",
+    "versions": {
+      "torch": "2.11.0+cu130",
+      "transformers": "5.20.2",
+      "safetensors": "0.8.0",
+      "huggingface_hub": "1.33.0",
+      "tokenizers": "0.23.3",
+      "numpy": "2.1.3",
+      "python": "3.13.16",
+      "Pillow": "13.0.0"
+    }
+  }
+}
