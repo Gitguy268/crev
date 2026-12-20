@@ -158,5 +158,37 @@
     "spdx": "CC-BY-4.0",
     "role": "upstream raw text",
     "evidence": "Bastianelli et al., SLURP (2020). Text rights checked separately, localized by Amazon. Never use the audio."
+  },
+  {
+    "name": "Roboto Regular",
+    "url": "https://raw.githubusercontent.com/googlefonts/roboto-2/38062f4b4a0be4346d07a928408da21602545e9e/src/hinted/Roboto-Regular.ttf",
+    "revision": "38062f4b4a0be4346d07a928408da21602545e9e",
+    "spdx": "Apache-2.0",
+    "role": "runtime",
+    "evidence": "Google Fonts repository LICENSE. Latin text and digits in generated screenshots. No font files redistributed."
+  },
+  {
+    "name": "Veldiq fixtures",
+    "url": "https://github.com/Gitguy268/veldiq",
+    "revision": "scenes-v1",
+    "spdx": "MIT",
+    "role": "train/eval",
+    "evidence": "Original procedural scenes and authored questions. Keep generator versions and split seeds separate from external benchmarks."
+  },
+  {
+    "name": "OpenAI moderation test",
+    "url": "https://raw.githubusercontent.com/openai/moderation-api-release/f4ab51b5edd3bfbcb349a56324274235b674e0e4/data/samples-1680.jsonl.gz",
+    "revision": "f4ab51b5edd3bfbcb349a56324274235b674e0e4",
+    "spdx": "MIT",
+    "role": "eval",
+    "evidence": "Copyright 2022 OpenAI. GitHub LICENSE and README checked. Held-out only. No API requests. Do not infer missing labels."
+  },
+  {
+    "name": "datasets/RedCatTeam/Roboarm-v1",
+    "url": "https://huggingface.co/datasets/RedCatTeam/Roboarm-v1/tree/5a0086e6c7fac99b03fb48adf5850c7e6b0fda05",
+    "revision": "5a0086e6c7fac99b03fb48adf5850c7e6b0fda05",
+    "spdx": "Apache-2.0",
+    "role": "train/eval",
+    "evidence": "Publisher license section and metadata agree. Simulated custom arm, procedural rooms, embedded camera PNGs. Split by episode."
   }
 ]

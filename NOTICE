@@ -16,3 +16,12 @@ https://huggingface.co/datasets/timm/imet-open-access (CC0 1.0)
 
 FinCalc-NLI by Tony Esposito, MIT.
 https://huggingface.co/datasets/anespo28/fincalc-nli
+
+Roboarm-v1 by RedCatTeam, Apache 2.0
+https://huggingface.co/datasets/RedCatTeam/Roboarm-v1
+
+OpenAI moderation test, Copyright 2022 OpenAI, MIT
+https://github.com/openai/moderation-api-release
+
+Roboto Regular from Google Fonts, Apache 2.0
+https://github.com/googlefonts/roboto-2
