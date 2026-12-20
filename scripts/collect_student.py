@@ -1,0 +1,107 @@
+"""Collect an exact student run, reconcile measured hours and validate the checkpoint."""
+import datetime
+import hashlib
+import json
+from pathlib import Path
+import re
+import sys
+
+from resume_data import command, preflight, read, record, ROOT, save, write
+
+
+def incident(ref, reason):
+    path = ROOT / "logs/incidents.md"
+    prior = path.read_bytes() if path.exists() else b""
+    entry = f"{ref} {reason}"
+    if entry.encode() not in prior:
+        save(path, prior + f"\n{datetime.datetime.now(datetime.UTC).isoformat()} {entry}\n".encode())
+
+
+def collect():
+    p = read("state/progress.json")
+    if not p["active_kaggle_runs"]:
+        print("No active runs")
+        return
+    ref, = p["active_kaggle_runs"]
+    slug, v = ref.rsplit("/", 1)
+    name = slug.removeprefix("lucasvandeweerd/veldiq-")
+    assert re.fullmatch("[a-z0-9-]+",name) and v.isdigit() and p["phase"] == 2
+    ledger = read("state/quota_ledger.json")
+    job, = [r for r in ledger["runs"] if r["kernel"] == slug and r["version"] == int(v)]
+    recipe = read(f"configs/{name}.json")
+    config = recipe["config"]
+    status = re.search(r"KernelWorkerStatus\.([A-Z_]+)", command("kaggle","kernels","status",ref))[1]
+    print(ref, status, flush=True)
+    job.update(observed=datetime.datetime.now(datetime.UTC).isoformat(), status=status)
+    ledger.update(checked=job["observed"], last_account_check=json.loads(command("kaggle","quota","--format","json")))
+    before, after = [next(float(r["used"][:-1]) for r in rows if r["resource"]=="GPU")
+                     for rows in [ledger["account"], ledger["last_account_check"]]]
+    if ledger["account"][0]["refreshAt"] == ledger["last_account_check"][0]["refreshAt"]:
+        ledger["observed_account_delta_h"] = round(after-before, 3)
+    write("state/quota_ledger.json", ledger)
+    key = "overfit" if config["sanity"] else "training"
+    p["kaggle_runs"][ref] = status
+    p["student"][key] = status if status != "COMPLETE" else "VERIFYING"
+    record(p, ["state/quota_ledger.json"])
+    if status in {"QUEUED","RUNNING","SUBMITTED","STARTING"}:
+        return
+    if status != "COMPLETE":
+        incident(ref, f"Kernel {status}. Inspect filtered logs and recover before retry.")
+        raise RuntimeError(status)
+    folder = Path("checkpoints/0.5b") / f"{name}-v{v}"
+    preflight(200_000_000)
+    (ROOT / folder).mkdir(exist_ok=True)
+    report, ckpt = folder / "runtime.json", folder / "checkpoint.pt"
+    if not all((ROOT / path).is_file() for path in [report,ckpt]):
+        command("kaggle","kernels","output",ref,"-q","-p",str(folder),
+                "--file-pattern",r"^(runtime\.json|checkpoint\.pt)$")
+    data = read(report)
+    assert data["devices"] == ["Tesla T4","Tesla T4"] and data["versions"] == config["versions"]
+    assert 0 < data["seconds"] < job["limit_s"] and data["parameters"] == 460994498
+    with (ROOT / ckpt).open("rb") as f:
+        assert hashlib.file_digest(f, "sha256").hexdigest() == data["checkpoint"]
+    assert data["start_step"] < data["step"] <= data["steps"]
+    assert data["samples"] == (2 if config["sanity"] else 8160)
+    assert data["steps"] * config["batch"] == data["samples"] * config["epochs"]
+    files = ["state/quota_ledger.json",report,ckpt]
+    if data.get("validation"):
+        best = folder / "best.pt"
+        if not (ROOT / best).is_file():
+            preflight(30_000_000)
+            command("kaggle","kernels","output",ref,"-q","-p",str(folder),"--file-pattern",r"^best\.pt$")
+        assert hashlib.sha256((ROOT / best).read_bytes()).hexdigest() == data["best_sha256"]
+        winner = max(data["validation"],key=lambda r:r["mean"])
+        assert winner["mean"] == data["best_mean"] and winner["step"] == data["best_step"]
+        files.append(best)
+        if winner["mean"] > p["student"].get("best_mean",-1):
+            p["student"].update(best=str(best),best_mean=winner["mean"],best_step=winner["step"])
+    job.update(actual_gpu_h=data["seconds"]/3600,
+               actual_basis="Script wall time on T4 pair, excluding provisioning and teardown")
+    write("state/quota_ledger.json",ledger)
+    p["metrics"][ref] = data
+    p["active_kaggle_runs"].remove(ref)
+    if config["sanity"]:
+        passed = data.get("overfit") and data["step"] == data["steps"] and data["restore"] == 50
+        passed = passed and data["replay_max_abs"] <= 1e-6 and data["losses"][-1][1] < .03
+        p["student"][key] = "PASS" if passed else "FAILED"
+        if not passed:
+            incident(ref, "Overfit or checkpoint replay missed the threshold. Full training blocked.")
+    else:
+        p["student"][key] = "COMPLETE" if data["step"] == data["steps"] else "PAUSED"
+        if "resume" in recipe:
+            previous = p["student"]["last_training"]
+            parent = p["metrics"][previous]
+            assert data["parent"] == dict(sha256=parent["checkpoint"],step=parent["step"],ref=previous)
+            assert data["start_step"] == parent["step"]
+            p["student"]["resume"] = "PASS"
+        p["student"].update(checkpoint=str(ckpt),last_training=ref)
+    record(p, files)
+    print(p["student"], data["losses"][-3:])
+
+
+if __name__ == "__main__":
+    try:
+        collect()
+    except Exception as exc:
+        incident(str(read("state/progress.json")["active_kaggle_runs"]), f"Collection stopped ({type(exc).__name__})")
+        raise

@@ -10,14 +10,14 @@ import sys
 from resume_data import command, preflight, read, record, ROOT, save, write
 
 
-def bundle(config):
+def bundle(config, stop_s, parent=None, pause=None):
     prefix = (ROOT / "scripts/kaggle/teacher/teacher.py").read_text().split("import base64")[0]
     assert "nvidia-smi" in prefix and "torch.cuda.is_available()" in prefix and "sys.exit(2)" in prefix
     parts = [prefix]
-    for name in ("model", "objective", "fit"):
+    for name in ("model", "objective", "validation", "fit"):
         lines = (ROOT / f"src/train/{name}.py").read_text().splitlines()
         parts.append("\n".join(line for line in lines if not line.startswith("from train.")))
-    parts.append(f"run({config!r}, start, versions, devices)\n")
+    parts.append(f"run({config!r}, start, versions, devices, {stop_s}, {parent!r}, {pause!r})\n")
     code = "\n\n".join(parts)
     compile(code, "student.py", "exec")
     return code.encode()
@@ -29,8 +29,22 @@ def submit(name, launch):
     assert p["gates"][:2] == ["PASS", "PASS"] and p["phase"] == 2
     recipe = read(f"configs/{name}.json")
     config = recipe["config"]
-    if not config["sanity"]:
+    parent = None
+    if "resume" in recipe:
+        previous = recipe["resume"]
+        assert read(f"configs/{previous}.json")["config"] == config
+        if launch:
+            assert p["student"]["training"] == "PAUSED"
+            ref = p["student"]["last_training"]
+            assert ref.rsplit("/", 1)[0] == "lucasvandeweerd/veldiq-" + previous
+            data = p["metrics"][ref]
+            parent = dict(step=data["step"], sha256=data["checkpoint"], ref=ref)
+            path = ROOT / p["student"]["checkpoint"]
+            assert hashlib.sha256(path.read_bytes()).hexdigest() == parent["sha256"]
+    if launch and not config["sanity"]:
         assert p["student"]["overfit"] == "PASS"
+        if not parent:
+            assert p["student"]["training"] == "PENDING"
     folder = ROOT / "state" / name
     preflight()
     folder.mkdir(exist_ok=True)
@@ -41,8 +55,14 @@ def submit(name, launch):
                     dataset_sources=[dataset], kernel_sources=recipe.get("kernel_sources", []))
     assert metadata["is_private"] and metadata["enable_gpu"] and not metadata["enable_tpu"]
     assert metadata["machine_shape"] == "NvidiaTeslaT4"
-    source = bundle(config)
-    assert 0 < config["stop_s"] <= 39000 and config["stop_s"]+120 <= recipe["limit_s"] <= 39500
+    if parent:
+        metadata["kernel_sources"] = [parent["ref"].rsplit("/",1)[0]]
+    if not config["sanity"] and not recipe.get("pause"):
+        metadata["dataset_sources"].append("lucasvandeweerd/veldiq-validation-v1")
+    stop_s = recipe.get("stop_s", config["stop_s"])
+    assert 0 < stop_s <= 39000 and stop_s+120 <= recipe["limit_s"] <= 39500
+    source = bundle(config, stop_s, parent, recipe.get("pause"))
+    assert not any(ref.startswith(slug + "/") for ref in p["active_kaggle_runs"])
     save(folder / "student.py", source)
     write(folder / "kernel-metadata.json", metadata)
     assert {x.name for x in folder.iterdir()} == {"student.py", "kernel-metadata.json"}
@@ -53,7 +73,8 @@ def submit(name, launch):
     ledger = read("state/quota_ledger.json")
     assert not p["active_kaggle_runs"] and all(r["status"] in ("COMPLETE","ERROR","CANCELLED","FAILED") for r in ledger["runs"])
     assert not any(r.get("script_sha256") == digest and r["status"] == "COMPLETE" for r in ledger["runs"])
-    assert command("kaggle","datasets","status",dataset).strip() == "ready"
+    for item in metadata["dataset_sources"]:
+        assert command("kaggle","datasets","status",item).strip() == "ready"
     assert command("git","status","--porcelain").strip() == ""
     quota = json.loads(command("kaggle","quota","--format","json"))
     print(quota, flush=True)

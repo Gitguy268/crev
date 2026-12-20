@@ -16,25 +16,33 @@ from huggingface_hub import hf_hub_download
 from transformers import SmolVLMModel
 from train.model import BASE, REVISION, DecisionHead, encode
 from train.objective import loss
+from train.validation import validate
 
 
-def read_inputs(root, manifest_hash):
-    path, = root.rglob("inputs.json")
+def read_inputs(root, manifest_hash, split="train"):
+    training = split == "train"
+    path, = root.rglob("inputs.json" if training else split+".json")
     assert hashlib.sha256(path.read_bytes()).hexdigest() == manifest_hash
     files = json.loads(path.read_bytes())
     for name, digest in files.items():
         with (path.parent / name).open("rb") as f:
             assert hashlib.file_digest(f, "sha256").hexdigest() == digest, name
-    examples = list(map(json.loads, (path.parent / "curriculum.jsonl").read_bytes().splitlines()))
-    assert len(examples) == 8160
+    filename = "curriculum.jsonl" if training else "cases.jsonl"
+    examples = list(map(json.loads, (path.parent / filename).read_bytes().splitlines()))
+    if training:
+        assert len(examples) == 8160
+    else:
+        assert examples and all(row["split"] == split for row in examples)
     media = {}
     for name in files:
-        if name.endswith(".jsonl") and name != "curriculum.jsonl":
+        if name.endswith(".jsonl") and name != filename:
             with (path.parent / name).open("rb") as f:
                 for line in f:
                     key, b64 = json.loads(line)
                     media[key] = base64.b64decode(b64, validate=True)
-    assert set(media) == {key for ex in examples for key in ex["frames_sha256"]}
+    needed = {key for ex in examples for key in ex["frames_sha256"]}
+    needed.update(k for ex in examples for k in ex.get("stress",{}).get("injected_frames_sha256",[]))
+    assert set(media) == needed
     return examples, media
 
 
@@ -60,7 +68,7 @@ def restore(file, head, optimizer, scheduler, scaler, ema, config):
     return state["step"]
 
 
-def run(config, start, versions, devices):
+def run(config, start, versions, devices, stop_s, parent=None, pause=None):
     assert versions == config["versions"], versions
     root = Path("/kaggle/input")
     examples, media = read_inputs(root, config["manifest"])
@@ -92,11 +100,22 @@ def run(config, start, versions, devices):
     cache, order = {}, []
     step, epoch = 0, -1
     prior = list(root.rglob("checkpoint.pt"))
-    if prior:
+    if parent:
         file, = prior
+        assert hashlib.sha256(file.read_bytes()).hexdigest() == parent["sha256"]
         step = restore(file, *training)
+        assert step == parent["step"] and scheduler.last_epoch == step and optimizer.state
+    else:
+        assert not prior
+    if not sanity and not pause:
+        validation, val_media = read_inputs(root, config["validation"], "validation")
+        assert len(validation) == 851
+        assert set(val_media).isdisjoint(media)
+        val_head = DecisionHead().eval().cuda()
+        val_cache = {}
     report = dict(versions=versions, devices=devices, parameters=total, start_step=step,
                   samples=len(examples), steps=steps, losses=[], skipped_updates=0)
+    report.update(parent=parent, validation=[])
     print("verified", report, flush=True)
 
     def save_step():
@@ -108,18 +127,19 @@ def run(config, start, versions, devices):
         print("saved", step, report["seconds"], flush=True)
         return time.monotonic()
 
-    def features(i):
-        if i not in cache:
-            row = examples[i]
-            images = [Image.open(io.BytesIO(media[key])).convert("RGB") for key in row["frames_sha256"]]
-            pair = encode(backbone, tokenizer, row["state"], images, row["questions"], augment=True)
-            cache[i] = tuple(x.cpu() for x in pair)
-        return tuple(x.cuda() for x in cache[i])
+    def features(i, train=True):
+        rows, blobs, store = (examples, media, cache) if train else (validation, val_media, val_cache)
+        if i not in store:
+            row = rows[i]
+            images = [Image.open(io.BytesIO(blobs[key])).convert("RGB") for key in row["frames_sha256"]]
+            pair = encode(backbone, tokenizer, row["state"], images, row["questions"], augment=train)
+            store[i] = tuple(x.cpu() for x in pair)
+        return tuple(x.cuda() for x in store[i])
 
     replay = None
     last = start
     while step < steps:
-        if time.monotonic()-start >= config["stop_s"]:
+        if time.monotonic()-start >= stop_s:
             save_step()
             return
         if step//size != epoch:
@@ -175,7 +195,22 @@ def run(config, start, versions, devices):
             assert all(torch.equal(a, b) for a,b in zip(saved, head.parameters()))
             assert len(optimizer.state) == len(saved)
             report["restore"] = step
-        if time.monotonic()-last > 1800:
+        if pause == step:
+            save_step()
+            return
+        if not sanity and step % size == 0:
+            last = save_step()
+            val_head.load_state_dict(ema)
+            result = validate(val_head, validation, lambda i:features(i, False))
+            report["validation"].append(dict(step=step, **result))
+            print("validation", step, result, flush=True)
+            if result["mean"] > report.get("best_mean", -1):
+                torch.save(ema, "best.partial")
+                os.replace("best.partial", "best.pt")
+                report.update(best_mean=result["mean"], best_step=step,
+                              best_sha256=hashlib.sha256(Path("best.pt").read_bytes()).hexdigest())
+            last = save_step()
+        if time.monotonic()-last > 1500:
             last = save_step()
     if sanity:
         report["overfit"] = scalar < 0.03 and scalar < report["losses"][0][1]*0.02
