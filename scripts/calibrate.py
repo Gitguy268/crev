@@ -81,9 +81,16 @@ def fit(rows):
     return result
 
 
+def settings(r,params):
+    kind=r["primitive"]
+    if kind=="choice" and "by_choice_count" in params:
+        return params["by_choice_count"].get(str(len(r["logits"])),{})
+    return params.get(kind,{})
+
+
 def decide(r, params):
     kind = r["primitive"]
-    entry = params.get(kind,{})
+    entry = settings(r,params)
     probs = distribution(r["logits"],entry.get("temperature",1.))
     if kind == "noul":
         return {"p":probs[1]}

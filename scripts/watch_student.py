@@ -8,6 +8,7 @@ from submit_student import submit
 from compare_validation import compare
 from report_scores import report
 from matched import matched
+from score_choice_study import run as score_choice
 
 
 def advance():
@@ -45,6 +46,8 @@ def advance():
                 path=f"evals/{key}-metrics.json"
                 if path not in p["artifacts"]:
                     report(key)
+                if key=="joined_test" and "evals/choice-study-metrics.json" not in p["artifacts"]:
+                    score_choice()
                 if key in ("0.8B","2B") and f"evals/matched-{key}-metrics.json" not in p["artifacts"]:
                     matched(key)
         return False

@@ -4,7 +4,7 @@ from itertools import groupby
 import math
 from statistics import mean
 
-from calibrate import decide, distribution, index, winner
+from calibrate import decide, distribution, index, winner, settings
 
 
 def auc(pairs):
@@ -48,7 +48,7 @@ def summarize(rows, params):
     pairs, conf, ranking, overlaps, maes, nll, brier = [], [], [], [], [], [], []
     for r in rows:
         labels = r.get("labels", [False,True])
-        probs = distribution(r["logits"],params.get(kind,{}).get("temperature",1.))
+        probs = distribution(r["logits"],settings(r,params).get("temperature",1.))
         y, pick = index(r), winner(r,probs)
         totals[labels[y]] += 1
         predicted[labels[pick]] += 1
