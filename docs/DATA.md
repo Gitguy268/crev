@@ -6,6 +6,7 @@ Only use the pinned inputs in [the registry](../licenses.json). Data stays outsi
 python3 -B scripts/fetch_data.py
 python3 -B scripts/public_pools.py
 python3 -B scripts/scenes.py
+python3 -B scripts/routes.py
 python3 -B scripts/verify_data.py
 python3 -B scripts/pack_teacher.py
 ```
@@ -38,4 +39,36 @@ The parity file has 256 distinct test states, 64 per domain and 128 each in Engl
 
 ## Teacher gate
 
-The private pilot contains 32 randomly selected training groups per domain with lossless images. The teacher sees each prompt and its options, never the expected index. For noul, choice and score, read logits at the last input position for the allowed letters and average the distributions after reversing and realigning options. Box edges are analytic. Evaluate order sensitivity and check 100 random examples against rendered ground truth before trusting labels. Require finite normalized distributions for all 384 questions. Preserve the calibration and test holdouts. No teacher probabilities have been accepted yet.
+The private pilot contains 32 randomly selected training groups per domain with lossless images. The teacher sees each prompt and its options, never the expected index. For noul, choice and score, read logits at the last input position for the allowed letters and average the distributions after reversing and realigning options. Box edges are analytic. Evaluate order sensitivity and check 100 random examples against rendered ground truth before trusting labels. Require finite normalized distributions for all 384 questions. Preserve the calibration and test holdouts. Screen the teacher probabilities as described below.
+
+## Pilot observations and hard examples
+
+Private teacher pilot version 1 ran the code at cbfc514. It used the training split only. Reconcile its downloaded soft.jsonl against the original pilot using scripts/audit_teacher.py. With seed 20261220, an automated sample of 100 distinct questions regenerated all source frames and checked the expected answers from the rendered scene variables. All 100 source labels matched. The teacher agreed on 97. This is a label audit on training data and gives no evidence of student accuracy or external generalization.
+
+| Task | Correct / 128 | Mean L1 under reversal | Eligible for KL |
+|---|---:|---:|---:|
+| Binary |126|0.2093|82|
+| Choice |123|0.2024|87|
+| Ordinal |124|0.5620|4|
+
+A soft target is eligible when its top class matches the analytic answer, its mass exceeds 0.5 and reversal L1 is at most 0.1. Retain all exact labels. Selection biases the retained probabilities toward easy cases. Fit calibration on a separate split. Of 96 teacher queries per domain, the eligible totals were 14 general, 61 GUI, 60 documents, and 38 streams. Do not equate passing the filter with calibration.
+
+The follow-up uses 160 other training IDs. Each domain has 20 image attacks and 20 text attacks. A one-digit near miss is absent, a highlighted code links to a known rectangle, and two mutually exclusive draws give an exact probability in [0.3, 0.7]. These are constructed probability questions, not real annotator uncertainty. The auxiliary question uses multiple views, a GUI action, a payment threshold or motion. Screen uncertain teacher values by absolute error at most 0.10 against the known probability and the same order bound. Maintain true probability and geometry independently of teacher scores.
+
+## Training mixture and validation
+
+Run scripts/routes.py before scripts/verify_data.py. Browser accessibility trees, payment reconciliation, forum rules and game grids add 1000 records per supplementary domain for training, 60 each for validation and calibration and 120 for testing. They are original procedural tasks. Forum rules cover commerce restrictions only. Evaluate the held-out moderation categories independently.
+
+Run scripts/pack_challenge.py before scripts/materialize.py. The latter verifies public media and procedural hashes, checks decoded RGB overlap between splits and builds the training media cache. The attack renderer and the untrusted note are training-only variants. The test stress file uses separate source groups.
+
+Download the private teacher outputs under datasets/teacher/pilot1 and datasets/teacher/challenge1. Then run
+
+```sh
+python3 -B scripts/audit_teacher.py
+python3 -B scripts/audit_challenge.py
+python3 -B scripts/curriculum.py
+```
+
+The design has 4000 primary groups with 5 questions each, 4000 additional single-question groups and 160 challenge groups with 6 questions each. Supplements include a 600-utterance multilingual MASSIVE subset, 400 class-stratified iMet examples, 318 Roboarm windows and 2682 procedural routing records. A missing training box represents absence and contributes presence loss only. The student must never see targets, labels of sibling tasks, IDs, teacher outputs, frame hashes or permutation indices as state. Option probabilities align to the original option order. Reindex them by label for permutations.
+
+Use per-question weights before averaging over uniformly shuffled groups. Each domain receives one quarter of total loss weight and each primitive one quarter within a domain. English receives half of each cell and the ten other languages receive 5% each. Raw row counts remain unequal. In particular English has more diverse tasks. Report tests separately per language and source. A supplementary English question on a multilingual group has its own language field. No results on these generated tasks establish real browser, moderation or robotic safety.

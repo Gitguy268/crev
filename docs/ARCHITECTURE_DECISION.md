@@ -47,3 +47,15 @@ Next-token readout is convenient for fixed verbalizers but ties decisions to tok
 Prefer one native graph where supported. Otherwise export the state and independent query rows as one backbone batch and run the head directly over hidden states in the same forward computation. GGUF requires hidden-state access and a vision projector, plus an explicitly versioned head. No completion endpoint. For ONNX, WebGPU, OpenVINO, TensorRT, Core ML, LiteRT and ExecuTorch test masked attention, dynamic shapes, grid transforms and recurrent operators before choosing fused or split graphs. MLX must implement the identical mask and reductions. Measure end to end including preprocessing, transfers, calibration and inverse coordinates. Reject unreported fallback.
 
 T4 measurements are scoped to a single replica, batch one, 64 text tokens and one, two or five synthetic tiles. Three warm-ups precede 20 synchronized runs. This isolates encoder cost. Full decision, training, 10-question, export and larger-tier measurements remain pending.
+
+## First hardware measurement
+
+Kaggle private T4 spike version 1 completed on 2026-12-20. PyTorch 2.11.0+cu130 and Transformers 5.20.2 loaded exactly 460,173,504 backbone parameters. Peak bytes count PyTorch allocations on the active GPU. The nearest-rank p95 is observation 19 of 20 in sorted order.
+
+| Tiles | p50 ms | p95 ms | Inputs/s | Peak bytes |
+|---:|---:|---:|---:|---:|
+| 1 | 51.956 | 57.144 | 18.767 | 973910528 |
+| 2 | 64.330 | 65.294 | 15.572 | 996317184 |
+| 5 | 115.417 | 116.227 | 8.641 | 1063537152 |
+
+This is a warm synthetic backbone test only. The numbers exclude image preprocessing, decision heads and any server costs.

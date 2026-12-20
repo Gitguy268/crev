@@ -1,6 +1,6 @@
 {
-  "id": "lucasvandeweerd/veldiq-teacher-pilot",
-  "title": "Veldiq Teacher Pilot",
+  "id": "lucasvandeweerd/veldiq-teacher-challenge",
+  "title": "Veldiq Teacher Challenge",
   "code_file": "teacher.py",
   "language": "python",
   "kernel_type": "script",
@@ -10,7 +10,7 @@
   "enable_internet": true,
   "machine_shape": "NvidiaTeslaT4",
   "dataset_sources": [
-    "lucasvandeweerd/veldiq-scene-pilot"
+    "lucasvandeweerd/veldiq-scene-challenge"
   ],
   "competition_sources": [],
   "kernel_sources": [],

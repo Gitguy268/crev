@@ -170,7 +170,7 @@
   {
     "name": "Veldiq fixtures",
     "url": "https://github.com/Gitguy268/veldiq",
-    "revision": "scenes-v1",
+    "revision": "scenes-v1, routes-v1, challenge-1",
     "spdx": "MIT",
     "role": "train/eval",
     "evidence": "Original procedural scenes and authored questions. Keep generator versions and split seeds separate from external benchmarks."
@@ -190,5 +190,37 @@
     "spdx": "Apache-2.0",
     "role": "train/eval",
     "evidence": "Publisher license section and metadata agree. Simulated custom arm, procedural rooms, embedded camera PNGs. Split by episode."
+  },
+  {
+    "name": "torch",
+    "url": "https://pypi.org/project/torch/2.11.0/",
+    "revision": "2.11.0+cu130",
+    "spdx": "BSD-3-Clause",
+    "role": "runtime",
+    "evidence": "Kaggle preinstalled dependency. PyPI release license metadata. Retain all distribution notices."
+  },
+  {
+    "name": "transformers",
+    "url": "https://pypi.org/project/transformers/5.20.2/",
+    "revision": "5.20.2",
+    "spdx": "Apache-2.0",
+    "role": "runtime",
+    "evidence": "Kaggle preinstalled dependency. PyPI release license metadata. Retain all distribution notices."
+  },
+  {
+    "name": "huggingface_hub",
+    "url": "https://pypi.org/project/huggingface_hub/1.33.0/",
+    "revision": "1.33.0",
+    "spdx": "Apache-2.0",
+    "role": "runtime",
+    "evidence": "Kaggle preinstalled dependency. PyPI release license metadata. Retain all distribution notices."
+  },
+  {
+    "name": "numpy",
+    "url": "https://pypi.org/project/numpy/2.1.3/",
+    "revision": "2.1.3",
+    "spdx": "BSD-3-Clause",
+    "role": "runtime",
+    "evidence": "Kaggle preinstalled dependency. PyPI release license metadata. Retain all distribution notices."
   }
 ]

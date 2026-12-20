@@ -81,12 +81,27 @@ for split in SPLITS:
                 assert key(row["state"]) == h
             elif source == "fincalc":
                 assert key(row["state"] + "\n" + row["question"]) == h
+                hashes[split].add(key(row["state"]))
             assert h not in hashes[split] and row["source_id"].startswith(source + "/")
             groups[split].add(row["source_id"])
             hashes[split].add(h)
             hashes[split].update(row.get("frames_sha256", []))
             n += 1
         stats[path.name] = n
+    for domain in DOMAINS[1:]:
+        path = base / f"routes-{domain}-{split}.jsonl"
+        rows = list(records(path))
+        for row in rows:
+            h = key(row["state"])
+            assert h == row["hash"] and h not in hashes[split]
+            assert row["source_id"] == "routes/" + h and row["domain"] == domain
+            if row["primitive"] == "choice":
+                assert row["target"] in row["options"] and len(set(row["options"])) == len(row["options"])
+            else:
+                assert row["primitive"] == "noul" and type(row["target"]) is bool
+            hashes[split].add(h)
+            groups[split].add(row["source_id"])
+        stats[path.name] = len(rows)
     for domain in DOMAINS:
         path = (gold if split == "test" else base) / f"{domain}-{split}.jsonl"
         for row in records(path):
@@ -108,6 +123,7 @@ for i, split in enumerate(SPLITS):
 parity = list(records(ROOT / "evals/parity_256/cases.jsonl"))
 assert len(parity) == len({row["source_id"] for row in parity}) == 256
 assert Counter(row["domain"] for row in parity) == dict.fromkeys(DOMAINS, 64)
+assert Counter(row["lang"] == "en" for row in parity) == {True: 128, False: 128}
 assert all(row == golden[row["source_id"]] for row in parity)
 save("evals/golden_suite/stress.jsonl", stress)
 paths["evals/golden_suite/stress.jsonl"] = sha256(stress).hexdigest()
