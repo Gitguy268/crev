@@ -6,6 +6,7 @@ from PIL import Image
 import torch
 
 from train.model import encode
+from train.binding import bind,query_codes
 from train.validation import predictions
 
 
@@ -47,14 +48,19 @@ def metadata(row, j, q, variant):
 
 
 @torch.inference_mode()
-def predict_case(backbone, tokenizer, head, row, media):
+def predict_case(backbone, tokenizer, head, row, media, reader=None, router=None):
     for variant,state,keys,questions in variants(row):
         images = [Image.open(io.BytesIO(media[k])).convert("RGB") for k in keys]
-        features = encode(backbone,tokenizer,state,images,questions)
+        use_reader=reader is not None and images and any(query_codes(q) for q in questions)
+        overview=[] if use_reader else None
+        features = encode(backbone,tokenizer,state,images,questions,overview=overview)
         outputs = head(*features)
         if not torch.isfinite(outputs).all():
             raise ValueError(f'Non-finite output for {row["case_id"]}')
-        values = predictions(outputs.cpu(),questions)
+        values = list(predictions(outputs.cpu(),questions))
+        if use_reader:
+            detections=reader(overview[0])
+            values=bind(router,detections,questions,values)
         for j,(q,v) in enumerate(zip(questions,values,strict=True)):
             if variant.startswith(("reverse","shuffle")) and q["primitive"] != "choice":
                 continue

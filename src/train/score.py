@@ -14,6 +14,8 @@ from transformers import SmolVLMModel
 from train.fit import read_inputs
 from train.model import BASE, REVISION, DecisionHead
 from train.predict import predict_case
+from train.regions import RegionReader
+from train.binding import RegionBinding
 from calibrate import calibrate
 
 
@@ -31,20 +33,27 @@ def score(config, start, versions, devices, stop_s, parent):
         def predict(row):
             return baseline.predict(row,media)
     else:
-        file, = root.rglob("best.pt")
-        assert hashlib.sha256(file.read_bytes()).hexdigest() == parent["sha256"]
-        head = DecisionHead()
-        head.load_state_dict(torch.load(file, map_location="cpu", weights_only=True))
-        head.eval().cuda()
+        files_by_hash={hashlib.sha256(file.read_bytes()).hexdigest():file for file in root.rglob("best.pt")}
+        def load_module(module,source):
+            file=files_by_hash[source["sha256"]]
+            module.load_state_dict(torch.load(file,map_location="cpu",weights_only=True))
+            return module.eval().cuda()
+        head=load_module(DecisionHead(),parent)
+        reader=router=None
+        if config.get("joined"):
+            reader=load_module(RegionReader(),parent["region_branch"])
+            router=load_module(RegionBinding(),parent["binding_branch"])
         tokenfile = hf_hub_download(BASE, "tokenizer.json", revision=REVISION)
         assert hashlib.sha256(Path(tokenfile).read_bytes()).hexdigest() == config["vocab_sha256"]
         tokenizer = Tokenizer.from_file(tokenfile)
         backbone = SmolVLMModel.from_pretrained(BASE,revision=REVISION,dtype=torch.float16,
             trust_remote_code=False,use_safetensors=True,attn_implementation="sdpa").eval().cuda()
         total = sum(p.numel() for m in (backbone,head) for p in m.parameters())
-        assert total == 460994498
+        if reader is not None:
+            total+=sum(p.numel() for m in (reader,router) for p in m.parameters())
+        assert total == config.get("parameters",460994498)
         def predict(row):
-            return predict_case(backbone,tokenizer,head,row,media)
+            return predict_case(backbone,tokenizer,head,row,media,reader,router)
     counts, files = Counter(), {}
     report = dict(versions=versions,devices=devices,parameters=total,split=split,parent=parent,
                   manifest=config["manifest"],counts=counts,files=files)

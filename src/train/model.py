@@ -42,7 +42,7 @@ def queries(q, augment):
 
 
 @torch.no_grad()
-def encode(model, tokenizer, state, images, questions, augment=False):
+def encode(model, tokenizer, state, images, questions, augment=False, overview=None):
     image_id = model.config.image_token_id
 
     def ids(text):
@@ -53,7 +53,9 @@ def encode(model, tokenizer, state, images, questions, augment=False):
 
     context = ids("State\n" + state)
     pixels = []
+    overview_ids=[]
     for frame, image in enumerate(images):
+        overview_ids.append(len(pixels))
         for label, rect in tiles(image):
             context.extend(ids(f"\nFrame {frame+1} {label}\n"))
             context.extend([image_id] * 64)
@@ -68,6 +70,8 @@ def encode(model, tokenizer, state, images, questions, augment=False):
     frames = None
     if pixels:
         frames = torch.stack(pixels).unsqueeze(0).to(model.device).float().div_(127.5).sub_(1)
+        if overview is not None:
+            overview.append(frames[0,overview_ids])
     hidden = model(input_ids=batch, attention_mask=mask.long(), pixel_values=frames,
                    use_cache=False).last_hidden_state
     last = hidden[torch.arange(1, len(rows), device=model.device), lengths[1:]-1]

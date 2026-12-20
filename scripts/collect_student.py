@@ -35,7 +35,7 @@ def collect_scores(p, ledger, job, ref, config, name, v):
     assert 0 < data["seconds"] < job["limit_s"]
     if "baseline" not in config:
         assert data["parent"]["sha256"] == p["artifacts"][p["student"]["best"]]["sha256"]
-        assert data["parameters"] == 460994498
+        assert data["parameters"] == config.get("parameters",460994498)
     else:
         assert data["parameters"] > 0 and not data["parent"]
     counts = Counter()
@@ -77,6 +77,8 @@ def collect_scores(p, ledger, job, ref, config, name, v):
             for k in ("text_attack","image_attack","nonsense"):
                 assert counts[k] == 2880
     split = config.get("baseline",split)
+    if config.get("joined"):
+        split="joined_"+split
     p["student"][split] = "COMPLETE" if complete else "PARTIAL"
     p["student"][split+"_ref"] = ref
     p["metrics"][ref] = data
@@ -111,6 +113,8 @@ def collect():
         ledger["observed_account_delta_h"] = round(after-before, 3)
     write("state/quota_ledger.json", ledger)
     key = next((k for k in ("regions","binding") if config.get(k)),None) or config.get("baseline") or config.get("split") or ("overfit" if config["sanity"] else "training")
+    if config.get("joined"):
+        key="joined_"+key
     p["kaggle_runs"][ref] = status
     p["student"][key] = status if status != "COMPLETE" else "VERIFYING"
     record(p, ["state/quota_ledger.json"])

@@ -15,10 +15,12 @@ def bundle(config, stop_s, parent=None, pause=None):
     assert "nvidia-smi" in prefix and "torch.cuda.is_available()" in prefix and "sys.exit(2)" in prefix
     parts = [prefix]
     files = [f"src/train/{name}.py" for name in ("model","objective","validation","fit")]
-    if config.get("regions") or config.get("binding"):
+    if config.get("regions") or config.get("binding") or config.get("joined"):
         files += ["src/train/regions.py","src/train/region_fit.py"]
     if config.get("binding"):
         files += ["src/train/binding.py","src/train/binding_fit.py"]
+    if config.get("joined"):
+        files.append("src/train/binding.py")
     if "split" in config:
         files += ["src/train/predict.py","scripts/calibrate.py","src/train/score.py"]
         if "baseline" in config:
@@ -60,7 +62,7 @@ def submit(name, launch):
     if "baseline" in config:
         assert config["baseline"] in ("0.8B","2B") and config["split"] == "test"
         if launch:
-            assert p["student"].get("test") == "COMPLETE"
+            assert "COMPLETE" in [p["student"].get("test"),p["student"].get("joined_test")]
     elif launch and "split" in config:
         assert p["student"]["training"] == "COMPLETE" and p["student"]["resume"] == "PASS"
         best = p["student"]["best"]
@@ -69,6 +71,16 @@ def submit(name, launch):
         refs = [key for key,v in p["metrics"].items() if isinstance(v,dict) and v.get("best_sha256") == digest]
         ref, = refs
         parent = dict(ref=ref,sha256=digest)
+        if config.get("joined"):
+            assert p["student"]["binding"] == "COMPLETE"
+            for branch in ("region_branch","binding_branch"):
+                part = p["student"][branch]
+                digest = p["artifacts"][part["best"]]["sha256"]
+                assert hashlib.sha256((ROOT/part["best"]).read_bytes()).hexdigest()==digest
+                parent[branch]=dict(ref=part["last_training"],sha256=digest)
+            if config["split"]!="validation":
+                assert p["student"].get("joined_validation")=="COMPLETE"
+                assert p["metrics"][p["student"]["joined_validation_ref"]]["parent"]==parent
     elif config.get("binding"):
         if launch:
             assert p["student"]["regions"]=="COMPLETE"
@@ -94,12 +106,15 @@ def submit(name, launch):
     assert metadata["machine_shape"] == "NvidiaTeslaT4"
     if parent:
         metadata["kernel_sources"] = [parent["ref"].rsplit("/",1)[0]]
+        if config.get("joined"):
+            metadata["kernel_sources"].extend(parent[k]["ref"].rsplit("/",1)[0] for k in ("region_branch","binding_branch"))
     if "split" in config:
         assert config["split"] in ("calibration","validation","test")
         metadata["dataset_sources"] = ["lucasvandeweerd/veldiq-" + config["split"] + "-v1"]
         if config["split"] == "test" and launch and "baseline" not in config:
-            assert p["student"].get("calibration") == "COMPLETE"
-            assert p["metrics"][p["student"]["calibration_ref"]]["parent"] == parent
+            calibration="joined_calibration" if config.get("joined") else "calibration"
+            assert p["student"].get(calibration) == "COMPLETE"
+            assert p["metrics"][p["student"][calibration+"_ref"]]["parent"] == parent
     elif config.get("regions"):
         metadata["dataset_sources"] = ["lucasvandeweerd/veldiq-regions-v1"]
     elif config.get("binding") or (not config["sanity"] and not recipe.get("pause")):
@@ -143,6 +158,8 @@ def submit(name, launch):
     p["kaggle_runs"][ref] = "SUBMITTED"
     p["student"]["dataset"] = dataset
     key = next((k for k in ("regions","binding") if config.get(k)),None) or config.get("baseline") or config.get("split") or ("overfit" if config["sanity"] else "training")
+    if config.get("joined"):
+        key="joined_"+key
     p["student"][key] = "SUBMITTED"
     write("state/quota_ledger.json",ledger)
     record(p, ["state/quota_ledger.json",f"configs/{name}.json",f"state/{name}/student.py"])
