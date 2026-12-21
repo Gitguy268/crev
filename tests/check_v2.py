@@ -43,3 +43,15 @@ assert params["routes"]["vision/noul"]["temperature"]==1.
 assert settings(dict(primitive="noul",readout="general"),params)=={}
 assert cfg["parameters"]==462319859+118001731+66955779+53313<=650000000
 print("Verified question isolation, order alignment, routing and separate temperatures.")
+
+from train.score import intent_batch
+import json
+
+for split,n in [("validation",220),("calibration",660),("test",32201)]:
+    rows=list(map(json.loads,(ROOT/f"datasets/{split}-v2/cases.jsonl").open()))
+    assert sum(intent_batch([row],cfg) for row in rows)==n
+    assert all(intent_batch([row],cfg)==(row["source"]=="massive") for row in rows)
+    assert not intent_batch(rows[:32],cfg)
+    assert sum(len(rows[i::2]) for i in (0,1))==len(rows)
+    assert abs(len(rows[0::2])-len(rows[1::2]))<=1
+print("Verified dispatch and partition sizes on all v2 requests.")

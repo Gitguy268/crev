@@ -38,6 +38,10 @@ def collect_scores(p, ledger, job, ref, config, name, v):
         assert data["parent"]["sha256"] == p["artifacts"][student["best"]]["sha256"]
         assert data["parameters"] == config.get("parameters",460994498)
         if config.get("specialists"):
+            assert data["replica_check"]["max_abs"]<.01
+            assert len(data["peak_per_gpu"])==2 and min(data["peak_per_gpu"])>0
+            assert len(data["groups_per_gpu"])==2 and min(data["groups_per_gpu"])>0
+            assert sum(data["groups_per_gpu"])==data["completed_groups"]-config.get("offset",0)
             for branch in ("region_branch","binding_branch","text_branch","route_branch"):
                 expected=p["artifacts"][student[branch]["best"]]["sha256"]
                 assert data["parent"][branch]["sha256"]==expected
