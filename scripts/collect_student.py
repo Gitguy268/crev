@@ -37,6 +37,12 @@ def collect_scores(p, ledger, job, ref, config, name, v):
     if "baseline" not in config:
         assert data["parent"]["sha256"] == p["artifacts"][student["best"]]["sha256"]
         assert data["parameters"] == config.get("parameters",460994498)
+        if config.get("specialists"):
+            for branch in ("region_branch","binding_branch","text_branch","route_branch"):
+                expected=p["artifacts"][student[branch]["best"]]["sha256"]
+                assert data["parent"][branch]["sha256"]==expected
+            if config.get("nli"):
+                assert data["nli_probe"]["fanout_max_probability_drift"]<=.01
     else:
         assert data["parameters"] > 0 and not data["parent"]
     counts = Counter()
@@ -66,10 +72,15 @@ def collect_scores(p, ledger, job, ref, config, name, v):
         assert counts["clean"] == config["clean"]
         if split == "calibration":
             import math
-            check = fit(calibration)
-            for k,entry in check.items():
-                for field,value in entry.items():
-                    assert math.isclose(value,data["calibrator"]["parameters"][k][field],rel_tol=1e-7)
+            check=fit(calibration,config.get("frozen"))
+            def verify(a,b):
+                if isinstance(a,dict):
+                    assert a.keys()==b.keys()
+                    for k in a:
+                        verify(a[k],b[k])
+                else:
+                    assert math.isclose(a,b,rel_tol=1e-7)
+            verify(check,data["calibrator"]["parameters"])
             write(folder/"temperatures.json", data["calibrator"])
             paths.append(folder/"temperatures.json")
         if split == "test" and "baseline" not in config:

@@ -18,7 +18,7 @@ def aligned(reference,stream):
     for r in stream:
         old=lookup.pop(identity(r),None)
         if old is not None:
-            assert {k:v for k,v in old.items() if k!="logits"}=={k:v for k,v in r.items() if k!="logits"}
+            assert {k:v for k,v in old.items() if k not in ("logits","readout","attribute")}=={k:v for k,v in r.items() if k not in ("logits","readout","attribute")}
             yield old,r
     assert not lookup
 
@@ -27,15 +27,28 @@ def correct(r):
     return winner(r,distribution(r["logits"]))==index(r)
 
 
-def matched(key):
+def matched(key,corrected=False):
     assert key in ("0.8B","2B")
     preflight(1_000_000_000)
     p=read("state/progress.json")
     cases=collect_cases(p,key)
     check_rows(cases,"test",True)
     base=[r for rows in cases.values() for r in rows]
-    pairs=list(aligned(base,load_predictions(p,"joined_test")))
-    params=p["metrics"][p["student"]["joined_calibration_ref"]]["calibrator"]["parameters"]
+    student=p["student_v2" if corrected else "student"]
+    if corrected:
+        from rescore_motion import corrected as motion_targets
+        fixes=motion_targets("test",p)
+        count=0
+        for row in base:
+            item=fixes.get((row["case_id"],row["question_id"]))
+            if item is not None:
+                assert row["target"]==item[0]
+                row["target"]=item[1]
+                count+=1
+        assert count==840
+        check_rows(cases,"test",True,version="v2")
+    pairs=list(aligned(base,load_predictions(dict(p,student=student),"joined_test")))
+    params=p["metrics"][student["joined_calibration_ref"]]["calibrator"]["parameters"]
     gains=defaultdict(list)
     for old,new in pairs:
         if old["variant"]=="clean":
@@ -43,11 +56,12 @@ def matched(key):
             for k in ("domain/"+old["domain"],"source/"+old["source"],"language/"+old["lang"]):
                 gains[k+"/"+old["primitive"]].append(change)
     assert sum(len(v) for k,v in gains.items() if k.startswith("domain/"))==15912
-    data=dict(ref=p["student"][key+"_ref"],student=p["student"]["joined_test_ref"],groups=len(cases),
+    data=dict(ref=p["student"][key+"_ref"],student=student["joined_test_ref"],groups=len(cases),
               delta={k:dict(n=len(v),accuracy=mean(v),wins=v.count(1),losses=v.count(-1),ties=v.count(0))
                      for k,v in gains.items()},
               baseline=score_rows(base,{}),student_calibrated=score_rows([r for _,r in pairs],params))
-    path=f"evals/matched-{key}-metrics.json"
+    prefix="v2-" if corrected else ""
+    path=f"evals/{prefix}matched-{key}-metrics.json"
     write(path,data)
     record(p,[path])
     for name,value in data["delta"].items():

@@ -80,3 +80,36 @@ def bind(router,detections,questions,base):
             if kind=="box":
                 results[i]["box"]=dict(zip(("left","top","right","bottom"),rects[a].tolist()))
     return results
+
+
+def motion_code(q):
+    if q["primitive"]!="choice" or q.get("descriptions") or len(q["options"])!=2:
+        return None
+    if set(q["options"]) not in ({"left","right"},{"up","down"}):
+        return None
+    if not re.search(r"\b(moving|moves|moved|motion|heading|traveling|travelling)\b",q["question"],re.I):
+        return None
+    return query_codes(dict(primitive="box",question=q["question"]))
+
+
+def motion_answers(detections,questions,values):
+    """Marginalize displacement over proposal pairs for literal numbered tracks."""
+    obj,rects,_,chars=detections
+    if len(obj)<2:
+        return
+    selected=[(j,motion_code(q)) for j,q in enumerate(questions) if motion_code(q)]
+    if not selected:
+        return
+    indices=[j for j,_ in selected]
+    digits=torch.tensor([v[0] for _,v in selected],device=obj.device)
+    axis=torch.tensor([int("down" in questions[j]["options"]) for j in indices],device=obj.device)
+    scores=region_matches(obj,chars,digits.expand(len(obj),-1,-1))
+    centers=(rects[...,:2]+rects[...,2:])/2
+    delta=centers[-1,None,:,:]-centers[0,:,None,:]
+    direction=delta.permute(2,0,1)[axis].sign()
+    weights=scores[0].softmax(-1).unsqueeze(2)*scores[-1].softmax(-1).unsqueeze(1)
+    strength=(scores[0].amax(1)+scores[-1].amax(1)).clamp(max=0.).exp()
+    p=(.5+.5*strength*(direction*weights).sum((1,2))).clamp(1e-6,1-1e-6)
+    for j,z in zip(indices,torch.logit(p).tolist(),strict=True):
+        values[j]=dict(logits=[z if label in ("right","down") else 0. for label in questions[j]["options"]],
+                       readout="motion")

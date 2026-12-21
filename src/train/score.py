@@ -12,6 +12,9 @@ import torch
 from transformers import SmolVLMModel
 
 from train.fit import read_inputs
+from train.readouts import TextReadouts,NLI,NLI_REV
+from train.text_fit import TextHead,TEXT_BASE,TEXT_REV
+from train.route import RouteHead
 from train.model import BASE, REVISION, DecisionHead
 from train.predict import predict_case
 from train.regions import RegionReader
@@ -51,12 +54,22 @@ def score(config, start, versions, devices, stop_s, parent):
         total = sum(p.numel() for m in (backbone,head) for p in m.parameters())
         if reader is not None:
             total+=sum(p.numel() for m in (reader,router) for p in m.parameters())
+        specialists=None
+        if config.get("specialists"):
+            assert config["bases"]==[[TEXT_BASE,TEXT_REV],[NLI,NLI_REV]]
+            text_head=load_module(TextHead(),parent["text_branch"])
+            route_head=load_module(RouteHead(),parent["route_branch"])
+            specialists=TextReadouts(text_head,route_head,config)
+            total+=sum(p.numel() for m in specialists.modules for p in m.parameters())
         assert total == config.get("parameters",460994498)
         def predict(row):
-            return predict_case(backbone,tokenizer,head,row,media,reader,router)
+            return predict_case(backbone,tokenizer,head,row,media,reader,router,specialists)
     counts, files = Counter(), {}
     report = dict(versions=versions,devices=devices,parameters=total,split=split,parent=parent,
                   manifest=config["manifest"],counts=counts,files=files)
+    if config.get("nli"):
+        report["nli_probe"]=specialists.probe()
+        print("NLI probe",report["nli_probe"],flush=True)
     def commit(n):
         report.update(completed_groups=n,seconds=time.monotonic()-start,peak=torch.cuda.max_memory_allocated())
         Path("runtime.json").write_text(json.dumps(report,indent=2,allow_nan=False))
@@ -85,6 +98,6 @@ def score(config, start, versions, devices, stop_s, parent):
                 for name in sorted(files):
                     with gzip.open(name,"rb") as f:
                         out.write(f.read())
-            report["calibrator"] = calibrate(path)
+            report["calibrator"] = calibrate(path,config.get("frozen"))
             path.unlink()
     commit(offset)

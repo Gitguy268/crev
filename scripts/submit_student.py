@@ -25,6 +25,8 @@ def bundle(config, stop_s, parent=None, pause=None):
         files += ["src/train/predict.py","scripts/calibrate.py","src/train/score.py"]
         if "baseline" in config:
             files.append("src/train/baseline.py")
+    if config.get("specialists"):
+        files.extend(["src/train/text_fit.py","src/train/route.py","src/train/readouts.py"])
     if config.get("text") or config.get("text_eval"):
         files.append("src/train/text_fit.py")
     if config.get("text_eval"):
@@ -71,6 +73,19 @@ def submit(name, launch):
             key="validation" if pack=="validation" and "split" not in config else "manifest"
             assert config[key]==p["artifacts"][f"datasets/{pack}-v2/{file}.json"]["sha256"]
     parent = None
+    branches=["region_branch","binding_branch"]
+    if config.get("specialists"):
+        assert config["corrected"] and config["joined"]
+        branches+=["text_branch","route_branch"]
+        registry={(row["name"],row["revision"]) for row in read("licenses.json") if row["role"]=="base"}
+        assert all(tuple(x) in registry for x in config["bases"])
+        if launch:
+            assert student["text"]==student["route"]=="COMPLETE"
+            assert student["text_calibration"]=="COMPLETE"
+            if config["split"]!="validation":
+                review=p["metrics"]["quality"]["v2_validation"]
+                assert not review["regressions"] and review["ref"]==student["joined_validation_ref"]
+            assert config["frozen"]==read("evals/text_calibration-metrics.json")["temperatures"]
     if config.get("text_eval"):
         split=config["text_eval"]
         assert split in ("calibration","test")
@@ -129,7 +144,7 @@ def submit(name, launch):
         parent = dict(ref=ref,sha256=digest)
         if config.get("joined"):
             assert student["binding"] == "COMPLETE"
-            for branch in ("region_branch","binding_branch"):
+            for branch in branches:
                 part = student[branch]
                 digest = p["artifacts"][part["best"]]["sha256"]
                 assert hashlib.sha256((ROOT/part["best"]).read_bytes()).hexdigest()==digest
@@ -167,7 +182,7 @@ def submit(name, launch):
     if parent:
         metadata["kernel_sources"] = [parent["ref"].rsplit("/",1)[0]]
         if config.get("joined"):
-            metadata["kernel_sources"].extend(parent[k]["ref"].rsplit("/",1)[0] for k in ("region_branch","binding_branch"))
+            metadata["kernel_sources"].extend(parent[k]["ref"].rsplit("/",1)[0] for k in branches)
     if "split" in config:
         assert config["split"] in ("calibration","validation","test")
         metadata["dataset_sources"] = ["lucasvandeweerd/veldiq-" + config["split"] + "-v1"]

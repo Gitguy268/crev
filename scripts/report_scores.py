@@ -19,9 +19,9 @@ def collect_cases(p,key):
     return cases
 
 
-def check_rows(cases,split,baseline):
+def check_rows(cases,split,baseline,version="v1"):
     seen=set()
-    with (ROOT/f"datasets/{split}-v1/cases.jsonl").open() as stream:
+    with (ROOT/f"datasets/{split}-{version}/cases.jsonl").open() as stream:
         for case in map(json.loads,stream):
             cid=case["case_id"]
             if cid not in cases and baseline:

@@ -23,6 +23,24 @@ def advance_corrected(p):
         submit("v2-train-05b",True)
     elif student["training"]=="COMPLETE" and student["resume"]=="PASS" and "route" not in student:
         submit("v2-route-05b",True)
+    elif student.get("route")=="COMPLETE" and student["training"]=="COMPLETE" and student["resume"]=="PASS":
+        from review_v2 import evaluate,evaluate_comparisons
+        for split in ("validation","calibration","test"):
+            key="joined_"+split
+            if key not in student:
+                submit(f"v2-joined-{split}-05b",True)
+                return True
+            if student[key]!="COMPLETE":
+                return False
+            if "v2_"+split not in p["metrics"]["quality"]:
+                evaluate(split)
+                p=read("state/progress.json")
+            review=p["metrics"]["quality"]["v2_"+split]
+            assert review["ref"]==student[key+"_ref"]
+            if split=="validation" and review["regressions"]:
+                return False
+        evaluate_comparisons()
+        return False
     else:
         return False
     return True

@@ -55,7 +55,7 @@ def confidence_logits(probability):
     return [0., math.log(p)-math.log1p(-p)]
 
 
-def fit(rows):
+def fit(rows,frozen=None):
     by_kind, seen = defaultdict(list), set()
     for r in rows:
         key = r["case_id"],r["question_id"]
@@ -78,11 +78,44 @@ def fit(rows):
                 cases.append((confidence_logits(max(probs)),int(winner(r,probs)==index(r))))
             entry["confidence_temperature"] = temperature(cases)
         result[kind] = entry
+    if frozen:
+        # Keep unsupported questions at identity. A perfect tiny fit is poor evidence for sharpening.
+        by_route=defaultdict(list)
+        for group in by_kind.values():
+            for r in group:
+                by_route[calibration_key(r)].append(r)
+        routes={}
+        for name,group in by_route.items():
+            items=[(r["logits"],index(r)) for r in group]
+            route=group[0]["readout"]
+            t=1.
+            if route=="intent":
+                t=frozen["intent"]
+            elif route!="general" and any(z[y]<max(z) for z,y in items):
+                t=max(.67,min(1.5,temperature(items)))
+            entry=dict(n=len(group),temperature=t)
+            if group[0]["primitive"] in ("score","choice"):
+                confidence=[]
+                for r in group:
+                    probs=distribution(r["logits"],t)
+                    confidence.append((confidence_logits(max(probs)),int(winner(r,probs)==index(r))))
+                if any(not y for _,y in confidence):
+                    entry["confidence_temperature"]=max(.67,min(1.5,temperature(confidence)))
+            routes[name]=entry
+        return dict(routes=routes,frozen=frozen)
     return result
+
+
+def calibration_key(r):
+    return r["readout"]+"/"+r["primitive"]
 
 
 def settings(r,params):
     kind=r["primitive"]
+    if "routes" in params:
+        if r["readout"] in ("attribute","proxy"):
+            return {"temperature":params["frozen"][r["attribute"]]}
+        return params["routes"].get(calibration_key(r),{})
     if kind=="choice" and "by_choice_count" in params:
         return params["by_choice_count"].get(str(len(r["logits"])),{})
     return params.get(kind,{})
@@ -108,7 +141,7 @@ def decide(r, params):
     return result
 
 
-def calibrate(path):
+def calibrate(path,frozen=None):
     data = Path(path).read_bytes()
-    result = fit(map(json.loads,data.splitlines()))
+    result = fit(map(json.loads,data.splitlines()),frozen)
     return dict(sha256=hashlib.sha256(data).hexdigest(),parameters=result)
