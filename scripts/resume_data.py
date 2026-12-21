@@ -39,7 +39,7 @@ def job_key(config):
         return config["baseline"]
     if "split" in config:
         return ("joined_" if config.get("joined") else "")+config["split"]
-    for key in ("regions","binding","text"):
+    for key in ("regions","binding","text","route"):
         if config.get(key):
             return key
     return "overfit" if config["sanity"] else "training"

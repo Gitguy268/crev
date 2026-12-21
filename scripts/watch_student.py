@@ -33,7 +33,7 @@ def advance():
                   ("joined_calibration","joined-calibration-05b"),("joined_test","joined-test-05b"),
                   ("0.8B","openjev-08b"),("text","text-05b"),
                   ("text_calibration","text-calibration-05b"),("text_test","text-test-05b"),
-                  ("2B","openjev-2b")]
+                  ("2B","openjev-2b"),("route","route-05b")]
         for key,recipe in sequence:
             if key not in student:
                 submit(recipe,True)

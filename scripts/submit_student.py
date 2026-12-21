@@ -29,10 +29,14 @@ def bundle(config, stop_s, parent=None, pause=None):
         files.append("src/train/text_fit.py")
     if config.get("text_eval"):
         files.append("src/train/text_score.py")
+    if config.get("route"):
+        files.extend(["src/train/route.py","src/train/route_fit.py"])
     for path in files:
         lines = (ROOT / path).read_text().splitlines()
         parts.append("\n".join(line for line in lines if not line.startswith(("from train.","from calibrate import"))))
-    if config.get("text_eval"):
+    if config.get("route"):
+        parts.append(f"route_run({config!r}, start, versions, devices, {stop_s})\n")
+    elif config.get("text_eval"):
         parts.append(f"score_text({config!r}, start, versions, devices, {stop_s}, {parent!r})\n")
     elif config.get("text"):
         parts.append(f"text_run({config!r}, start, versions, devices, {stop_s}, {parent!r})\n")
@@ -131,6 +135,10 @@ def submit(name, launch):
             parent=dict(ref=det["last_training"],sha256=digest)
     elif config.get("regions"):
         assert p["student"]["training"] == "COMPLETE" and p["student"]["resume"] == "PASS"
+    elif config.get("route"):
+        assert p["student"]["training"]=="COMPLETE" and p["student"]["resume"]=="PASS"
+        if launch:
+            assert "route" not in p["student"]
     elif launch and not config.get("text") and not config.get("text_eval") and not config["sanity"]:
         assert p["student"]["overfit"] == "PASS"
         if not parent:
@@ -162,7 +170,7 @@ def submit(name, launch):
         metadata["dataset_sources"]=["lucasvandeweerd/veldiq-text-fit-v1"]
     elif config.get("regions"):
         metadata["dataset_sources"] = ["lucasvandeweerd/veldiq-regions-v1"]
-    elif config.get("binding") or (not config["sanity"] and not recipe.get("pause")):
+    elif config.get("binding") or config.get("route") or (not config["sanity"] and not recipe.get("pause")):
         metadata["dataset_sources"].append("lucasvandeweerd/veldiq-validation-v1")
     stop_s = recipe.get("stop_s", config["stop_s"])
     assert 0 < stop_s <= 39000 and stop_s+120 <= recipe["limit_s"] <= 39500

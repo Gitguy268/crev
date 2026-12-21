@@ -144,6 +144,10 @@ def collect():
         assert data["parent"]["sha256"] == p["artifacts"][p["student"]["region_branch"]["best"]]["sha256"]
         assert data["manifest"]==config["manifest"] and data["steps"]*config["batch"]==21000*config["epochs"]
         branch=p["student"].setdefault("binding_branch",{})
+    elif config.get("route"):
+        assert data["manifest"]==config["manifest"] and data["samples"]==2183
+        assert data["steps"]*config["batch"]==2183*config["epochs"]
+        branch=p["student"].setdefault("route_branch",{})
     elif config.get("text"):
         import math
         assert data["manifest"]==config["manifest"]
@@ -176,7 +180,7 @@ def collect():
     write("state/quota_ledger.json",ledger)
     p["metrics"][ref] = data
     p["active_kaggle_runs"].remove(ref)
-    if config.get("regions") or config.get("binding") or config.get("text"):
+    if config.get("regions") or config.get("binding") or config.get("text") or config.get("route"):
         p["student"][key] = "COMPLETE" if data["step"] == data["steps"] else "PAUSED"
         branch.update(checkpoint=str(ckpt),last_training=ref)
     elif config["sanity"]:
