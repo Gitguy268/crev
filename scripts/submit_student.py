@@ -35,10 +35,14 @@ def bundle(config, stop_s, parent=None, pause=None):
         files.extend(["src/train/route.py","src/train/route_fit.py"])
     if config.get("fields") or config.get("fields_eval"):
         files.extend(["src/train/fields.py","src/train/fields_fit.py"])
+    if config.get("temporal") and "split" not in config:
+        files+=["src/train/predict.py","scripts/calibrate.py","src/train/temporal.py"]
     for path in files:
         lines = (ROOT / path).read_text().splitlines()
         parts.append("\n".join(line for line in lines if not line.startswith(("from train.","from calibrate import"))))
-    if config.get("fields"):
+    if config.get("temporal") and "split" not in config:
+        parts.append(f"temporal_run({config!r}, start, versions, devices, {stop_s}, {parent!r})\n")
+    elif config.get("fields"):
         parts.append(f"fields_run({config!r}, start, versions, devices, {stop_s}, {parent!r})\n")
     elif config.get("route"):
         parts.append(f"route_run({config!r}, start, versions, devices, {stop_s})\n")
@@ -75,6 +79,11 @@ def submit(name, launch):
         if config.get("fields"):
             packs=[]
             assert config["manifest"]==p["artifacts"]["datasets/fields-fit-v3/fields.json"]["sha256"]
+        if config.get("temporal") and "split" not in config:
+            packs=[]
+            assert set(config["manifests"])=={"validation","calibration","test"}
+            for split,sha in config["manifests"].items():
+                assert sha==p["artifacts"][f"datasets/{split}-v2/{split}.json"]["sha256"]
         for pack in packs:
             file="inputs" if pack=="student" else pack
             key="validation" if pack=="validation" and "split" not in config else "manifest"
@@ -167,6 +176,13 @@ def submit(name, launch):
             if config["split"]!="validation":
                 assert student.get("joined_validation")=="COMPLETE"
                 assert p["metrics"][student["joined_validation_ref"]]["parent"]==parent
+    elif config.get("temporal"):
+        if launch:
+            assert student["joined_test"]=="COMPLETE" and "temporal" not in student
+            assert p["metrics"]["quality"]["v3"]=="FAIL"
+            parent=p["metrics"][student["joined_test_ref"]]["parent"]
+            for branch in branches:
+                assert hashlib.sha256((ROOT/student[branch]["best"]).read_bytes()).hexdigest()==parent[branch]["sha256"]
     elif config.get("binding"):
         if launch:
             assert student["regions"]=="COMPLETE"
@@ -209,6 +225,9 @@ def submit(name, launch):
             calibration="joined_calibration" if config.get("joined") else "calibration"
             assert student.get(calibration) == "COMPLETE"
             assert p["metrics"][student[calibration+"_ref"]]["parent"] == parent
+    elif config.get("temporal"):
+        metadata["kernel_sources"]=[parent[k]["ref"].rsplit("/",1)[0] for k in branches] if parent else []
+        metadata["dataset_sources"]=["lucasvandeweerd/veldiq-"+s+"-v1" for s in config["manifests"]]
     elif config.get("fields"):
         metadata["dataset_sources"]=[p["data"]["fields_fit_v3"]["ref"]]
     elif config.get("text_eval"):

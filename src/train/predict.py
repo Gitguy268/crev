@@ -69,7 +69,8 @@ def predict_case(backbone, tokenizer, head, row, media, reader=None, router=None
             partial=list(predictions(outputs.cpu(),pending))
             if use_reader:
                 detections=reader(overview[0])
-                partial=bind(router,detections,pending,partial)
+                partial=bind(router,detections,pending,partial,
+                             temporal=getattr(specialists,"config",{}).get("temporal",False))
                 if specialists is not None:
                     motion_answers(detections,pending,partial)
                     if fields is not None:

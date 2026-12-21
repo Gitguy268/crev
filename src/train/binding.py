@@ -40,7 +40,7 @@ def binding_inputs(questions):
     return markers,chars,indices
 
 
-def evidence(detections,codes):
+def evidence(detections,codes,temporal=None):
     obj,boxes,highlight,chars=detections
     match=region_matches(obj,chars,codes.expand(len(obj),-1,-1))
     value,pick=match.max(2)
@@ -48,7 +48,12 @@ def evidence(detections,codes):
     active=(match+F.logsigmoid(highlight[:,None])).amax(-1)
     inactive=(match+F.logsigmoid(-highlight[:,None])).amax(-1)
     features=torch.stack((value,active,inactive),-1).clamp_min(-20)
-    return torch.cat((features[0],features[-1]),-1),chosen[-1]
+    combined=torch.cat((features[0],features[-1]),-1)
+    if temporal is not None and len(features)>=3:
+        # A persistent control should survive isolated digit or proposal errors.
+        middle=features.median(0).values
+        combined=torch.where(temporal[:,None],middle.repeat(1,2),combined)
+    return combined,chosen[-1]
 
 
 class RegionBinding(nn.Module):
@@ -63,12 +68,15 @@ class RegionBinding(nn.Module):
 
 
 @torch.no_grad()
-def bind(router,detections,questions,base):
+def bind(router,detections,questions,base,temporal=False):
     codes,text,spans=binding_inputs(questions)
     if not codes:
         return base
     device=detections[0].device
-    vis,rects=evidence(detections,torch.tensor(codes,device=device))
+    pool=None
+    if temporal and len(detections[0])>=3:
+        pool=torch.tensor([questions[i]["primitive"]=="noul" for i,a,b in spans for _ in range(b-a)],device=device)
+    vis,rects=evidence(detections,torch.tensor(codes,device=device),pool)
     values=router(vis,torch.tensor(text,device=device)).tolist()
     results=list(base)
     for i,a,b in spans:

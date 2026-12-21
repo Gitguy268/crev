@@ -24,3 +24,9 @@ python -B scripts/watch_student.py
 ```
 
 For completed runs, rebuild the reports with `python -B scripts/review_v2.py test v3`. Replaying an evaluation never grants release approval.
+
+## Temporal visibility study
+
+The original binding vector concatenates evidence from the first and last frames. A separate diagnostic for clips with three or more frames uses the median across frames for binary numeric visibility. It keeps both halves of the learned input vector at the median value. The change assumes persistent visibility and could miss briefly visible objects. The original model and its results stay immutable.
+
+After the v3 audit, the private recipe v3-temporal-05b may run if the original fails. Only the two visual heads that feed this readout execute. The study first requires perfect accuracy on 60 validation questions, then measures the 60 calibration and 480 test decisions including attacks. The collector verifies every corresponding original logit within 0.0001, re-estimates only the binary visual temperature from calibration and scores all binary questions, retaining unchanged predictions elsewhere. A study cannot promote the model by itself.

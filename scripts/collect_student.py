@@ -165,6 +165,9 @@ def collect():
     if status != "COMPLETE":
         incident(ref, f"Kernel {status}. Inspect filtered logs and recover before retry.")
         raise RuntimeError(status)
+    if config.get("temporal") and "split" not in config:
+        from report_temporal import collect_temporal
+        return collect_temporal(p,ledger,job,ref,config,name,v)
     if config.get("text_eval"):
         from report_text import collect_text
         return collect_text(p,ledger,job,ref,config,name,v)
