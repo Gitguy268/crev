@@ -4,6 +4,7 @@ from torch.nn import functional as F
 from transformers import AutoModelForSequenceClassification,AutoTokenizer
 from train.text_fit import embed_text,text_encoder
 from train.route import route_inputs
+from train.fields import FIN_ORDER,financial_state,financial_input
 
 NLI="kweinmeister/distilbert-mnli"
 NLI_REV="4a3a22a828d926b70e82c71519bebc3179327ca0"
@@ -74,10 +75,13 @@ def text_plan(state,questions,config):
 
 
 class TextReadouts:
-    def __init__(self,head,route,config):
+    def __init__(self,head,route,config,fields=None):
         self.head,self.route,self.config=head,route,config
         self.tokenizer,self.encoder=text_encoder()
         self.modules=[head,route,self.encoder]
+        self.fields=fields
+        if fields is not None:
+            self.modules.append(fields)
         if config["nli"]:
             self.nli_tok=AutoTokenizer.from_pretrained(NLI,revision=NLI_REV,trust_remote_code=False)
             self.nli=AutoModelForSequenceClassification.from_pretrained(NLI,revision=NLI_REV,use_safetensors=True,
@@ -106,6 +110,16 @@ class TextReadouts:
             for i,j in enumerate(idx):
                 out[j]=dict(logits=scores[i,:lengths[i]].tolist(),readout="route")
         idx=[i for i,(tag,_) in plans.items() if tag=="nli"]
+        if idx and self.fields is not None:
+            facts=financial_state(state)
+            aligned={j:financial_input(facts,questions[j]["question"]) for j in idx} if facts else {}
+            selected=[j for j,x in aligned.items() if x is not None]
+            if selected:
+                scores=self.fields.finance(torch.tensor([aligned[j] for j in selected],device="cuda"))
+                for j,z in zip(selected,scores,strict=True):
+                    order=[FIN_ORDER.index(label) for label in questions[j]["options"]]
+                    out[j]=dict(logits=z[order].tolist(),readout="finance")
+                idx=[j for j in idx if j not in out]
         if idx:
             scores=entailment(self.nli,self.nli_tok,state,[questions[j]["question"] for j in idx])
             for i,j in enumerate(idx):

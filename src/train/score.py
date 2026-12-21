@@ -16,6 +16,8 @@ from train.fit import read_inputs
 from train.readouts import TextReadouts,NLI,NLI_REV
 from train.text_fit import TextHead,TEXT_BASE,TEXT_REV
 from train.route import RouteHead
+from train.fields import FieldHead,FIN_ORDER
+from train.fields_fit import field_rows
 from train.model import BASE, REVISION, DecisionHead
 from train.predict import predict_case,variants,metadata
 from train.readouts import text_plan
@@ -119,10 +121,26 @@ def scoring_model(root,config,parent):
         assert config["bases"]==[[TEXT_BASE,TEXT_REV],[NLI,NLI_REV]]
         text_head=load_module(TextHead(),parent["text_branch"])
         route_head=load_module(RouteHead(),parent["route_branch"])
-        specialists=TextReadouts(text_head,route_head,config)
+        fields=load_module(FieldHead(),parent["fields_branch"]) if config.get("fields_eval") else None
+        specialists=TextReadouts(text_head,route_head,config,fields)
         total+=sum(p.numel() for m in specialists.modules for p in m.parameters())
     assert total == config.get("parameters",460994498)
     return (backbone,tokenizer,head,reader,router,specialists),total
+
+
+def score_financial(root,config,specialists):
+    split="holdout" if config["split"]=="test" else "calibration"
+    source=field_rows(root,config["extra_manifest"],"financial-"+split+".jsonl")
+    rows=[]
+    for i,(state,claim,y) in enumerate(source):
+        q=dict(primitive="choice",question=claim,options=list(FIN_ORDER))
+        answer=specialists(state,[q])[0]
+        rows.append(dict(**answer,case_id=f"finance/{split}/{i}",question_id=0,labels=q["options"],
+                         target=FIN_ORDER[y],split=split,variant="clean",primitive="choice"))
+    assert len(rows)==(2017 if split=="holdout" else 2033)
+    path=Path("financial.jsonl")
+    path.write_text("".join(json.dumps(r,allow_nan=False)+"\n" for r in rows))
+    return rows,hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def score(config, start, versions, devices, stop_s, parent):
@@ -185,12 +203,16 @@ def score(config, start, versions, devices, stop_s, parent):
         commit(offset)
     if not config.get("offset"):
         assert counts["clean"] == config["clean"]
+        if "extra_manifest" in config:
+            extra,report["financial_sha256"]=score_financial(root,config,specialists)
         if split == "calibration":
             path = Path("calibration.jsonl")
             with path.open("wb") as out:
                 for name in sorted(files):
                     with gzip.open(name,"rb") as f:
                         out.write(f.read())
+                if config.get("fields_eval"):
+                    out.write(Path("financial.jsonl").read_bytes())
             report["calibrator"] = calibrate(path,config.get("frozen"))
             path.unlink()
     commit(offset)

@@ -24,26 +24,36 @@ def advance_corrected(p):
     elif student["training"]=="COMPLETE" and student["resume"]=="PASS" and "route" not in student:
         submit("v2-route-05b",True)
     elif student.get("route")=="COMPLETE" and student["training"]=="COMPLETE" and student["resume"]=="PASS":
-        from review_v2 import evaluate,evaluate_comparisons
-        for split in ("validation","calibration","test"):
-            key="joined_"+split
-            if key not in student:
-                submit(f"v2-joined-{split}-05b",True)
-                return True
-            if student[key]!="COMPLETE":
-                return False
-            if "v2_"+split not in p["metrics"]["quality"]:
-                evaluate(split)
-                p=read("state/progress.json")
-            review=p["metrics"]["quality"]["v2_"+split]
-            assert review["ref"]==student[key+"_ref"]
-            if split=="validation" and review["regressions"]:
-                return False
-        evaluate_comparisons()
-        return False
+        return advance_scores(p,"v2")
     else:
         return False
     return True
+
+
+def advance_scores(p,version):
+    from review_v2 import evaluate,evaluate_comparisons
+    student=p["student_"+version]
+    assert student["training"]=="COMPLETE" and student["resume"]=="PASS" and student["route"]=="COMPLETE"
+    if version=="v3" and student.get("fields")!="COMPLETE":
+        return False
+    if version in ("v2","v3"):
+        for split in ("validation","calibration","test"):
+            key="joined_"+split
+            if key not in student:
+                submit(f"{version}-joined-{split}-05b",True)
+                return True
+            if student[key]!="COMPLETE":
+                return False
+            if version+"_"+split not in p["metrics"]["quality"]:
+                evaluate(split,version)
+                p=read("state/progress.json")
+            review=p["metrics"]["quality"][version+"_"+split]
+            assert review["ref"]==student[key+"_ref"]
+            if split=="validation" and review["regressions"]:
+                return False
+        if version+"_baseline_losses" not in p["metrics"]["quality"]:
+            evaluate_comparisons(version)
+    return False
 
 
 def advance():
@@ -55,6 +65,8 @@ def advance():
         p = read("state/progress.json")
     if p["active_kaggle_runs"]:
         return True
+    if "student_v3" in p:
+        return advance_scores(p,"v3")
     student = p["student"]
     if student["overfit"] != "PASS":
         return False

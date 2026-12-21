@@ -7,6 +7,7 @@ from PIL import Image
 import torch
 
 from train.model import encode
+from train.fields import row_order
 from train.binding import bind,query_codes,motion_code,motion_answers
 from train.validation import predictions
 
@@ -56,7 +57,10 @@ def predict_case(backbone, tokenizer, head, row, media, reader=None, router=None
         remaining=[i for i in range(len(questions)) if i not in answers]
         if remaining:
             pending=[questions[i] for i in remaining]
-            use_reader=reader is not None and images and any(query_codes(q) or (specialists is not None and motion_code(q)) for q in pending)
+            fields=getattr(specialists,"fields",None)
+            use_reader=reader is not None and images and any(
+                query_codes(q) or (specialists is not None and motion_code(q)) or
+                (fields is not None and row_order(q)) for q in pending)
             overview=[] if use_reader else None
             features=encode(backbone,tokenizer,state,images,pending,overview=overview)
             outputs=head(*features)
@@ -68,6 +72,8 @@ def predict_case(backbone, tokenizer, head, row, media, reader=None, router=None
                 partial=bind(router,detections,pending,partial)
                 if specialists is not None:
                     motion_answers(detections,pending,partial)
+                    if fields is not None:
+                        fields.answer(overview[0],detections,pending,partial)
             answers.update(zip(remaining,partial,strict=True))
         values=[answers[j] for j in range(len(questions))]
         if specialists is not None:

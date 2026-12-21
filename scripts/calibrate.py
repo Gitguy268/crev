@@ -89,8 +89,15 @@ def fit(rows,frozen=None):
             items=[(r["logits"],index(r)) for r in group]
             route=group[0]["readout"]
             t=1.
-            if route=="intent":
+            if route=="finance":
+                assert len(items)==2033
+                t=max(.67,min(1.5,temperature(items)))
+            elif route=="intent":
                 t=frozen["intent"]
+            elif "finance/choice" in by_route:
+                # The moderation proxies lack calibration labels for the requested rubric.
+                if name in ("vision/box","vision/noul") and len(items)>=200:
+                    t=max(.90,min(1.1,temperature(items)))
             elif route!="general" and any(z[y]<max(z) for z,y in items):
                 t=max(.67,min(1.5,temperature(items)))
             entry=dict(n=len(group),temperature=t)
@@ -102,6 +109,8 @@ def fit(rows,frozen=None):
                 if any(not y for _,y in confidence):
                     entry["confidence_temperature"]=max(.67,min(1.5,temperature(confidence)))
             routes[name]=entry
+        if "finance/choice" in by_route:
+            return dict(routes=routes,frozen=frozen,proxy_identity=True)
         return dict(routes=routes,frozen=frozen)
     return result
 
@@ -113,6 +122,8 @@ def calibration_key(r):
 def settings(r,params):
     kind=r["primitive"]
     if "routes" in params:
+        if params.get("proxy_identity") and r["readout"]=="proxy":
+            return {}
         if r["readout"] in ("attribute","proxy"):
             return {"temperature":params["frozen"][r["attribute"]]}
         return params["routes"].get(calibration_key(r),{})

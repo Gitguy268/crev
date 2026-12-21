@@ -42,7 +42,10 @@ def collect_scores(p, ledger, job, ref, config, name, v):
             assert len(data["peak_per_gpu"])==2 and min(data["peak_per_gpu"])>0
             assert len(data["groups_per_gpu"])==2 and min(data["groups_per_gpu"])>0
             assert sum(data["groups_per_gpu"])==data["completed_groups"]-config.get("offset",0)
-            for branch in ("region_branch","binding_branch","text_branch","route_branch"):
+            branches=["region_branch","binding_branch","text_branch","route_branch"]
+            if config.get("fields_eval"):
+                branches.append("fields_branch")
+            for branch in branches:
                 expected=p["artifacts"][student[branch]["best"]]["sha256"]
                 assert data["parent"][branch]["sha256"]==expected
             if config.get("nli"):
@@ -74,6 +77,26 @@ def collect_scores(p, ledger, job, ref, config, name, v):
     complete = not offset and end == groups
     if complete:
         assert counts["clean"] == config["clean"]
+        if "extra_manifest" in config:
+            path=folder/"financial.jsonl"
+            if not (ROOT/path).exists():
+                preflight(20_000_000)
+                command("kaggle","kernels","output",ref,"-q","-p",str(folder),"--file-pattern",r"^financial\.jsonl$")
+            assert hashlib.sha256((ROOT/path).read_bytes()).hexdigest()==data["financial_sha256"]
+            paths.append(path)
+            subset="holdout" if split=="test" else "calibration"
+            directory=ROOT/f"datasets/fields-{subset}-v3"
+            assert hashlib.sha256((directory/"fields.json").read_bytes()).hexdigest()==config["extra_manifest"]
+            file=directory/f"financial-{subset}.jsonl"
+            assert hashlib.sha256(file.read_bytes()).hexdigest()==read(directory/"fields.json")[file.name]
+            extra=list(map(json.loads,(ROOT/path).read_bytes().splitlines()))
+            assert len(extra)==(2017 if split=="test" else 2033)
+            for i,(r,(_,_,y)) in enumerate(zip(extra,map(json.loads,file.read_bytes().splitlines()),strict=True)):
+                assert r["case_id"]==f"finance/{subset}/{i}" and r["split"]==subset
+                assert r["labels"]==["contradiction","entailment","neutral"] and r["target"]==r["labels"][y]
+                assert r["readout"]=="finance" and len(r["logits"])==3
+            if split=="calibration":
+                calibration.extend(extra)
         if split == "calibration":
             import math
             check=fit(calibration,config.get("frozen"))
@@ -92,6 +115,10 @@ def collect_scores(p, ledger, job, ref, config, name, v):
                 assert counts[k] == 39060
             for k in ("text_attack","image_attack","nonsense"):
                 assert counts[k] == 2880
+        if "extra_manifest" in config:
+            from metrics import summarize
+            params=(data if split=="calibration" else p["metrics"][student["joined_calibration_ref"]])["calibrator"]["parameters"]
+            data["financial_metrics"]=dict(split=subset,raw=summarize(extra,{}),calibrated=summarize(extra,params))
     split = config.get("baseline",split)
     if config.get("joined"):
         split="joined_"+split

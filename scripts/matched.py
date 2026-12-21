@@ -27,14 +27,15 @@ def correct(r):
     return winner(r,distribution(r["logits"]))==index(r)
 
 
-def matched(key,corrected=False):
+def matched(key,corrected=False,version="v2"):
+    assert version in ("v2","v3")
     assert key in ("0.8B","2B")
     preflight(1_000_000_000)
     p=read("state/progress.json")
     cases=collect_cases(p,key)
     check_rows(cases,"test",True)
     base=[r for rows in cases.values() for r in rows]
-    student=p["student_v2" if corrected else "student"]
+    student=p["student_"+version if corrected else "student"]
     if corrected:
         from rescore_motion import corrected as motion_targets
         fixes=motion_targets("test",p)
@@ -60,7 +61,7 @@ def matched(key,corrected=False):
               delta={k:dict(n=len(v),accuracy=mean(v),wins=v.count(1),losses=v.count(-1),ties=v.count(0))
                      for k,v in gains.items()},
               baseline=score_rows(base,{}),student_calibrated=score_rows([r for _,r in pairs],params))
-    prefix="v2-" if corrected else ""
+    prefix=version+"-" if corrected else ""
     path=f"evals/{prefix}matched-{key}-metrics.json"
     write(path,data)
     record(p,[path])

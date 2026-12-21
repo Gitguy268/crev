@@ -7,10 +7,11 @@ from report_scores import collect_cases,check_rows,score_rows
 from resume_data import preflight,read,write,record
 
 
-def evaluate(split):
+def evaluate(split,version="v2"):
+    assert version in ("v2","v3")
     preflight(1_000_000_000)
     p=read("state/progress.json")
-    student=p["student_v2"]
+    student=p["student_"+version]
     key="joined_"+split
     ref=student[key+"_ref"]
     run=p["metrics"][ref]
@@ -28,11 +29,17 @@ def evaluate(split):
         prior=read("evals/combined_validation.json")["cells"]
         corrected=read("evals/motion_corrected.json")["joined_validation"]["corrected_stream_choices"]["accuracy"]
         prior["streams/choice"]["current"]=corrected
+        previous="v1" if version=="v2" else "v2"
+        if version=="v3":
+            prior_v2=read("evals/v2-validation-metrics.json")["validation"]
+            for name in prior:
+                prior[name]["current"]=prior_v2[name]["v2"]
+            assert out["readouts"]["action"]==60
         summary={}
         for name,old in prior.items():
             value=out["raw"]["metrics"]["domain/"+name.replace("/iou","/box")]
             new=value["miou" if name.endswith("/iou") else "accuracy"]
-            summary[name]=dict(v1=old["current"],v2=new,delta=new-old["current"])
+            summary[name]={previous:old["current"],version:new,"delta":new-old["current"]}
             if new<old["current"]-1e-6 or (old["uniform"] is not None and new<=old["uniform"]):
                 failures.append(name)
         assert len(summary)==20
@@ -44,6 +51,16 @@ def evaluate(split):
         assert out["readouts"]["motion"]==60 and out["readouts"]["intent"]==220
         assert out["readouts"]["route"]==146
     else:
+        if version=="v3":
+            out["supplemental_finance"]=run["financial_metrics"]
+            assert out["readouts"]["action"]==(120 if split=="test" else 60)
+            if split=="test":
+                prior=read("evals/v2-test-metrics.json")["raw"]["metrics"]
+                for name,r in out["raw"]["metrics"].items():
+                    if name.startswith("domain/"):
+                        for field in ("accuracy","miou"):
+                            if field in r and r[field]<prior[name][field]-1e-6:
+                                failures.append(name+"/"+field+" vs v2")
         calibration=p["metrics"][student["joined_calibration_ref"]]
         assert calibration["parent"]==run["parent"]
         out["calibrated"]=score_rows(rows,calibration["calibrator"]["parameters"])
@@ -58,23 +75,23 @@ def evaluate(split):
                     if items[order]["flip_rate"]>=.03:
                         failures.append(domain+"/"+order)
     out["regressions"]=failures
-    path=f"evals/v2-{split}-metrics.json"
+    path=f"evals/{version}-{split}-metrics.json"
     write(path,out)
-    p["metrics"]["quality"]["v2_"+split]=dict(ref=ref,regressions=failures,readouts=out["readouts"])
+    p["metrics"]["quality"][version+"_"+split]=dict(ref=ref,regressions=failures,readouts=out["readouts"])
     record(p,[path])
     print("verified",split,out["readouts"],failures,flush=True)
     return out
 
 
-def evaluate_comparisons():
+def evaluate_comparisons(version="v2"):
     for key in ("0.8B","2B"):
-        matched(key,corrected=True)
+        matched(key,corrected=True,version=version)
     p=read("state/progress.json")
     gaps={}
     for key in ("0.8B","2B"):
-        changes=read(f"evals/v2-matched-{key}-metrics.json")["delta"]
+        changes=read(f"evals/{version}-matched-{key}-metrics.json")["delta"]
         gaps[key]={k:v["accuracy"] for k,v in changes.items() if k.startswith("domain/") and v["accuracy"]<0}
-    p["metrics"]["quality"]["v2_baseline_losses"]=gaps
+    p["metrics"]["quality"][version+"_baseline_losses"]=gaps
     p["metrics"]["quality"]["combined_reevaluation"]="COMPLETE"
     record(p,[])
 
@@ -82,6 +99,7 @@ def evaluate_comparisons():
 if __name__=="__main__":
     import sys
     assert sys.argv[1] in ("validation","calibration","test")
-    evaluate(sys.argv[1])
+    version=sys.argv[2] if len(sys.argv)>2 else "v2"
+    evaluate(sys.argv[1],version)
     if sys.argv[1]=="test":
-        evaluate_comparisons()
+        evaluate_comparisons(version)

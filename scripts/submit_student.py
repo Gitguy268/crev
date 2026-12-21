@@ -84,13 +84,20 @@ def submit(name, launch):
     if config.get("specialists"):
         assert config["corrected"] and config["joined"]
         branches+=["text_branch","route_branch"]
+        if config.get("fields_eval"):
+            branches.append("fields_branch")
+            if launch:
+                assert student["fields"]=="COMPLETE" and job_key(config) not in student
+                branch=student["fields_branch"]
+                winner=next(r for r in p["metrics"][branch["best_ref"]]["validation"] if r["step"]==branch["best_step"])
+                assert min(winner["accuracy"].values())>.60
         registry={(row["name"],row["revision"]) for row in read("licenses.json") if row["role"]=="base"}
         assert all(tuple(x) in registry for x in config["bases"])
         if launch:
             assert student["text"]==student["route"]=="COMPLETE"
             assert student["text_calibration"]=="COMPLETE"
             if config["split"]!="validation":
-                review=p["metrics"]["quality"]["v2_validation"]
+                review=p["metrics"]["quality"][student_key(config).split("_")[1]+"_validation"]
                 assert not review["regressions"] and review["ref"]==student["joined_validation_ref"]
             assert config["frozen"]==read("evals/text_calibration-metrics.json")["temperatures"]
     if config.get("text_eval"):
@@ -156,7 +163,7 @@ def submit(name, launch):
                 part = student[branch]
                 digest = p["artifacts"][part["best"]]["sha256"]
                 assert hashlib.sha256((ROOT/part["best"]).read_bytes()).hexdigest()==digest
-                parent[branch]=dict(ref=part["last_training"],sha256=digest)
+                parent[branch]=dict(ref=part.get("best_ref",part["last_training"]),sha256=digest)
             if config["split"]!="validation":
                 assert student.get("joined_validation")=="COMPLETE"
                 assert p["metrics"][student["joined_validation_ref"]]["parent"]==parent
@@ -214,6 +221,10 @@ def submit(name, launch):
         metadata["dataset_sources"].append("lucasvandeweerd/veldiq-validation-v1")
     if corrected and not config.get("fields"):
         metadata["dataset_sources"]=[ref.removesuffix("-v1")+"-v2" for ref in metadata["dataset_sources"]]
+    if config.get("fields_eval") and config["split"]!="validation":
+        suffix="holdout" if config["split"]=="test" else "calibration"
+        assert p["artifacts"][f"datasets/fields-{suffix}-v3/fields.json"]["sha256"]==config["extra_manifest"]
+        metadata["dataset_sources"].append(p["data"]["fields_"+suffix+"_v3"]["ref"])
     stop_s = recipe.get("stop_s", config["stop_s"])
     assert 0 < stop_s <= 39000 and stop_s+120 <= recipe["limit_s"] <= 39500
     source = bundle(config, stop_s, parent, recipe.get("pause"))
