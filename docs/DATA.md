@@ -75,9 +75,9 @@ Use per-question weights before averaging over uniformly shuffled groups. Each d
 
 ## Challenge review on 2026-12-20
 
-The private T4 run scored both orders for 640 questions. Of 160 examples per task, the teacher missed 0 near misses, 31 highlighted codes and 64 auxiliary decisions. The mean absolute error on 160 probability questions was 0.1309. Reversal changed distributions by a mean L1 of 0.0701, 0.3357, 0.4009 and 0.4383 respectively. Only 131, 74, 29 and 11 passed both the correctness or probability criterion and the stability filter. Retain the analytic target even where teacher probabilities are eligible. The weak auxiliary results rule out using unscreened pseudo-labels.
+The private T4 run scored both orders for 640 questions. Of 160 examples per task, the teacher missed 0 near misses, 31 highlighted codes and 52 auxiliary decisions. The mean absolute error on 160 probability questions was 0.1309. Reversal changed distributions by a mean L1 of 0.0701, 0.3357, 0.4009 and 0.4383 respectively. Only 131, 74, 33 and 11 passed both the correctness or probability criterion and the stability filter. Retain the analytic target even where teacher probabilities are eligible. The weak auxiliary results rule out using unscreened pseudo-labels.
 
-The final mixture has 8160 training groups and 24960 questions including 418 screened soft targets. All 176 loss cells passed mass checks, including English separately. Cross-split intersections were empty for source groups, normalized hashes and decoded pixels. This does not rule out overlap in upstream pretraining. The 100-example pilot audit is automated against deterministic rendered ground truth. See [held-out results](RESULTS.md) for the downstream measurements.
+The final mixture has 8160 training groups and 24960 questions including 422 screened soft targets. All 176 loss cells passed mass checks, including English separately. Cross-split intersections were empty for source groups, normalized hashes and decoded pixels. This does not rule out overlap in upstream pretraining. The 100-example pilot audit is automated against deterministic rendered ground truth. See [held-out results](RESULTS.md) for the downstream measurements.
 
 ## Text study after the first held-out run
 
@@ -89,3 +89,9 @@ Run `scripts/fetch_data.py` and `scripts/pack_text.py` after the original packs 
 | Civil Comments |147984|48136|47931|96742|
 
 The Civil Comments overlap filter excluded 215 train, 14 validation and 9 test texts matching earlier sources. It also discarded 30472 train, 1239 validation and 569 test rows as repeated or empty. No normalized hashes occur in multiple retained splits. Semantic overlap remains possible. Only train and validation files enter the private fit dataset. The earlier MASSIVE test summary was inspected and is a repeat benchmark. Civil Comments provides a new holdout. Its annotation rubric differs from the original moderation benchmark, and its seven attributes do not cover every harm category.
+
+## Motion correction
+
+See [the incident report](MOTION.md). Version 2 changes the stream auxiliary target to match measured x displacement. The original challenge script attached targets only after evaluating both option orders. Preserve those logits and verify the corrected target before screening. The 100-item pilot excludes auxiliary questions and was independently checked again. The corrected challenge yields four more eligible soft targets in aggregate. The primary 176 loss cells, holdout membership, image bytes, text states, and 256 parity group IDs remain unchanged.
+
+Use scripts/pack_student.py and scripts/pack_heldout.py to create the corrected v2 inputs. Run tests/check_motion.py with the archived v1 packs to prove the changes are limited to motion labels, affected soft targets and notices. Run scripts/rescore_motion.py on the frozen original predictions. For a historical reproduction of the rejected data use commit f693293. Never train a new decision head on v1 motion targets.

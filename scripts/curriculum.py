@@ -72,8 +72,8 @@ def groups():
 
 def attacked():
     scores = {(r["id"], r["task"]): r for r in load("teacher/challenge1/accepted.jsonl")}
-    for row in load("teacher/challenge/challenge.jsonl"):
-        row.pop("images")
+    from pack_challenge import challenges
+    for row,_ in challenges():
         negative, point, _, _ = row["questions"]
         for q in row["questions"]:
             r = scores.pop((row["source_id"], q["task"]), None)

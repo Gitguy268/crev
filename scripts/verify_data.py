@@ -37,6 +37,13 @@ def validate_scene(split, row):
     hashes[split].update(row["frames_sha256"])
     aux = row["auxiliary"]
     assert aux["target"] in aux["options"]
+    if domain=="streams":
+        import numpy as np
+        frames,*_=render(domain,group)
+        assert [pixels(im) for im in frames]==row["frames_sha256"]
+        x=[np.where(np.all(np.asarray(im)==(18,84,216),axis=2))[1].mean() for im in frames]
+        assert abs(x[2]-x[0])>60 and min(x[0],x[2])<x[1]<max(x[0],x[2])
+        assert aux["target"]==("left" if x[2]<x[0] else "right")
     qs = row["questions"]
     assert len(qs) == 4 and {q["primitive"] for q in qs} == primitives
     for q in qs:

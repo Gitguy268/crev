@@ -1,5 +1,7 @@
 # Matched comparisons
 
+> The v1 motion labels were reversed. See the [corrected stream metrics](MOTION.md). Treat the original motion and pooled choice numbers below as historical only.
+
 Each adapter sees the same 15,912 clean decisions across 6,886 states. The table compares the original 462,319,859-parameter checkpoint to each separately evaluated baseline. The protocol is documented in [Evaluation](EVALUATION.md). Reproduce with `python3 -B scripts/matched.py 0.8B`, the corresponding 2B command and `python3 -B scripts/comparison.py` after collecting the predictions.
 
 A positive difference favors Veldiq. The generated scenes and routes reuse training templates. Moderation and FinCalc were evaluation-only for the student. The remaining real-data tasks have training examples from separate splits. Accuracy alone is misleading for imbalanced labels. No box comparisons are available.

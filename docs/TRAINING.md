@@ -1,5 +1,7 @@
 # First 0.5B experiment
 
+> The v1 motion labels were reversed. See the [corrected stream metrics](MOTION.md). Treat the original motion and pooled choice numbers below as historical only.
+
 Keep the source splits on the mounted project drive. All model execution takes place in private Kaggle scripts. The first experiment freezes the pinned 460,173,504-parameter SmolVLM2 encoder and fits an 820,994-parameter head. The checkpoint stores the frozen model reference and the full mutable state. A standalone export must materialize the pinned backbone.
 
 ## Input and objective

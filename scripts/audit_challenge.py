@@ -10,7 +10,8 @@ from storage import ROOT, save
 
 folder = ROOT / "datasets/teacher"
 challenge = (folder / "challenge/challenge.jsonl").read_bytes()
-assert hashlib.sha256(challenge).hexdigest() == "540e56061ea908cbd354aa363d170b71bdf8825eb7a78d0291b5a150635185e5"
+assert hashlib.sha256(challenge).hexdigest() in ("540e56061ea908cbd354aa363d170b71bdf8825eb7a78d0291b5a150635185e5",
+    "4e454b293c0e197fb95f0a63c8c5e3a895f81218e3fd49371a26058163d60222")
 results = list(map(json.loads, (folder / "challenge1/soft.jsonl").read_bytes().splitlines()))
 assert len(results) == 640
 expected = {}
@@ -24,7 +25,12 @@ for r in results:
     q = expected.pop((r["id"], r["task"]))
     opts = q.get("options", ["no", "yes"])
     target = q["target"] if q["primitive"] == "noul" else opts.index(q["target"])
-    assert r["options"] == opts and r["target"] == target and r["primitive"] == q["primitive"]
+    assert r["options"] == opts and r["primitive"] == q["primitive"]
+    if r["id"].startswith("v1/streams/") and r["task"]=="auxiliary" and r["target"]!=target:
+        # The original run logged the reversed target after computing both blind scores.
+        assert r["target"]==1-target and set(opts)=={"left","right"}
+        r["target"]=target
+    assert r["target"]==target
     assert r["revision"] == "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
     a, b, p = r["first"], r["reverse"], r["probabilities"]
     for dist in [a, b, p]:

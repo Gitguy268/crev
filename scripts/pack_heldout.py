@@ -10,16 +10,16 @@ import pyarrow.parquet as pq
 
 from materialize import binary
 from public_pools import LOCALES, RAW, encode
-from resume_data import v1_notice, preflight, read, record, ROOT, save, write
+from resume_data import preflight, read, record, ROOT, save, write
 from scenes import DOMAINS, pixels, render
 
 
 def build(split):
     assert split in ("validation","calibration","test")
     p = read("state/progress.json")
-    assert p["gates"][:2] == ["PASS","PASS"]
+    assert p["gates"][0]=="PASS" and p["gates"][1] in ("PASS","RECHECK")
     preflight(2_000_000_000)
-    folder = ROOT / f"datasets/{split}-v1"
+    folder = ROOT / f"datasets/{split}-v2"
     folder.mkdir(exist_ok=True)
     manifest = read("datasets/hashes/manifest.json")["sha256"]
     raw = read("datasets/hashes/raw.json")
@@ -117,13 +117,13 @@ def build(split):
     assert train.isdisjoint(r["source_id"] for r in rows)
     store("cases.jsonl", b"".join(map(encode, rows)))
     for name in ["NOTICE","LICENSE","licenses.json"]:
-        store(name,v1_notice(name))
+        store(name,(ROOT/name).read_bytes())
     write(folder / f"{split}.json",hashes)
-    write(folder / "dataset-metadata.json",dict(title=f"Veldiq {split.title()} V1",
-          id=f"lucasvandeweerd/veldiq-{split}-v1",licenses=[dict(name="other")],
+    write(folder / "dataset-metadata.json",dict(title=f"Veldiq {split.title()} V2",
+          id=f"lucasvandeweerd/veldiq-{split}-v2",licenses=[dict(name="other")],
           description="Private evaluation only. See NOTICE and licenses.json for attribution and original terms."))
     assert {x.name for x in folder.iterdir()} == set(hashes) | {f"{split}.json","dataset-metadata.json"}
-    path = f"datasets/{split}-v1/{split}.json"
+    path = f"datasets/{split}-v2/{split}.json"
     p["data"][split+"_pack"] = counts
     record(p,[path])
     print(counts,p["artifacts"][path])

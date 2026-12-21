@@ -4,6 +4,8 @@ Private research on single-pass multimodal decisions and visual grounding. The f
 
 [Architecture](docs/ARCHITECTURE_DECISION.md) · [Data](docs/DATA.md) · [Training](docs/TRAINING.md) · [Evaluation](docs/EVALUATION.md) · [License audit](LICENSE_AUDIT.md) · [Pinned inputs](licenses.json)
 
+[Motion label correction](docs/MOTION.md) supersedes the original stream and pooled choice results. The first student trained with inverted motion targets and is quarantined. The two comparison models use frozen predictions. After correction, Veldiq and OpenJev 0.8B each scored 56.50% on stream choices.
+
 ## 0.5B validation
 
 The current checkpoint combines a frozen SmolVLM2 backbone, a decision head, a numeric region reader and a small network associating queries with regions. There are 462,319,859 model parameters before post-hoc calibration. The validation run used 851 groups and 2,051 clean questions. These examples informed model selection.
@@ -13,7 +15,7 @@ The current checkpoint combines a frozen SmolVLM2 backbone, a decision head, a n
 | General | 100% | 44.3% | 100% | 100% | .997 |
 | GUI | 100% | 57.2% | 100% | 100% | .995 |
 | Documents | 100% | 65.1% | 100% | 100% | .992 |
-| Streams | 100% | 58.1% | 100% | 100% | .997 |
+| Streams | 100% | 51.2% | 100% | 100% | .997 |
 
 The perfect columns reflect narrow procedural tasks. The score task counts two to five codes. Localization and presence use numeric controls in rendered layouts, with one present and one absent query per scene. The numbers do not establish performance on natural photographs or real interfaces. The binary documents column includes 34 generated policy questions. The independent moderation results are substantially worse.
 

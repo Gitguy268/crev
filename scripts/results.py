@@ -50,7 +50,7 @@ def generate():
     lang={k:dict(raw=summarize(g,{}),calibrated=summarize(g,params)) for k,g in sorted(groups.items())}
     write("evals/massive_languages.json",lang)
     save("docs/reliability.svg",reliability_chart(data))
-    lines=["# Veldiq 0.5B · first held-out evaluation","",
+    lines=["# Veldiq 0.5B · first held-out evaluation","","> The v1 motion labels were reversed. See the [corrected stream metrics](MOTION.md). Treat the original motion and pooled choice numbers below as historical only.","",
         "**Gate 2 failed. Keep this checkpoint private.** Calibration increased binary ECE, Brier and NLL. Moderation ranks positives only slightly above chance. Invoice and grid direction choices barely exceed uniform random guessing.","",
         "Run `python3 -B scripts/report_scores.py joined_test` then `python3 -B scripts/results.py` with the private prediction shards. The [full metrics](../evals/joined_test-metrics.json) cover 40,300 states and 50,286 clean decisions. See [protocol and split definitions](EVALUATION.md). All decisions here were held out of student training and calibration. Future revisions informed by these findings must mark this set as previously inspected.","",
         "## Domain and source results","",

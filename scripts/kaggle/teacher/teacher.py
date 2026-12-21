@@ -39,7 +39,7 @@ from transformers import AutoProcessor, Qwen3_5ForConditionalGeneration
 
 path, = Path("/kaggle/input").rglob("challenge.jsonl")
 data = path.read_bytes()
-assert hashlib.sha256(data).hexdigest() == "540e56061ea908cbd354aa363d170b71bdf8825eb7a78d0291b5a150635185e5"
+assert hashlib.sha256(data).hexdigest() == "4e454b293c0e197fb95f0a63c8c5e3a895f81218e3fd49371a26058163d60222"
 rows = [json.loads(line) for line in data.splitlines()]
 assert len(rows) == 160 and all("/train/" in row["source_id"] for row in rows)
 name = "Qwen/Qwen3.5-4B"

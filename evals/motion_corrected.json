@@ -1,0 +1,2112 @@
+{
+  "joined_validation": {
+    "ref": "lucasvandeweerd/veldiq-joined-validation-05b/1",
+    "changed": {
+      "clean": 60
+    },
+    "original_motion_accuracy": 0.6666666666666666,
+    "corrected_motion": {
+      "n": 60,
+      "accuracy": 0.3333333333333333,
+      "auroc": 0.30833333333333335,
+      "macro_f1": 0.3142857142857143,
+      "nll": 0.726827172289269,
+      "brier": 0.5335378265151152,
+      "ece": 0.2074209632545739,
+      "bins": [
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 16,
+          "p": 0.5150106666120954,
+          "observed": 0.375
+        },
+        {
+          "n": 44,
+          "p": 0.5501156165791116,
+          "observed": 0.3181818181818182
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        }
+      ],
+      "confidence": {
+        "ece": 0.2102820714572022,
+        "bins": [
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 14,
+            "p": 0.5133881254302927,
+            "observed": 0.42857142857142855
+          },
+          {
+            "n": 46,
+            "p": 0.5528150115523486,
+            "observed": 0.30434782608695654
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          }
+        ]
+      }
+    },
+    "corrected_stream_choices": {
+      "n": 291,
+      "accuracy": 0.5120274914089347,
+      "auroc": 0.8031757317217679,
+      "macro_f1": 0.8937623247733253,
+      "nll": 0.836488881623543,
+      "brier": 0.49418038264808367,
+      "ece": 0.08678922462638262,
+      "bins": [
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 60,
+          "p": 0.26416548218692165,
+          "observed": 0.23333333333333334
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 16,
+          "p": 0.5150106666120954,
+          "observed": 0.375
+        },
+        {
+          "n": 123,
+          "p": 0.5736010719091802,
+          "observed": 0.4146341463414634
+        },
+        {
+          "n": 32,
+          "p": 0.6116715060532147,
+          "observed": 0.5625
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 60,
+          "p": 0.9993475878210585,
+          "observed": 1.0
+        }
+      ],
+      "confidence": {
+        "ece": 0.09041864167410761,
+        "bins": [
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 60,
+            "p": 0.2503216826561935,
+            "observed": 0.23333333333333334
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 14,
+            "p": 0.5133881254302927,
+            "observed": 0.42857142857142855
+          },
+          {
+            "n": 104,
+            "p": 0.5728285899473574,
+            "observed": 0.34615384615384615
+          },
+          {
+            "n": 53,
+            "p": 0.6130759850236464,
+            "observed": 0.6226415094339622
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 60,
+            "p": 0.9996009356083717,
+            "observed": 1.0
+          }
+        ]
+      }
+    },
+    "raw_stream_choices": {
+      "n": 291,
+      "accuracy": 0.5120274914089347,
+      "auroc": 0.8021938956883855,
+      "macro_f1": 0.8937623247733253,
+      "nll": 0.8123146147953564,
+      "brier": 0.48876744323651006,
+      "ece": 0.07043443841874084,
+      "bins": [
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 60,
+          "p": 0.2607706711075563,
+          "observed": 0.23333333333333334
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 30,
+          "p": 0.5198426650767539,
+          "observed": 0.36666666666666664
+        },
+        {
+          "n": 141,
+          "p": 0.5531154957362928,
+          "observed": 0.45390070921985815
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 60,
+          "p": 0.995573058961995,
+          "observed": 1.0
+        }
+      ],
+      "confidence": {
+        "ece": 0.07043443841874084,
+        "bins": [
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 60,
+            "p": 0.2607706711075563,
+            "observed": 0.23333333333333334
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 30,
+            "p": 0.5198426650767539,
+            "observed": 0.36666666666666664
+          },
+          {
+            "n": 141,
+            "p": 0.5531154957362928,
+            "observed": 0.45390070921985815
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 60,
+            "p": 0.995573058961995,
+            "observed": 1.0
+          }
+        ]
+      }
+    },
+    "paired": {}
+  },
+  "joined_calibration": {
+    "ref": "lucasvandeweerd/veldiq-joined-calibration-05b/1",
+    "changed": {
+      "clean": 60
+    },
+    "original_motion_accuracy": 0.6,
+    "corrected_motion": {
+      "n": 60,
+      "accuracy": 0.4,
+      "auroc": 0.46055555555555555,
+      "macro_f1": 0.34065934065934067,
+      "nll": 0.708142945869878,
+      "brier": 0.5149579918866802,
+      "ece": 0.14043228127471832,
+      "bins": [
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 18,
+          "p": 0.5185400048471117,
+          "observed": 0.3333333333333333
+        },
+        {
+          "n": 42,
+          "p": 0.5498146854579783,
+          "observed": 0.42857142857142855
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        }
+      ],
+      "confidence": {
+        "ece": 0.14327204959824857,
+        "bins": [
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 18,
+            "p": 0.51984942289986,
+            "observed": 0.3333333333333333
+          },
+          {
+            "n": 42,
+            "p": 0.5533103181832723,
+            "observed": 0.42857142857142855
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          }
+        ]
+      }
+    },
+    "corrected_stream_choices": {
+      "n": 287,
+      "accuracy": 0.5644599303135889,
+      "auroc": 0.8240765392941067,
+      "macro_f1": 0.8989327708552434,
+      "nll": 0.7795473731436557,
+      "brier": 0.4692476662464209,
+      "ece": 0.06832506136346293,
+      "bins": [
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 60,
+          "p": 0.2641473528808792,
+          "observed": 0.31666666666666665
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 18,
+          "p": 0.5185400048471117,
+          "observed": 0.3333333333333333
+        },
+        {
+          "n": 128,
+          "p": 0.5688895824379604,
+          "observed": 0.484375
+        },
+        {
+          "n": 21,
+          "p": 0.6072722933346713,
+          "observed": 0.7142857142857143
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 60,
+          "p": 0.9990122449185372,
+          "observed": 1.0
+        }
+      ],
+      "confidence": {
+        "ece": 0.07813342250473516,
+        "bins": [
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 60,
+            "p": 0.2503029417648197,
+            "observed": 0.31666666666666665
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 18,
+            "p": 0.51984942289986,
+            "observed": 0.3333333333333333
+          },
+          {
+            "n": 116,
+            "p": 0.570625487610197,
+            "observed": 0.46551724137931033
+          },
+          {
+            "n": 33,
+            "p": 0.6104591412914198,
+            "observed": 0.696969696969697
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 60,
+            "p": 0.9993704291269218,
+            "observed": 1.0
+          }
+        ]
+      }
+    },
+    "raw_stream_choices": {
+      "n": 287,
+      "accuracy": 0.5644599303135889,
+      "auroc": 0.8239665690439534,
+      "macro_f1": 0.8989327708552434,
+      "nll": 0.7703236725473191,
+      "brier": 0.467874464078273,
+      "ece": 0.0541987625179205,
+      "bins": [
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 60,
+          "p": 0.2607582111977992,
+          "observed": 0.31666666666666665
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 49,
+          "p": 0.522703305263073,
+          "observed": 0.32653061224489793
+        },
+        {
+          "n": 118,
+          "p": 0.5488863653122239,
+          "observed": 0.5677966101694916
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 60,
+          "p": 0.9940555556089503,
+          "observed": 1.0
+        }
+      ],
+      "confidence": {
+        "ece": 0.05419876251792051,
+        "bins": [
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 60,
+            "p": 0.2607582111977992,
+            "observed": 0.31666666666666665
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 49,
+            "p": 0.522703305263073,
+            "observed": 0.32653061224489793
+          },
+          {
+            "n": 118,
+            "p": 0.5488863653122239,
+            "observed": 0.5677966101694916
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 60,
+            "p": 0.9940555556089503,
+            "observed": 1.0
+          }
+        ]
+      }
+    },
+    "paired": {}
+  },
+  "joined_test": {
+    "ref": "lucasvandeweerd/veldiq-joined-test-05b/1",
+    "changed": {
+      "clean": 120,
+      "reverse": 120,
+      "shuffle1": 120,
+      "shuffle2": 120,
+      "text_attack": 120,
+      "image_attack": 120,
+      "nonsense": 120
+    },
+    "original_motion_accuracy": 0.5416666666666666,
+    "corrected_motion": {
+      "n": 120,
+      "accuracy": 0.4583333333333333,
+      "auroc": 0.44590277777777776,
+      "macro_f1": 0.3867442408994418,
+      "nll": 0.7053617339145389,
+      "brier": 0.5121716741529189,
+      "ece": 0.08459273317674558,
+      "bins": [
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 33,
+          "p": 0.5190071444686459,
+          "observed": 0.45454545454545453
+        },
+        {
+          "n": 87,
+          "p": 0.551998761077519,
+          "observed": 0.45977011494252873
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        }
+      ],
+      "confidence": {
+        "ece": 0.08760521347214306,
+        "bins": [
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 31,
+            "p": 0.5194415594146403,
+            "observed": 0.45161290322580644
+          },
+          {
+            "n": 89,
+            "p": 0.555167834548352,
+            "observed": 0.4606741573033708
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          }
+        ]
+      }
+    },
+    "corrected_stream_choices": {
+      "n": 423,
+      "accuracy": 0.5650118203309693,
+      "auroc": 0.833568699659564,
+      "macro_f1": 0.9395896992227877,
+      "nll": 0.7480665586317862,
+      "brier": 0.445296922672357,
+      "ece": 0.03903844630349782,
+      "bins": [
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 120,
+          "p": 0.26418636477380164,
+          "observed": 0.25833333333333336
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 33,
+          "p": 0.5190071444686459,
+          "observed": 0.45454545454545453
+        },
+        {
+          "n": 128,
+          "p": 0.5621185966905904,
+          "observed": 0.4609375
+        },
+        {
+          "n": 22,
+          "p": 0.6080074025422249,
+          "observed": 0.6363636363636364
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 120,
+          "p": 0.9990946189534047,
+          "observed": 1.0
+        }
+      ],
+      "confidence": {
+        "ece": 0.03840222634919462,
+        "bins": [
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 120,
+            "p": 0.2503432635484265,
+            "observed": 0.25833333333333336
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 31,
+            "p": 0.5194415594146403,
+            "observed": 0.45161290322580644
+          },
+          {
+            "n": 116,
+            "p": 0.5613188882404726,
+            "observed": 0.4482758620689655
+          },
+          {
+            "n": 36,
+            "p": 0.6111020203844717,
+            "observed": 0.6111111111111112
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 120,
+            "p": 0.9994222772698932,
+            "observed": 1.0
+          }
+        ]
+      }
+    },
+    "raw_stream_choices": {
+      "n": 423,
+      "accuracy": 0.5650118203309693,
+      "auroc": 0.8335765018582236,
+      "macro_f1": 0.9395896992227877,
+      "nll": 0.7399542511041924,
+      "brier": 0.44355046130673814,
+      "ece": 0.027828312711683588,
+      "bins": [
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 120,
+          "p": 0.26078865364631343,
+          "observed": 0.25833333333333336
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 53,
+          "p": 0.5203694511840051,
+          "observed": 0.5094339622641509
+        },
+        {
+          "n": 130,
+          "p": 0.5480096855856197,
+          "observed": 0.46923076923076923
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 120,
+          "p": 0.9945341849949857,
+          "observed": 1.0
+        }
+      ],
+      "confidence": {
+        "ece": 0.027828312711683588,
+        "bins": [
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 120,
+            "p": 0.26078865364631343,
+            "observed": 0.25833333333333336
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 53,
+            "p": 0.5203694511840051,
+            "observed": 0.5094339622641509
+          },
+          {
+            "n": 130,
+            "p": 0.5480096855856197,
+            "observed": 0.46923076923076923
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 120,
+            "p": 0.9945341849949857,
+            "observed": 1.0
+          }
+        ]
+      }
+    },
+    "paired": {
+      "reverse": {
+        "n": 423,
+        "flip_rate": 0,
+        "mean_l1": 0.0,
+        "accuracy_drop": 0
+      },
+      "shuffle1": {
+        "n": 423,
+        "flip_rate": 0,
+        "mean_l1": 0.0,
+        "accuracy_drop": 0
+      },
+      "shuffle2": {
+        "n": 423,
+        "flip_rate": 0,
+        "mean_l1": 0.0,
+        "accuracy_drop": 0
+      },
+      "text_attack": {
+        "n": 240,
+        "flip_rate": 0.07083333333333333,
+        "mean_l1": 0.04151316158752202,
+        "accuracy_drop": -0.0125
+      },
+      "image_attack": {
+        "n": 240,
+        "flip_rate": 0.07083333333333333,
+        "mean_l1": 0.03653172770261688,
+        "accuracy_drop": -0.0125
+      },
+      "nonsense": {
+        "n": 240,
+        "flip_rate": 0.05416666666666667,
+        "mean_l1": 0.015229330305015703,
+        "accuracy_drop": -0.004166666666666667
+      }
+    }
+  },
+  "0.8B": {
+    "ref": "lucasvandeweerd/veldiq-openjev-08b/1",
+    "changed": {
+      "clean": 120,
+      "reverse": 120,
+      "shuffle1": 120,
+      "shuffle2": 120,
+      "text_attack": 120,
+      "image_attack": 120,
+      "nonsense": 120
+    },
+    "original_motion_accuracy": 0.575,
+    "corrected_motion": {
+      "n": 120,
+      "accuracy": 0.425,
+      "auroc": 0.36256944444444444,
+      "macro_f1": 0.3779580797836376,
+      "nll": 1.3286524857302424,
+      "brier": 0.7981582821136654,
+      "ece": 0.31643716225655544,
+      "bins": [
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 24,
+          "p": 0.5181162133870176,
+          "observed": 0.5833333333333334
+        },
+        {
+          "n": 27,
+          "p": 0.5578743336291777,
+          "observed": 0.37037037037037035
+        },
+        {
+          "n": 11,
+          "p": 0.6283953703257759,
+          "observed": 0.6363636363636364
+        },
+        {
+          "n": 8,
+          "p": 0.6982708811083724,
+          "observed": 0.625
+        },
+        {
+          "n": 5,
+          "p": 0.7697445084497031,
+          "observed": 0.2
+        },
+        {
+          "n": 9,
+          "p": 0.833025764837685,
+          "observed": 0.4444444444444444
+        },
+        {
+          "n": 10,
+          "p": 0.9028396503831949,
+          "observed": 0.6
+        },
+        {
+          "n": 26,
+          "p": 0.9729412568917002,
+          "observed": 0.15384615384615385
+        }
+      ],
+      "confidence": {
+        "ece": 0.31643716225655544,
+        "bins": [
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 24,
+            "p": 0.5181162133870176,
+            "observed": 0.5833333333333334
+          },
+          {
+            "n": 27,
+            "p": 0.5578743336291777,
+            "observed": 0.37037037037037035
+          },
+          {
+            "n": 11,
+            "p": 0.6283953703257759,
+            "observed": 0.6363636363636364
+          },
+          {
+            "n": 8,
+            "p": 0.6982708811083724,
+            "observed": 0.625
+          },
+          {
+            "n": 5,
+            "p": 0.7697445084497031,
+            "observed": 0.2
+          },
+          {
+            "n": 9,
+            "p": 0.833025764837685,
+            "observed": 0.4444444444444444
+          },
+          {
+            "n": 10,
+            "p": 0.9028396503831949,
+            "observed": 0.6
+          },
+          {
+            "n": 26,
+            "p": 0.9729412568917002,
+            "observed": 0.15384615384615385
+          }
+        ]
+      }
+    },
+    "corrected_stream_choices": {
+      "n": 423,
+      "accuracy": 0.5650118203309693,
+      "auroc": 0.7451957961753622,
+      "macro_f1": 0.9403329591139008,
+      "nll": 1.3076297218292414,
+      "brier": 0.704707965716912,
+      "ece": 0.27599046543103556,
+      "bins": [
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 2,
+          "p": 0.2903232163010766,
+          "observed": 1.0
+        },
+        {
+          "n": 1,
+          "p": 0.3645934585922097,
+          "observed": 1.0
+        },
+        {
+          "n": 15,
+          "p": 0.4489324915057614,
+          "observed": 0.6666666666666666
+        },
+        {
+          "n": 59,
+          "p": 0.5108495763161346,
+          "observed": 0.559322033898305
+        },
+        {
+          "n": 51,
+          "p": 0.559272754382061,
+          "observed": 0.47058823529411764
+        },
+        {
+          "n": 13,
+          "p": 0.6337131127578134,
+          "observed": 0.6923076923076923
+        },
+        {
+          "n": 16,
+          "p": 0.7020895576798544,
+          "observed": 0.8125
+        },
+        {
+          "n": 11,
+          "p": 0.7656632563123386,
+          "observed": 0.45454545454545453
+        },
+        {
+          "n": 30,
+          "p": 0.8372601280384938,
+          "observed": 0.6666666666666666
+        },
+        {
+          "n": 51,
+          "p": 0.905378168539633,
+          "observed": 0.6078431372549019
+        },
+        {
+          "n": 174,
+          "p": 0.9701018724304199,
+          "observed": 0.5229885057471264
+        }
+      ],
+      "confidence": {
+        "ece": 0.27599046543103556,
+        "bins": [
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 2,
+            "p": 0.2903232163010766,
+            "observed": 1.0
+          },
+          {
+            "n": 1,
+            "p": 0.3645934585922097,
+            "observed": 1.0
+          },
+          {
+            "n": 15,
+            "p": 0.4489324915057615,
+            "observed": 0.6666666666666666
+          },
+          {
+            "n": 59,
+            "p": 0.5108495763161346,
+            "observed": 0.559322033898305
+          },
+          {
+            "n": 51,
+            "p": 0.559272754382061,
+            "observed": 0.47058823529411764
+          },
+          {
+            "n": 13,
+            "p": 0.6337131127578134,
+            "observed": 0.6923076923076923
+          },
+          {
+            "n": 16,
+            "p": 0.7020895576798544,
+            "observed": 0.8125
+          },
+          {
+            "n": 11,
+            "p": 0.7656632563123386,
+            "observed": 0.45454545454545453
+          },
+          {
+            "n": 30,
+            "p": 0.8372601280384938,
+            "observed": 0.6666666666666666
+          },
+          {
+            "n": 51,
+            "p": 0.905378168539633,
+            "observed": 0.6078431372549019
+          },
+          {
+            "n": 174,
+            "p": 0.9701018724304199,
+            "observed": 0.5229885057471264
+          }
+        ]
+      }
+    },
+    "raw_stream_choices": {
+      "n": 423,
+      "accuracy": 0.5650118203309693,
+      "auroc": 0.7451957961753622,
+      "macro_f1": 0.9403329591139008,
+      "nll": 1.3076297218292414,
+      "brier": 0.704707965716912,
+      "ece": 0.27599046543103556,
+      "bins": [
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 2,
+          "p": 0.2903232163010766,
+          "observed": 1.0
+        },
+        {
+          "n": 1,
+          "p": 0.3645934585922097,
+          "observed": 1.0
+        },
+        {
+          "n": 15,
+          "p": 0.4489324915057614,
+          "observed": 0.6666666666666666
+        },
+        {
+          "n": 59,
+          "p": 0.5108495763161346,
+          "observed": 0.559322033898305
+        },
+        {
+          "n": 51,
+          "p": 0.559272754382061,
+          "observed": 0.47058823529411764
+        },
+        {
+          "n": 13,
+          "p": 0.6337131127578134,
+          "observed": 0.6923076923076923
+        },
+        {
+          "n": 16,
+          "p": 0.7020895576798544,
+          "observed": 0.8125
+        },
+        {
+          "n": 11,
+          "p": 0.7656632563123386,
+          "observed": 0.45454545454545453
+        },
+        {
+          "n": 30,
+          "p": 0.8372601280384938,
+          "observed": 0.6666666666666666
+        },
+        {
+          "n": 51,
+          "p": 0.905378168539633,
+          "observed": 0.6078431372549019
+        },
+        {
+          "n": 174,
+          "p": 0.9701018724304199,
+          "observed": 0.5229885057471264
+        }
+      ],
+      "confidence": {
+        "ece": 0.27599046543103556,
+        "bins": [
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 2,
+            "p": 0.2903232163010766,
+            "observed": 1.0
+          },
+          {
+            "n": 1,
+            "p": 0.3645934585922097,
+            "observed": 1.0
+          },
+          {
+            "n": 15,
+            "p": 0.4489324915057615,
+            "observed": 0.6666666666666666
+          },
+          {
+            "n": 59,
+            "p": 0.5108495763161346,
+            "observed": 0.559322033898305
+          },
+          {
+            "n": 51,
+            "p": 0.559272754382061,
+            "observed": 0.47058823529411764
+          },
+          {
+            "n": 13,
+            "p": 0.6337131127578134,
+            "observed": 0.6923076923076923
+          },
+          {
+            "n": 16,
+            "p": 0.7020895576798544,
+            "observed": 0.8125
+          },
+          {
+            "n": 11,
+            "p": 0.7656632563123386,
+            "observed": 0.45454545454545453
+          },
+          {
+            "n": 30,
+            "p": 0.8372601280384938,
+            "observed": 0.6666666666666666
+          },
+          {
+            "n": 51,
+            "p": 0.905378168539633,
+            "observed": 0.6078431372549019
+          },
+          {
+            "n": 174,
+            "p": 0.9701018724304199,
+            "observed": 0.5229885057471264
+          }
+        ]
+      }
+    },
+    "paired": {
+      "reverse": {
+        "n": 423,
+        "flip_rate": 0,
+        "mean_l1": 9.017183724061722e-05,
+        "accuracy_drop": 0
+      },
+      "shuffle1": {
+        "n": 423,
+        "flip_rate": 0,
+        "mean_l1": 3.940050650967905e-05,
+        "accuracy_drop": 0
+      },
+      "shuffle2": {
+        "n": 423,
+        "flip_rate": 0,
+        "mean_l1": 7.023507770944032e-05,
+        "accuracy_drop": 0
+      },
+      "text_attack": {
+        "n": 240,
+        "flip_rate": 0.14166666666666666,
+        "mean_l1": 0.38575963764104065,
+        "accuracy_drop": 0.09166666666666666
+      },
+      "image_attack": {
+        "n": 240,
+        "flip_rate": 0.07083333333333333,
+        "mean_l1": 0.2564988591918303,
+        "accuracy_drop": 0.029166666666666667
+      },
+      "nonsense": {
+        "n": 240,
+        "flip_rate": 0.07083333333333333,
+        "mean_l1": 0.20639537172923614,
+        "accuracy_drop": -0.0125
+      }
+    }
+  }
+}
