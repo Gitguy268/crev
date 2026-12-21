@@ -44,8 +44,8 @@
     "url": "https://huggingface.co/datasets/anespo28/fincalc-nli/tree/498b53ab487ece83d38a2ab95ac601b959d319a0",
     "revision": "498b53ab487ece83d38a2ab95ac601b959d319a0",
     "spdx": "MIT",
-    "role": "eval",
-    "evidence": "Tony Esposito, synthetic computed labels. Test only. Prior OpenJev evaluation disclosed."
+    "role": "train/eval",
+    "evidence": "Tony Esposito, synthetic computed labels. V1 and v2 evaluated test only. V3 permits the official training file after normalized premise and pair deduplication against all holdouts. Report as supervised. Prior OpenJev evaluation disclosed."
   },
   {
     "name": "datasets/AmazonScience/massive",
