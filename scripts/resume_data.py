@@ -5,17 +5,31 @@ import json
 import re
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 from storage import ROOT, preflight, save
 
 
 def command(*args):
-    preflight(15_000_000)
-    p = subprocess.run(args, cwd=ROOT, capture_output=True, text=True, timeout=1800 if args[:3]==("kaggle","kernels","output") else 300)
-    if p.returncode:
-        raise RuntimeError(f"{args[0]} {args[1]} exited {p.returncode}")
-    return p.stdout
+    # Kaggle CLI can defer an OAuth refresh until 30 minutes after expiry.
+    # Retry only harmless reads. A lost push response requires reconciliation.
+    checks=args[:3]==("kaggle","kernels","status") or args[:2]==("kaggle","quota")
+    deadline=time.monotonic()+2100
+    while True:
+        preflight(15_000_000)
+        try:
+            p=subprocess.run(args,cwd=ROOT,capture_output=True,text=True,
+                timeout=1800 if args[:3]==("kaggle","kernels","output") else 300)
+        except subprocess.TimeoutExpired:
+            if not checks or time.monotonic()>=deadline:
+                raise
+        else:
+            if not p.returncode:
+                return p.stdout
+            if not checks or time.monotonic()>=deadline:
+                raise RuntimeError(f"{args[0]} {args[1]} exited {p.returncode}")
+        time.sleep(90)
 
 
 def job_key(config):
