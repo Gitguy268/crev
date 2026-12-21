@@ -46,6 +46,8 @@ Preinstalled packages reported by the two T4 jobs. Versions checked against PyPI
 
 * [datasets/google/civil_comments](https://huggingface.co/datasets/google/civil_comments/tree/f2970eb3a55777454c94069077cc8d9b5866312d) · train/eval · CC0-1.0. Google publishes Civil Comments as CC0. Public domain dedication permits commercial adaptation. Only raw comments and annotation fractions for supervised training and independent evaluation. Keep texts private.
 
+* [kweinmeister/distilbert-mnli](https://huggingface.co/kweinmeister/distilbert-mnli/tree/4a3a22a828d926b70e82c71519bebc3179327ca0) · base · Apache-2.0. Publisher card explicitly grants Apache 2.0 for the MNLI checkpoint. Only use tokenizer, config and safetensors. No upstream training dataset, predictions, pickled arguments or custom code. Prior training overlap remains unknown.
+
 ## Exclusions
 
 * [AI2 GUI data](https://huggingface.co/datasets/allenai/MolmoPoint-GUISyn/tree/24bb3e990bb1e48796d80ade9dbc858dda695e75) has conflicting Apache metadata and ODC-BY terms in the card, plus third party terms.

@@ -246,5 +246,13 @@
     "spdx": "CC0-1.0",
     "role": "train/eval",
     "evidence": "Google publishes Civil Comments as CC0. Public domain dedication permits commercial adaptation. Only raw comments and annotation fractions for supervised training and independent evaluation. Keep texts private."
+  },
+  {
+    "name": "kweinmeister/distilbert-mnli",
+    "url": "https://huggingface.co/kweinmeister/distilbert-mnli/tree/4a3a22a828d926b70e82c71519bebc3179327ca0",
+    "revision": "4a3a22a828d926b70e82c71519bebc3179327ca0",
+    "spdx": "Apache-2.0",
+    "role": "base",
+    "evidence": "Publisher card explicitly grants Apache 2.0 for the MNLI checkpoint. Only use tokenizer, config and safetensors. No upstream training dataset, predictions, pickled arguments or custom code. Prior training overlap remains unknown."
   }
 ]
