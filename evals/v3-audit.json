@@ -1,0 +1,75 @@
+{
+  "ref": "lucasvandeweerd/veldiq-v3-joined-test-05b/1",
+  "status": "FAIL",
+  "blockers": [
+    "all/noul/ece",
+    "domain/documents/noul/ece",
+    "domain/documents/choice/ece",
+    "domain/documents/choice/brier",
+    "domain/documents/choice/nll",
+    "domain/streams/noul vs 0.8B",
+    "no strict pooled improvement for both choice and noul"
+  ],
+  "paired": {
+    "0.8B": {
+      "general": {
+        "n": 800,
+        "wins": 244,
+        "losses": 22,
+        "delta": 0.2775,
+        "p": 7.508659248765583e-49
+      },
+      "gui": {
+        "n": 600,
+        "wins": 189,
+        "losses": 0,
+        "delta": 0.315,
+        "p": 1.2744735289059618e-57
+      },
+      "documents": {
+        "n": 13849,
+        "wins": 4675,
+        "losses": 787,
+        "delta": 0.2807422918622283,
+        "p": 0.0
+      },
+      "streams": {
+        "n": 663,
+        "wins": 187,
+        "losses": 2,
+        "delta": 0.2790346907993967,
+        "p": 2.288444668503545e-53
+      }
+    },
+    "2B": {
+      "general": {
+        "n": 800,
+        "wins": 186,
+        "losses": 62,
+        "delta": 0.155,
+        "p": 7.082233239184564e-16
+      },
+      "gui": {
+        "n": 600,
+        "wins": 74,
+        "losses": 0,
+        "delta": 0.12333333333333334,
+        "p": 5.293955920339377e-23
+      },
+      "documents": {
+        "n": 13849,
+        "wins": 3486,
+        "losses": 802,
+        "delta": 0.1938046068308181,
+        "p": 0.0
+      },
+      "streams": {
+        "n": 663,
+        "wins": 158,
+        "losses": 23,
+        "delta": 0.20361990950226244,
+        "p": 2.8909748733765276e-26
+      }
+    }
+  }
+}
