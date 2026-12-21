@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 import sys
 
-from resume_data import command, preflight, read, record, ROOT, save, write
+from resume_data import job_key, command, preflight, read, record, ROOT, save, write
 
 
 def incident(ref, reason):
@@ -112,9 +112,7 @@ def collect():
     if ledger["account"][0]["refreshAt"] == ledger["last_account_check"][0]["refreshAt"]:
         ledger["observed_account_delta_h"] = round(after-before, 3)
     write("state/quota_ledger.json", ledger)
-    key = next((k for k in ("regions","binding","text") if config.get(k)),None) or config.get("baseline") or config.get("split") or ("overfit" if config["sanity"] else "training")
-    if config.get("joined"):
-        key="joined_"+key
+    key=job_key(config)
     p["kaggle_runs"][ref] = status
     p["student"][key] = status if status != "COMPLETE" else "VERIFYING"
     record(p, ["state/quota_ledger.json"])
@@ -123,6 +121,9 @@ def collect():
     if status != "COMPLETE":
         incident(ref, f"Kernel {status}. Inspect filtered logs and recover before retry.")
         raise RuntimeError(status)
+    if config.get("text_eval"):
+        from report_text import collect_text
+        return collect_text(p,ledger,job,ref,config,name,v)
     if "split" in config:
         return collect_scores(p,ledger,job,ref,config,name,v)
     folder = Path("checkpoints/0.5b") / f"{name}-v{v}"

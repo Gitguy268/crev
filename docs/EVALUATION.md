@@ -25,3 +25,9 @@ The original global temperature is the primary predeclared comparison. On 2173 c
 A secondary analysis, fixed during the test run before retrieving any test scores, groups choices by option count. Estimate temperatures from calibration only and retain the change only when ECE, Brier and NLL are all no worse on both calibration and validation. This uses validation for selection, so the resulting improvement on validation is not independent confirmation. The only retained counts were 10 and 60, both confined to the general domain here. Other counts use the raw distributions. Do not infer transfer to new tasks with the same counts.
 
 Run scripts/choice_study.py to reproduce [the frozen proposal](../evals/choice_calibration.json) and scripts/score_choice_study.py after the held-out run to compare it with the original global fit and raw probabilities. Report both analyses, including regressions.
+
+## Supervised text study
+
+Evaluate the new head independently. Require intent validation accuracy over 20% in English and non-English before spending quota on calibration and test. This is a screening threshold for the experiment. All original release gates remain in force. The calibration and test scripts load the same verified EMA and frozen encoder. Preserve logits by input row index. Verify pack hashes, parent identity, row count and finite logits before scoring.
+
+For intent use one temperature across languages. For comments fit one temperature per attribute on the annotator vote fractions. Minimize NLL over inverse temperatures in [0.25,4]. Report raw and fitted metrics on the independent test split. Comment NLL and ECE use the observed fractions, and Brier estimates the mean squared error against a random individual vote. Comment accuracy, macro F1 and AUROC use a strict majority with ties assigned to negative. Report the figures separately from the OpenAI moderation benchmark. A change in one rubric does not establish a change in the other.

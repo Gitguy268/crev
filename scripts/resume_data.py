@@ -18,6 +18,19 @@ def command(*args):
     return p.stdout
 
 
+def job_key(config):
+    if config.get("text_eval"):
+        return "text_"+config["text_eval"]
+    if "baseline" in config:
+        return config["baseline"]
+    if "split" in config:
+        return ("joined_" if config.get("joined") else "")+config["split"]
+    for key in ("regions","binding","text"):
+        if config.get(key):
+            return key
+    return "overfit" if config["sanity"] else "training"
+
+
 def v1_notice(name):
     # Preserve the byte-identical notices in existing private data packs.
     assert name in ("NOTICE","LICENSE","licenses.json")
