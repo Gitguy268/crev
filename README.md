@@ -1,8 +1,14 @@
-# Veldiq
+# Crev
 
-Private research on single-pass multimodal decisions and visual grounding. [Corrected v2 results](docs/V2_RESULTS.md) show that the 647M model still fails Gate 2 on GUI, documents and calibration. The first 0.5B model [failed the held-out quality gate](docs/RESULTS.md). Moderation AUROC was 0.543 and its NLL rose from 0.325 to 4.058 after calibration. [Matched comparisons and the separate text study](docs/COMPARISON.md) show progress on intent classification. The full model remains ineligible for promotion. Native exports are pending. The 1B and 2B tiers have not started.
+Calibrated yes/no, multiple choice, score and box decisions over text, screenshots, documents and video frames in one forward pass.
 
-[Architecture](docs/ARCHITECTURE_DECISION.md) · [Data](docs/DATA.md) · [Training](docs/TRAINING.md) · [Evaluation](docs/EVALUATION.md) · [License audit](LICENSE_AUDIT.md) · [Pinned inputs](licenses.json)
+[Model on Hugging Face](https://huggingface.co/Lucasgitguy-co/Crev-0.5B) · [V3 results](docs/V3_RESULTS.md) · [Architecture](docs/ARCHITECTURE_DECISION.md) · [Data](docs/DATA.md) · [Training](docs/TRAINING.md) · [Evaluation](docs/EVALUATION.md) · [License audit](LICENSE_AUDIT.md) · [Pinned inputs](licenses.json)
+
+This repo holds the data, training and evaluation code. Crev 0.5B (v3) is on Hugging Face with its weights, a runtime and a model card. On the matched multiple choice panel it beat OpenJev 0.8B and 2B in all four domains. It narrowly misses my own release gate on calibration and on one streams question, and the card lists its limits. I developed it as Veldiq, so scripts, Kaggle jobs and file names still use that name.
+
+## Earlier versions
+
+[Corrected v2 results](docs/V2_RESULTS.md) show that the 647M model still fails Gate 2 on GUI, documents and calibration. The first 0.5B model [failed the held-out quality gate](docs/RESULTS.md). Moderation AUROC was 0.543 and its NLL rose from 0.325 to 4.058 after calibration. [Matched comparisons and the separate text study](docs/COMPARISON.md) show progress on intent classification. Native exports are pending. The 1B and 2B tiers have not started.
 
 [Motion label correction](docs/MOTION.md) supersedes the original stream and pooled choice results. The first student trained with inverted motion targets and is quarantined. The two comparison models use frozen predictions. After correction, Veldiq and OpenJev 0.8B each scored 56.50% on stream choices.
 
