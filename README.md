@@ -1,6 +1,6 @@
 # Veldiq
 
-Private research on single-pass multimodal decisions and visual grounding. The first 0.5B model [failed the held-out quality gate](docs/RESULTS.md). Moderation AUROC was 0.543 and its NLL rose from 0.325 to 4.058 after calibration. Comparison runs and native exports remain pending. The 1B and 2B tiers have not started.
+Private research on single-pass multimodal decisions and visual grounding. The first 0.5B model [failed the held-out quality gate](docs/RESULTS.md). Moderation AUROC was 0.543 and its NLL rose from 0.325 to 4.058 after calibration. [Matched comparisons and the separate text study](docs/COMPARISON.md) show progress on intent classification. The full model remains ineligible for promotion. Native exports are pending. The 1B and 2B tiers have not started.
 
 [Architecture](docs/ARCHITECTURE_DECISION.md) · [Data](docs/DATA.md) · [Training](docs/TRAINING.md) · [Evaluation](docs/EVALUATION.md) · [License audit](LICENSE_AUDIT.md) · [Pinned inputs](licenses.json)
 
