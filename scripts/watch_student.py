@@ -31,7 +31,7 @@ def advance():
         sequence=[("calibration","calibration-05b"),("regions","regions-05b"),
                   ("binding","binding-05b"),("joined_validation","joined-validation-05b"),
                   ("joined_calibration","joined-calibration-05b"),("joined_test","joined-test-05b"),
-                  ("0.8B","openjev-08b"),("2B","openjev-2b")]
+                  ("0.8B","openjev-08b"),("text","text-05b"),("2B","openjev-2b")]
         for key,recipe in sequence:
             if key not in student:
                 submit(recipe,True)

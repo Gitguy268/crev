@@ -1,0 +1,28 @@
+{
+  "config": {
+    "text": true,
+    "encoder": [
+      "intfloat/multilingual-e5-small",
+      "614241f622f53c4eeff9890bdc4f31cfecc418b3"
+    ],
+    "batch": 512,
+    "epochs": 15,
+    "lr": 0.002,
+    "seed": 1499,
+    "stop_s": 3600,
+    "manifest": "c8adfb7244a56e300c838358f246b23d31f860d382135225e94a48172e9a5b19",
+    "versions": {
+      "torch": "2.11.0+cu130",
+      "transformers": "5.20.2",
+      "safetensors": "0.8.0",
+      "huggingface_hub": "1.33.0",
+      "tokenizers": "0.23.3",
+      "numpy": "2.1.3",
+      "python": "3.13.16",
+      "Pillow": "13.0.0"
+    },
+    "parameters": 118001731
+  },
+  "limit_s": 3900,
+  "estimated_gpu_h": 0.35
+}

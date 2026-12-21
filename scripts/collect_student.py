@@ -112,7 +112,7 @@ def collect():
     if ledger["account"][0]["refreshAt"] == ledger["last_account_check"][0]["refreshAt"]:
         ledger["observed_account_delta_h"] = round(after-before, 3)
     write("state/quota_ledger.json", ledger)
-    key = next((k for k in ("regions","binding") if config.get(k)),None) or config.get("baseline") or config.get("split") or ("overfit" if config["sanity"] else "training")
+    key = next((k for k in ("regions","binding","text") if config.get(k)),None) or config.get("baseline") or config.get("split") or ("overfit" if config["sanity"] else "training")
     if config.get("joined"):
         key="joined_"+key
     p["kaggle_runs"][ref] = status
@@ -143,6 +143,14 @@ def collect():
         assert data["parent"]["sha256"] == p["artifacts"][p["student"]["region_branch"]["best"]]["sha256"]
         assert data["manifest"]==config["manifest"] and data["steps"]*config["batch"]==21000*config["epochs"]
         branch=p["student"].setdefault("binding_branch",{})
+    elif config.get("text"):
+        import math
+        assert data["manifest"]==config["manifest"]
+        assert data["steps"]==math.ceil(267669/config["batch"])*config["epochs"]
+        branch=p["student"].setdefault("text_branch",{})
+        if data["start_step"]:
+            assert data["parent"]["ref"]==branch["last_training"]
+            assert data["start_step"]==p["metrics"][branch["last_training"]]["step"]
     elif config.get("regions"):
         assert data["manifest"] == config["manifest"]
         assert data["steps"]*config["batch"] == 5200*config["epochs"]
@@ -160,14 +168,14 @@ def collect():
         winner = max(data["validation"],key=lambda r:r["mean"])
         assert winner["mean"] == data["best_mean"] and winner["step"] == data["best_step"]
         files.append(best)
-        if winner["mean"] > branch.get("best_mean",-1):
+        if winner["mean"] > branch.get("best_mean",float("-inf")):
             branch.update(best=str(best),best_mean=winner["mean"],best_step=winner["step"])
     job.update(actual_gpu_h=data["seconds"]/3600,
                actual_basis="Script wall time on T4 pair, excluding provisioning and teardown")
     write("state/quota_ledger.json",ledger)
     p["metrics"][ref] = data
     p["active_kaggle_runs"].remove(ref)
-    if config.get("regions") or config.get("binding"):
+    if config.get("regions") or config.get("binding") or config.get("text"):
         p["student"][key] = "COMPLETE" if data["step"] == data["steps"] else "PAUSED"
         branch.update(checkpoint=str(ckpt),last_training=ref)
     elif config["sanity"]:

@@ -25,10 +25,14 @@ def bundle(config, stop_s, parent=None, pause=None):
         files += ["src/train/predict.py","scripts/calibrate.py","src/train/score.py"]
         if "baseline" in config:
             files.append("src/train/baseline.py")
+    if config.get("text"):
+        files.append("src/train/text_fit.py")
     for path in files:
         lines = (ROOT / path).read_text().splitlines()
         parts.append("\n".join(line for line in lines if not line.startswith(("from train.","from calibrate import"))))
-    if config.get("binding"):
+    if config.get("text"):
+        parts.append(f"text_run({config!r}, start, versions, devices, {stop_s}, {parent!r})\n")
+    elif config.get("binding"):
         parts.append(f"binding_run({config!r}, start, versions, devices, {stop_s}, {parent!r})\n")
     elif config.get("regions"):
         parts.append(f"region_run({config!r}, start, versions, devices, {stop_s}, {parent!r})\n")
@@ -48,7 +52,21 @@ def submit(name, launch):
     recipe = read(f"configs/{name}.json")
     config = recipe["config"]
     parent = None
-    if "resume" in recipe:
+    if config.get("text"):
+        assert config["encoder"] in [[r["name"],r["revision"]] for r in read("licenses.json")
+                                     if r["role"]=="base" and r["spdx"]=="MIT"]
+        assert p["student"]["training"]=="COMPLETE" and p["student"]["resume"]=="PASS"
+        if launch:
+            assert p["student"].get("text") in (None,"PAUSED")
+            assert config["manifest"]==p["artifacts"]["datasets/text-fit-v1/text.json"]["sha256"]
+            if p["student"].get("text")=="PAUSED":
+                branch=p["student"]["text_branch"]
+                ref=branch["last_training"]
+                data=p["metrics"][ref]
+                assert ref.rsplit("/",1)[0]!="lucasvandeweerd/veldiq-"+name
+                assert hashlib.sha256((ROOT/branch["checkpoint"]).read_bytes()).hexdigest()==data["checkpoint"]
+                parent=dict(ref=ref,sha256=data["checkpoint"],step=data["step"])
+    elif "resume" in recipe:
         previous = recipe["resume"]
         assert read(f"configs/{previous}.json")["config"] == config
         if launch:
@@ -90,7 +108,7 @@ def submit(name, launch):
             parent=dict(ref=det["last_training"],sha256=digest)
     elif config.get("regions"):
         assert p["student"]["training"] == "COMPLETE" and p["student"]["resume"] == "PASS"
-    elif launch and not config["sanity"]:
+    elif launch and not config.get("text") and not config["sanity"]:
         assert p["student"]["overfit"] == "PASS"
         if not parent:
             assert p["student"]["training"] == "PENDING"
@@ -115,6 +133,8 @@ def submit(name, launch):
             calibration="joined_calibration" if config.get("joined") else "calibration"
             assert p["student"].get(calibration) == "COMPLETE"
             assert p["metrics"][p["student"][calibration+"_ref"]]["parent"] == parent
+    elif config.get("text"):
+        metadata["dataset_sources"]=["lucasvandeweerd/veldiq-text-fit-v1"]
     elif config.get("regions"):
         metadata["dataset_sources"] = ["lucasvandeweerd/veldiq-regions-v1"]
     elif config.get("binding") or (not config["sanity"] and not recipe.get("pause")):
@@ -156,8 +176,8 @@ def submit(name, launch):
     ref = slug + "/" + match[1]
     p["active_kaggle_runs"].append(ref)
     p["kaggle_runs"][ref] = "SUBMITTED"
-    p["student"]["dataset"] = dataset
-    key = next((k for k in ("regions","binding") if config.get(k)),None) or config.get("baseline") or config.get("split") or ("overfit" if config["sanity"] else "training")
+    p["student"]["dataset"] = metadata["dataset_sources"][0]
+    key = next((k for k in ("regions","binding","text") if config.get(k)),None) or config.get("baseline") or config.get("split") or ("overfit" if config["sanity"] else "training")
     if config.get("joined"):
         key="joined_"+key
     p["student"][key] = "SUBMITTED"

@@ -47,8 +47,9 @@ def read_inputs(root, manifest_hash, split="train"):
 
 
 def snapshot(step, head, optimizer, scheduler, scaler, ema, config):
-    return dict(step=step, dataloader_step=step*config["batch"], config=config, backbone=BASE,
-                revision=REVISION, model=head.state_dict(), optimizer=optimizer.state_dict(),
+    base,revision=config.get("encoder",(BASE,REVISION))
+    return dict(step=step, dataloader_step=step*config["batch"], config=config, backbone=base,
+                revision=revision, model=head.state_dict(), optimizer=optimizer.state_dict(),
                 scheduler=scheduler.state_dict(), scaler=scaler.state_dict(), ema=ema,
                 python_rng=random.getstate(), cpu_rng=torch.get_rng_state(),
                 cuda_rng=torch.cuda.get_rng_state_all())
@@ -56,7 +57,8 @@ def snapshot(step, head, optimizer, scheduler, scaler, ema, config):
 
 def restore(file, head, optimizer, scheduler, scaler, ema, config):
     state = torch.load(file, map_location="cpu", weights_only=True)
-    assert state["config"] == config and state["revision"] == REVISION and state["backbone"] == BASE
+    base,revision=config.get("encoder",(BASE,REVISION))
+    assert state["config"] == config and state["revision"] == revision and state["backbone"] == base
     assert state["step"] * config["batch"] == state["dataloader_step"]
     for k, module in [("model", head), ("optimizer", optimizer), ("scheduler", scheduler), ("scaler", scaler)]:
         module.load_state_dict(state[k])
