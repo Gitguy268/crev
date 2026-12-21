@@ -1,0 +1,127 @@
+{
+  "temperatures": {
+    "motion/choice/2": 0.85,
+    "vision/box": 0.85,
+    "vision/noul": 0.85,
+    "vision/score": 0.85
+  },
+  "review": {
+    "intent/choice/60": {
+      "temperature": 1.240543857758647,
+      "n": 660,
+      "validation": 220,
+      "regressions": [
+        "calibration/intent/choice/60/ece",
+        "calibration/intent/choice/60/brier",
+        "calibration/all/choice/ece",
+        "calibration/all/choice/brier",
+        "calibration/domain/general/choice/ece",
+        "calibration/domain/general/choice/brier",
+        "validation/intent/choice/60/ece",
+        "validation/intent/choice/60/nll",
+        "validation/all/choice/ece",
+        "validation/all/choice/nll",
+        "validation/domain/general/choice/ece",
+        "validation/domain/general/choice/nll"
+      ]
+    },
+    "motion/choice/2": {
+      "temperature": 0.85,
+      "n": 60,
+      "validation": 60,
+      "regressions": []
+    },
+    "route/choice/4": {
+      "temperature": 0.85,
+      "n": 60,
+      "validation": 60,
+      "regressions": [
+        "calibration/all/choice/ece"
+      ]
+    },
+    "route/choice/5": {
+      "temperature": 0.85,
+      "n": 60,
+      "validation": 60,
+      "regressions": [
+        "calibration/all/choice/ece"
+      ]
+    },
+    "vision/box": {
+      "temperature": 0.85,
+      "n": 480,
+      "validation": 480,
+      "regressions": []
+    },
+    "vision/choice/10": {
+      "temperature": 0.85,
+      "n": 777,
+      "validation": 100,
+      "regressions": [
+        "calibration/vision/choice/10/ece",
+        "calibration/all/choice/ece",
+        "calibration/domain/general/choice/ece",
+        "validation/all/choice/ece"
+      ]
+    },
+    "vision/choice/2": {
+      "temperature": 1.5,
+      "n": 60,
+      "validation": 60,
+      "regressions": [
+        "calibration/all/choice/ece"
+      ]
+    },
+    "vision/choice/3": {
+      "temperature": 1.1832793939625545,
+      "n": 107,
+      "validation": 111,
+      "regressions": [
+        "calibration/vision/choice/3/brier",
+        "calibration/all/choice/ece",
+        "calibration/all/choice/brier",
+        "calibration/domain/streams/choice/brier",
+        "validation/vision/choice/3/ece",
+        "validation/domain/streams/choice/ece"
+      ]
+    },
+    "vision/choice/4": {
+      "temperature": 0.85,
+      "n": 60,
+      "validation": 60,
+      "regressions": [
+        "validation/vision/choice/4/ece",
+        "validation/vision/choice/4/brier",
+        "validation/vision/choice/4/nll",
+        "validation/all/choice/brier",
+        "validation/all/choice/nll",
+        "validation/domain/gui/choice/ece",
+        "validation/domain/gui/choice/brier",
+        "validation/domain/gui/choice/nll"
+      ]
+    },
+    "vision/choice/numeric": {
+      "temperature": 0.85,
+      "n": 300,
+      "validation": 300,
+      "regressions": [
+        "calibration/all/choice/ece",
+        "calibration/domain/general/choice/ece"
+      ]
+    },
+    "vision/noul": {
+      "temperature": 0.85,
+      "n": 240,
+      "validation": 240,
+      "regressions": []
+    },
+    "vision/score": {
+      "temperature": 0.85,
+      "n": 240,
+      "validation": 240,
+      "regressions": []
+    }
+  },
+  "validation": "lucasvandeweerd/veldiq-v2-joined-validation-05b/1",
+  "calibration": "lucasvandeweerd/veldiq-v2-joined-calibration-05b/1"
+}
