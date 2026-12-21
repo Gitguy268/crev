@@ -32,6 +32,12 @@ def command(*args):
         time.sleep(90)
 
 
+def student_key(config):
+    if config.get("fields") or config.get("fields_eval"):
+        return "student_v3"
+    return "student_v2" if config.get("corrected") else "student"
+
+
 def job_key(config):
     if config.get("text_eval"):
         return "text_"+config["text_eval"]
@@ -39,7 +45,7 @@ def job_key(config):
         return config["baseline"]
     if "split" in config:
         return ("joined_" if config.get("joined") else "")+config["split"]
-    for key in ("regions","binding","text","route"):
+    for key in ("regions","binding","text","route","fields"):
         if config.get(key):
             return key
     return "overfit" if config["sanity"] else "training"

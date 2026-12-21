@@ -7,7 +7,7 @@ import re
 import subprocess
 import sys
 
-from resume_data import job_key, command, preflight, read, record, ROOT, save, write
+from resume_data import job_key, student_key, command, preflight, read, record, ROOT, save, write
 
 
 def bundle(config, stop_s, parent=None, pause=None):
@@ -33,10 +33,14 @@ def bundle(config, stop_s, parent=None, pause=None):
         files.append("src/train/text_score.py")
     if config.get("route"):
         files.extend(["src/train/route.py","src/train/route_fit.py"])
+    if config.get("fields") or config.get("fields_eval"):
+        files.extend(["src/train/fields.py","src/train/fields_fit.py"])
     for path in files:
         lines = (ROOT / path).read_text().splitlines()
         parts.append("\n".join(line for line in lines if not line.startswith(("from train.","from calibrate import"))))
-    if config.get("route"):
+    if config.get("fields"):
+        parts.append(f"fields_run({config!r}, start, versions, devices, {stop_s}, {parent!r})\n")
+    elif config.get("route"):
         parts.append(f"route_run({config!r}, start, versions, devices, {stop_s})\n")
     elif config.get("text_eval"):
         parts.append(f"score_text({config!r}, start, versions, devices, {stop_s}, {parent!r})\n")
@@ -62,12 +66,15 @@ def submit(name, launch):
     recipe = read(f"configs/{name}.json")
     config = recipe["config"]
     corrected=config.get("corrected",False)
-    student=p["student_v2" if corrected else "student"]
+    student=p[student_key(config)]
     if launch and p["metrics"].get("motion_audit",{}).get("student_v1")=="QUARANTINED":
         assert corrected or config.get("baseline") or config.get("text_eval") or config.get("text"), "Rejected v1 decision labels"
     if corrected:
-        assert name.startswith("v2-") and p["metrics"]["motion_audit"]["status"]=="CORRECTED"
+        assert name.startswith(student_key(config).split("_")[1]+"-") and p["metrics"]["motion_audit"]["status"]=="CORRECTED"
         packs=[config["split"]] if "split" in config else ["student"]+(["validation"] if "validation" in config else [])
+        if config.get("fields"):
+            packs=[]
+            assert config["manifest"]==p["artifacts"]["datasets/fields-fit-v3/fields.json"]["sha256"]
         for pack in packs:
             file="inputs" if pack=="student" else pack
             key="validation" if pack=="validation" and "split" not in config else "manifest"
@@ -123,12 +130,13 @@ def submit(name, launch):
         previous = recipe["resume"]
         assert read(f"configs/{previous}.json")["config"] == config
         if launch:
-            assert student["training"] == "PAUSED"
-            ref = student["last_training"]
+            branch=student["fields_branch"] if config.get("fields") else student
+            assert student["fields" if config.get("fields") else "training"] == "PAUSED"
+            ref = branch["last_training"]
             assert ref.rsplit("/", 1)[0] == "lucasvandeweerd/veldiq-" + previous
             data = p["metrics"][ref]
             parent = dict(step=data["step"], sha256=data["checkpoint"], ref=ref)
-            path = ROOT / student["checkpoint"]
+            path = ROOT / branch["checkpoint"]
             assert hashlib.sha256(path.read_bytes()).hexdigest() == parent["sha256"]
     if "baseline" in config:
         assert config["baseline"] in ("0.8B","2B") and config["split"] == "test"
@@ -161,6 +169,10 @@ def submit(name, launch):
             parent=dict(ref=det["last_training"],sha256=digest)
     elif config.get("regions"):
         assert student["training"] == "COMPLETE" and student["resume"] == "PASS"
+    elif config.get("fields"):
+        assert student["training"]=="COMPLETE" and student["resume"]=="PASS"
+        if launch:
+            assert (student.get("fields")=="PAUSED" if parent else "fields" not in student)
     elif config.get("route"):
         if launch:
             assert student["training"]=="COMPLETE" and student["resume"]=="PASS"
@@ -190,6 +202,8 @@ def submit(name, launch):
             calibration="joined_calibration" if config.get("joined") else "calibration"
             assert student.get(calibration) == "COMPLETE"
             assert p["metrics"][student[calibration+"_ref"]]["parent"] == parent
+    elif config.get("fields"):
+        metadata["dataset_sources"]=[p["data"]["fields_fit_v3"]["ref"]]
     elif config.get("text_eval"):
         metadata["dataset_sources"]=["lucasvandeweerd/veldiq-text-"+config["text_eval"]+"-v1"]
     elif config.get("text"):
@@ -198,7 +212,7 @@ def submit(name, launch):
         metadata["dataset_sources"] = ["lucasvandeweerd/veldiq-regions-v1"]
     elif config.get("binding") or config.get("route") or (not config["sanity"] and not recipe.get("pause")):
         metadata["dataset_sources"].append("lucasvandeweerd/veldiq-validation-v1")
-    if corrected:
+    if corrected and not config.get("fields"):
         metadata["dataset_sources"]=[ref.removesuffix("-v1")+"-v2" for ref in metadata["dataset_sources"]]
     stop_s = recipe.get("stop_s", config["stop_s"])
     assert 0 < stop_s <= 39000 and stop_s+120 <= recipe["limit_s"] <= 39500

@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 import sys
 
-from resume_data import job_key, command, preflight, read, record, ROOT, save, write
+from resume_data import job_key, student_key, command, preflight, read, record, ROOT, save, write
 
 
 def incident(ref, reason):
@@ -21,7 +21,7 @@ def collect_scores(p, ledger, job, ref, config, name, v):
     import gzip
     from collections import Counter
     from calibrate import fit
-    student=p["student_v2" if config.get("corrected") else "student"]
+    student=p[student_key(config)]
     split = config["split"]
     folder = Path("evals") / f"{name}-v{v}"
     preflight(1_500_000_000)
@@ -119,7 +119,7 @@ def collect():
     job, = [r for r in ledger["runs"] if r["kernel"] == slug and r["version"] == int(v)]
     recipe = read(f"configs/{name}.json")
     config = recipe["config"]
-    student=p["student_v2" if config.get("corrected") else "student"]
+    student=p[student_key(config)]
     status = re.search(r"KernelWorkerStatus\.([A-Z_]+)", command("kaggle","kernels","status",ref))[1]
     print(ref, status, flush=True)
     job.update(observed=datetime.datetime.now(datetime.UTC).isoformat(), status=status)
@@ -161,6 +161,13 @@ def collect():
         assert data["parent"]["sha256"] == p["artifacts"][student["region_branch"]["best"]]["sha256"]
         assert data["manifest"]==config["manifest"] and data["steps"]*config["batch"]==21000*config["epochs"]
         branch=student.setdefault("binding_branch",{})
+    elif config.get("fields"):
+        assert data["manifest"]==config["manifest"] and data["samples"]==33859 and data["gui"]==1000
+        assert data["steps"]*config["batch"]==33859*config["epochs"]
+        branch=student.setdefault("fields_branch",{})
+        if data["start_step"]:
+            assert data["parent"]["ref"]==branch["last_training"]
+            assert data["start_step"]==p["metrics"][branch["last_training"]]["step"]
     elif config.get("route"):
         assert data["manifest"]==config["manifest"] and data["samples"]==2183
         assert data["steps"]*config["batch"]==2183*config["epochs"]
@@ -192,12 +199,14 @@ def collect():
         files.append(best)
         if winner["mean"] > branch.get("best_mean",float("-inf")):
             branch.update(best=str(best),best_mean=winner["mean"],best_step=winner["step"])
+            if config.get("fields"):
+                branch["best_ref"]=ref
     job.update(actual_gpu_h=data["seconds"]/3600,
                actual_basis="Script wall time on T4 pair, excluding provisioning and teardown")
     write("state/quota_ledger.json",ledger)
     p["metrics"][ref] = data
     p["active_kaggle_runs"].remove(ref)
-    if config.get("regions") or config.get("binding") or config.get("text") or config.get("route"):
+    if config.get("regions") or config.get("binding") or config.get("text") or config.get("route") or config.get("fields"):
         student[key] = "COMPLETE" if data["step"] == data["steps"] else "PAUSED"
         branch.update(checkpoint=str(ckpt),last_training=ref)
     elif config["sanity"]:
