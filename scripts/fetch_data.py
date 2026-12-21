@@ -49,7 +49,7 @@ fetch("MASSIVE 1.0", "", "massive.tar.gz", 39_500_415,
 fetch("OpenAI moderation test", "", "moderation.jsonl.gz", 477573)
 for name, selected in [("datasets/RedCatTeam/Roboarm-v1", [f"data/chunk-000/file-{i:03d}.parquet"
                          for i in [0, 5, 10, 15, 20, 25]]),
-                       ("datasets/anespo28/fincalc-nli", ["test.jsonl"]),
+                       ("datasets/anespo28/fincalc-nli", ["test.jsonl","train.jsonl"]),
                        ("datasets/google/civil_comments",["data/"+f for f in (
                          "test-00000-of-00001.parquet","validation-00000-of-00001.parquet",
                          "train-00000-of-00002.parquet","train-00001-of-00002.parquet")]),
@@ -62,6 +62,6 @@ for name, selected in [("datasets/RedCatTeam/Roboarm-v1", [f"data/chunk-000/file
     assert info["sha"] == item["revision"]
     for filename in selected:
         blob = next(b for b in info["siblings"] if b["rfilename"] == filename)
-        fetch(name, "/" + filename, "fincalc-test.jsonl" if name.endswith("nli")
+        fetch(name, "/" + filename, "fincalc-"+filename if name.endswith("nli")
               else ("civil-" if name.endswith("/civil_comments") else "")+Path(filename).name, blob["size"], blob.get("lfs", {}).get("sha256") or
               {"test.jsonl": "f53eaacc749f6014cb3ee157a461f0ce110ee7df1843e148767fc10e514fa258"}[filename])

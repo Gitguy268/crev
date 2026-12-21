@@ -1,6 +1,7 @@
 """Stage only the training questions and referenced images for a private Kaggle dataset."""
 import hashlib
 import json
+import subprocess
 
 from resume_data import preflight, read, record, ROOT, save, write
 
@@ -40,7 +41,7 @@ for name, meta in media["train"].items():
             add(name, data)
 assert not missing
 for name in ["NOTICE", "LICENSE", "licenses.json"]:
-    add(name, (ROOT/name).read_bytes())
+    add(name, subprocess.check_output(["git","show",f"fed748b:{name}"],cwd=ROOT))
 write(folder / "inputs.json", manifest)
 dataset = "lucasvandeweerd/veldiq-student-v2"
 write(folder / "dataset-metadata.json", dict(title="Veldiq Student V2", id=dataset,

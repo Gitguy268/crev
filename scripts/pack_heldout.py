@@ -3,6 +3,7 @@ import base64
 from collections import Counter, defaultdict
 import hashlib
 import json
+import subprocess
 import random
 import sys
 
@@ -117,7 +118,7 @@ def build(split):
     assert train.isdisjoint(r["source_id"] for r in rows)
     store("cases.jsonl", b"".join(map(encode, rows)))
     for name in ["NOTICE","LICENSE","licenses.json"]:
-        store(name,(ROOT/name).read_bytes())
+        store(name,subprocess.check_output(["git","show",f"fed748b:{name}"],cwd=ROOT))
     write(folder / f"{split}.json",hashes)
     write(folder / "dataset-metadata.json",dict(title=f"Veldiq {split.title()} V2",
           id=f"lucasvandeweerd/veldiq-{split}-v2",licenses=[dict(name="other")],

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 425" role="img" aria-labelledby="title">
+<title id="title">Reliability on moderation and choice decisions by probability bin</title>
+<rect width="100%" height="100%" fill="white"/><g font-family="sans-serif" fill="#19273a" text-anchor="middle" font-size="13">
+<g transform="translate(60 55)"><text x="135" y="-25" font-size="17">Moderation · positive rate</text>
+<path d="M0 270.0h270 M0.0 0v270" fill="none" stroke="#dde2e8"/><text x="0.0" y="295">0</text><text x="-25" y="274.0">0</text>
+<path d="M0 202.5h270 M67.5 0v270" fill="none" stroke="#dde2e8"/><text x="67.5" y="295">0.25</text><text x="-25" y="206.5">0.25</text>
+<path d="M0 135.0h270 M135.0 0v270" fill="none" stroke="#dde2e8"/><text x="135.0" y="295">0.5</text><text x="-25" y="139.0">0.5</text>
+<path d="M0 67.5h270 M202.5 0v270" fill="none" stroke="#dde2e8"/><text x="202.5" y="295">0.75</text><text x="-25" y="71.5">0.75</text>
+<path d="M0 0.0h270 M270.0 0v270" fill="none" stroke="#dde2e8"/><text x="270.0" y="295">1</text><text x="-25" y="4.0">1</text>
+<path d="M0 270L270 0" stroke="#596574" stroke-dasharray="4 4"/>
+<circle cx="5.685" cy="261.713" r="9.42" fill="#1264ae" fill-opacity=".58" stroke="#1264ae"><title>raw, n = 5962, predicted 0.0211, observed 0.0307</title></circle>
+<circle cx="25.663" cy="246.040" r="6.05" fill="#1264ae" fill-opacity=".58" stroke="#1264ae"><title>raw, n = 1341, predicted 0.0950, observed 0.0887</title></circle>
+<circle cx="44.066" cy="233.614" r="5.13" fill="#1264ae" fill-opacity=".58" stroke="#1264ae"><title>raw, n = 653, predicted 0.1632, observed 0.1348</title></circle>
+<circle cx="62.314" cy="213.563" r="4.71" fill="#1264ae" fill-opacity=".58" stroke="#1264ae"><title>raw, n = 421, predicted 0.2308, observed 0.2090</title></circle>
+<circle cx="80.894" cy="207.474" r="4.40" fill="#1264ae" fill-opacity=".58" stroke="#1264ae"><title>raw, n = 285, predicted 0.2996, observed 0.2316</title></circle>
+<circle cx="98.565" cy="190.909" r="4.17" fill="#1264ae" fill-opacity=".58" stroke="#1264ae"><title>raw, n = 198, predicted 0.3651, observed 0.2929</title></circle>
+<circle cx="115.901" cy="189.000" r="3.83" fill="#1264ae" fill-opacity=".58" stroke="#1264ae"><title>raw, n = 100, predicted 0.4293, observed 0.3000</title></circle>
+<circle cx="133.873" cy="146.386" r="3.76" fill="#1264ae" fill-opacity=".58" stroke="#1264ae"><title>raw, n = 83, predicted 0.4958, observed 0.4578</title></circle>
+<circle cx="151.517" cy="183.051" r="3.64" fill="#1264ae" fill-opacity=".58" stroke="#1264ae"><title>raw, n = 59, predicted 0.5612, observed 0.3220</title></circle>
+<circle cx="170.345" cy="116.866" r="3.68" fill="#1264ae" fill-opacity=".58" stroke="#1264ae"><title>raw, n = 67, predicted 0.6309, observed 0.5672</title></circle>
+<circle cx="189.033" cy="162.000" r="3.42" fill="#1264ae" fill-opacity=".58" stroke="#1264ae"><title>raw, n = 25, predicted 0.7001, observed 0.4000</title></circle>
+<circle cx="206.132" cy="180.000" r="3.43" fill="#1264ae" fill-opacity=".58" stroke="#1264ae"><title>raw, n = 27, predicted 0.7635, observed 0.3333</title></circle>
+<circle cx="224.206" cy="180.000" r="3.32" fill="#1264ae" fill-opacity=".58" stroke="#1264ae"><title>raw, n = 15, predicted 0.8304, observed 0.3333</title></circle>
+<circle cx="239.706" cy="135.000" r="3.20" fill="#1264ae" fill-opacity=".58" stroke="#1264ae"><title>raw, n = 6, predicted 0.8878, observed 0.5000</title></circle>
+<circle cx="257.682" cy="231.429" r="3.22" fill="#1264ae" fill-opacity=".58" stroke="#1264ae"><title>raw, n = 7, predicted 0.9544, observed 0.1429</title></circle>
+<circle cx="5.418" cy="260.735" r="9.51" fill="#ba4018" fill-opacity=".58" stroke="#ba4018"><title>calibrated, n = 6120, predicted 0.0201, observed 0.0343</title></circle>
+<circle cx="25.636" cy="246.918" r="5.97" fill="#ba4018" fill-opacity=".58" stroke="#ba4018"><title>calibrated, n = 1275, predicted 0.0949, observed 0.0855</title></circle>
+<circle cx="44.047" cy="231.746" r="5.05" fill="#ba4018" fill-opacity=".58" stroke="#ba4018"><title>calibrated, n = 607, predicted 0.1631, observed 0.1417</title></circle>
+<circle cx="62.023" cy="214.615" r="4.64" fill="#ba4018" fill-opacity=".58" stroke="#ba4018"><title>calibrated, n = 390, predicted 0.2297, observed 0.2051</title></circle>
+<circle cx="80.425" cy="206.303" r="4.40" fill="#ba4018" fill-opacity=".58" stroke="#ba4018"><title>calibrated, n = 284, predicted 0.2979, observed 0.2359</title></circle>
+<circle cx="98.274" cy="194.286" r="4.14" fill="#ba4018" fill-opacity=".58" stroke="#ba4018"><title>calibrated, n = 189, predicted 0.3640, observed 0.2804</title></circle>
+<circle cx="116.051" cy="190.102" r="3.82" fill="#ba4018" fill-opacity=".58" stroke="#ba4018"><title>calibrated, n = 98, predicted 0.4298, observed 0.2959</title></circle>
+<circle cx="134.088" cy="148.500" r="3.74" fill="#ba4018" fill-opacity=".58" stroke="#ba4018"><title>calibrated, n = 80, predicted 0.4966, observed 0.4500</title></circle>
+<circle cx="151.810" cy="184.737" r="3.63" fill="#ba4018" fill-opacity=".58" stroke="#ba4018"><title>calibrated, n = 57, predicted 0.5623, observed 0.3158</title></circle>
+<circle cx="171.181" cy="120.896" r="3.68" fill="#ba4018" fill-opacity=".58" stroke="#ba4018"><title>calibrated, n = 67, predicted 0.6340, observed 0.5522</title></circle>
+<circle cx="189.456" cy="155.769" r="3.42" fill="#ba4018" fill-opacity=".58" stroke="#ba4018"><title>calibrated, n = 26, predicted 0.7017, observed 0.4231</title></circle>
+<circle cx="206.646" cy="186.923" r="3.42" fill="#ba4018" fill-opacity=".58" stroke="#ba4018"><title>calibrated, n = 26, predicted 0.7654, observed 0.3077</title></circle>
+<circle cx="224.024" cy="180.000" r="3.32" fill="#ba4018" fill-opacity=".58" stroke="#ba4018"><title>calibrated, n = 15, predicted 0.8297, observed 0.3333</title></circle>
+<circle cx="238.397" cy="115.714" r="3.22" fill="#ba4018" fill-opacity=".58" stroke="#ba4018"><title>calibrated, n = 7, predicted 0.8830, observed 0.5714</title></circle>
+<circle cx="257.539" cy="202.500" r="3.24" fill="#ba4018" fill-opacity=".58" stroke="#ba4018"><title>calibrated, n = 8, predicted 0.9538, observed 0.2500</title></circle>
+<text x="135" y="320">Mean predicted probability</text></g>
+<g transform="translate(435 55)"><text x="135" y="-25" font-size="17">Choice · fraction correct</text>
+<path d="M0 270.0h270 M0.0 0v270" fill="none" stroke="#dde2e8"/><text x="0.0" y="295">0</text><text x="-25" y="274.0">0</text>
+<path d="M0 202.5h270 M67.5 0v270" fill="none" stroke="#dde2e8"/><text x="67.5" y="295">0.25</text><text x="-25" y="206.5">0.25</text>
+<path d="M0 135.0h270 M135.0 0v270" fill="none" stroke="#dde2e8"/><text x="135.0" y="295">0.5</text><text x="-25" y="139.0">0.5</text>
+<path d="M0 67.5h270 M202.5 0v270" fill="none" stroke="#dde2e8"/><text x="202.5" y="295">0.75</text><text x="-25" y="71.5">0.75</text>
+<path d="M0 0.0h270 M270.0 0v270" fill="none" stroke="#dde2e8"/><text x="270.0" y="295">1</text><text x="-25" y="4.0">1</text>
+<path d="M0 270L270 0" stroke="#596574" stroke-dasharray="4 4"/>
+<circle cx="33.339" cy="202.500" r="3.11" fill="#1264ae" fill-opacity=".58" stroke="#1264ae"><title>raw, n = 8, predicted 0.1235, observed 0.2500</title></circle>
+<circle cx="47.646" cy="222.353" r="3.47" fill="#1264ae" fill-opacity=".58" stroke="#1264ae"><title>raw, n = 136, predicted 0.1765, observed 0.1765</title></circle>
+<circle cx="64.621" cy="209.439" r="3.84" fill="#1264ae" fill-opacity=".58" stroke="#1264ae"><title>raw, n = 428, predicted 0.2393, observed 0.2243</title></circle>
+<circle cx="80.804" cy="195.680" r="4.26" fill="#1264ae" fill-opacity=".58" stroke="#1264ae"><title>raw, n = 970, predicted 0.2993, observed 0.2753</title></circle>
+<circle cx="98.822" cy="178.206" r="4.25" fill="#1264ae" fill-opacity=".58" stroke="#1264ae"><title>raw, n = 953, predicted 0.3660, observed 0.3400</title></circle>
+<circle cx="117.223" cy="157.374" r="4.33" fill="#1264ae" fill-opacity=".58" stroke="#1264ae"><title>raw, n = 1074, predicted 0.4342, observed 0.4171</title></circle>
+<circle cx="135.587" cy="144.582" r="4.53" fill="#1264ae" fill-opacity=".58" stroke="#1264ae"><title>raw, n = 1423, predicted 0.5022, observed 0.4645</title></circle>
+<circle cx="152.555" cy="132.806" r="4.65" fill="#1264ae" fill-opacity=".58" stroke="#1264ae"><title>raw, n = 1661, predicted 0.5650, observed 0.5081</title></circle>
+<circle cx="170.716" cy="114.584" r="4.55" fill="#1264ae" fill-opacity=".58" stroke="#1264ae"><title>raw, n = 1468, predicted 0.6323, observed 0.5756</title></circle>
+<circle cx="189.217" cy="107.900" r="4.63" fill="#1264ae" fill-opacity=".58" stroke="#1264ae"><title>raw, n = 1619, predicted 0.7008, observed 0.6004</title></circle>
+<circle cx="207.074" cy="91.596" r="4.72" fill="#1264ae" fill-opacity=".58" stroke="#1264ae"><title>raw, n = 1804, predicted 0.7669, observed 0.6608</title></circle>
+<circle cx="225.383" cy="71.511" r="4.96" fill="#1264ae" fill-opacity=".58" stroke="#1264ae"><title>raw, n = 2356, predicted 0.8348, observed 0.7351</title></circle>
+<circle cx="244.091" cy="56.368" r="5.44" fill="#1264ae" fill-opacity=".58" stroke="#1264ae"><title>raw, n = 3626, predicted 0.9040, observed 0.7912</title></circle>
+<circle cx="266.053" cy="21.817" r="8.94" fill="#1264ae" fill-opacity=".58" stroke="#1264ae"><title>raw, n = 21534, predicted 0.9854, observed 0.9192</title></circle>
+<circle cx="32.073" cy="226.452" r="3.23" fill="#ba4018" fill-opacity=".58" stroke="#ba4018"><title>calibrated, n = 31, predicted 0.1188, observed 0.1613</title></circle>
+<circle cx="46.609" cy="225.891" r="3.58" fill="#ba4018" fill-opacity=".58" stroke="#ba4018"><title>calibrated, n = 202, predicted 0.1726, observed 0.1634</title></circle>
+<circle cx="64.073" cy="208.059" r="3.91" fill="#ba4018" fill-opacity=".58" stroke="#ba4018"><title>calibrated, n = 510, predicted 0.2373, observed 0.2294</title></circle>
+<circle cx="81.080" cy="183.853" r="4.27" fill="#ba4018" fill-opacity=".58" stroke="#ba4018"><title>calibrated, n = 981, predicted 0.3003, observed 0.3191</title></circle>
+<circle cx="98.947" cy="165.273" r="4.38" fill="#ba4018" fill-opacity=".58" stroke="#ba4018"><title>calibrated, n = 1155, predicted 0.3665, observed 0.3879</title></circle>
+<circle cx="117.263" cy="157.534" r="4.47" fill="#ba4018" fill-opacity=".58" stroke="#ba4018"><title>calibrated, n = 1318, predicted 0.4343, observed 0.4165</title></circle>
+<circle cx="135.491" cy="138.568" r="4.63" fill="#ba4018" fill-opacity=".58" stroke="#ba4018"><title>calibrated, n = 1627, predicted 0.5018, observed 0.4868</title></circle>
+<circle cx="152.741" cy="123.478" r="4.75" fill="#ba4018" fill-opacity=".58" stroke="#ba4018"><title>calibrated, n = 1863, predicted 0.5657, observed 0.5427</title></circle>
+<circle cx="170.895" cy="101.173" r="4.70" fill="#ba4018" fill-opacity=".58" stroke="#ba4018"><title>calibrated, n = 1756, predicted 0.6329, observed 0.6253</title></circle>
+<circle cx="189.253" cy="90.344" r="4.73" fill="#ba4018" fill-opacity=".58" stroke="#ba4018"><title>calibrated, n = 1829, predicted 0.7009, observed 0.6654</title></circle>
+<circle cx="207.245" cy="71.913" r="4.84" fill="#ba4018" fill-opacity=".58" stroke="#ba4018"><title>calibrated, n = 2065, predicted 0.7676, observed 0.7337</title></circle>
+<circle cx="225.595" cy="57.107" r="5.07" fill="#ba4018" fill-opacity=".58" stroke="#ba4018"><title>calibrated, n = 2624, predicted 0.8355, observed 0.7885</title></circle>
+<circle cx="243.934" cy="41.882" r="5.63" fill="#ba4018" fill-opacity=".58" stroke="#ba4018"><title>calibrated, n = 4229, predicted 0.9035, observed 0.8449</title></circle>
+<circle cx="265.092" cy="22.035" r="8.56" fill="#ba4018" fill-opacity=".58" stroke="#ba4018"><title>calibrated, n = 18870, predicted 0.9818, observed 0.9184</title></circle>
+<text x="135" y="320">Mean predicted probability</text></g>
+<text x="230" y="408" fill="#1264ae">● Raw</text><text x="375" y="408" fill="#ba4018">● Calibrated</text><text x="545" y="408">– – Ideal</text></g></svg>

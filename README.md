@@ -1,14 +1,14 @@
 # Veldiq
 
-Private research on single-pass multimodal decisions and visual grounding. The first 0.5B model [failed the held-out quality gate](docs/RESULTS.md). Moderation AUROC was 0.543 and its NLL rose from 0.325 to 4.058 after calibration. [Matched comparisons and the separate text study](docs/COMPARISON.md) show progress on intent classification. The full model remains ineligible for promotion. Native exports are pending. The 1B and 2B tiers have not started.
+Private research on single-pass multimodal decisions and visual grounding. [Corrected v2 results](docs/V2_RESULTS.md) show that the 647M model still fails Gate 2 on GUI, documents and calibration. The first 0.5B model [failed the held-out quality gate](docs/RESULTS.md). Moderation AUROC was 0.543 and its NLL rose from 0.325 to 4.058 after calibration. [Matched comparisons and the separate text study](docs/COMPARISON.md) show progress on intent classification. The full model remains ineligible for promotion. Native exports are pending. The 1B and 2B tiers have not started.
 
 [Architecture](docs/ARCHITECTURE_DECISION.md) · [Data](docs/DATA.md) · [Training](docs/TRAINING.md) · [Evaluation](docs/EVALUATION.md) · [License audit](LICENSE_AUDIT.md) · [Pinned inputs](licenses.json)
 
 [Motion label correction](docs/MOTION.md) supersedes the original stream and pooled choice results. The first student trained with inverted motion targets and is quarantined. The two comparison models use frozen predictions. After correction, Veldiq and OpenJev 0.8B each scored 56.50% on stream choices.
 
-## 0.5B validation
+## Archived 0.5B validation · v1
 
-The current checkpoint combines a frozen SmolVLM2 backbone, a decision head, a numeric region reader and a small network associating queries with regions. There are 462,319,859 model parameters before post-hoc calibration. The validation run used 851 groups and 2,051 clean questions. These examples informed model selection.
+The original checkpoint combines a frozen SmolVLM2 backbone, a decision head, a numeric region reader and a small network associating queries with regions. There are 462,319,859 model parameters before post-hoc calibration. The validation run used 851 groups and 2,051 clean questions. These examples informed model selection.
 
 | Domain | Noul accuracy | Choice accuracy | Score accuracy | Box presence accuracy | Mean IoU |
 |---|---:|---:|---:|---:|---:|
