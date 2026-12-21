@@ -1,0 +1,4010 @@
+{
+  "de": {
+    "raw": {
+      "n": 2949,
+      "accuracy": 0.0769752458460495,
+      "auroc": 0.7212625613000305,
+      "macro_f1": 0.007196795851929646,
+      "nll": 3.74577443322716,
+      "brier": 0.9668454451502559,
+      "ece": 0.011504707954384265,
+      "bins": [
+        {
+          "n": 1270,
+          "p": 0.05277216567048461,
+          "observed": 0.04173228346456693
+        },
+        {
+          "n": 1636,
+          "p": 0.09036321254909253,
+          "observed": 0.10024449877750612
+        },
+        {
+          "n": 43,
+          "p": 0.14555932357490414,
+          "observed": 0.23255813953488372
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        }
+      ],
+      "confidence": {
+        "ece": 0.011504707954384265,
+        "bins": [
+          {
+            "n": 1270,
+            "p": 0.05277216567048461,
+            "observed": 0.04173228346456693
+          },
+          {
+            "n": 1636,
+            "p": 0.09036321254909253,
+            "observed": 0.10024449877750612
+          },
+          {
+            "n": 43,
+            "p": 0.14555932357490414,
+            "observed": 0.23255813953488372
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          }
+        ]
+      }
+    },
+    "calibrated": {
+      "n": 2949,
+      "accuracy": 0.0769752458460495,
+      "auroc": 0.7209436835520031,
+      "macro_f1": 0.007196795851929646,
+      "nll": 3.7694047219187468,
+      "brier": 0.9683387135623854,
+      "ece": 0.028118323167492756,
+      "bins": [
+        {
+          "n": 506,
+          "p": 0.056960440691690505,
+          "observed": 0.029644268774703556
+        },
+        {
+          "n": 1712,
+          "p": 0.09721478035368748,
+          "observed": 0.06425233644859812
+        },
+        {
+          "n": 698,
+          "p": 0.15406439834564783,
+          "observed": 0.1361031518624642
+        },
+        {
+          "n": 33,
+          "p": 0.21606963697471457,
+          "observed": 0.21212121212121213
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        }
+      ],
+      "confidence": {
+        "ece": 0.019126640829972067,
+        "bins": [
+          {
+            "n": 906,
+            "p": 0.05339004628146603,
+            "observed": 0.04525386313465784
+          },
+          {
+            "n": 1625,
+            "p": 0.09808404695734065,
+            "observed": 0.07138461538461538
+          },
+          {
+            "n": 406,
+            "p": 0.15210641836758584,
+            "observed": 0.1625615763546798
+          },
+          {
+            "n": 12,
+            "p": 0.21652404765494118,
+            "observed": 0.3333333333333333
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          }
+        ]
+      }
+    }
+  },
+  "en": {
+    "raw": {
+      "n": 2970,
+      "accuracy": 0.12760942760942762,
+      "auroc": 0.7905894379123849,
+      "macro_f1": 0.02328244628949186,
+      "nll": 3.516914690132151,
+      "brier": 0.952058821529457,
+      "ece": 0.061272223735367684,
+      "bins": [
+        {
+          "n": 1813,
+          "p": 0.05330797577165653,
+          "observed": 0.06563706563706563
+        },
+        {
+          "n": 1100,
+          "p": 0.08379630392897201,
+          "observed": 0.21272727272727274
+        },
+        {
+          "n": 56,
+          "p": 0.1503266778984089,
+          "observed": 0.4642857142857143
+        },
+        {
+          "n": 1,
+          "p": 0.22009285223544253,
+          "observed": 0.0
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        }
+      ],
+      "confidence": {
+        "ece": 0.0612722237353677,
+        "bins": [
+          {
+            "n": 1813,
+            "p": 0.053307975771656524,
+            "observed": 0.06563706563706563
+          },
+          {
+            "n": 1100,
+            "p": 0.08379630392897201,
+            "observed": 0.21272727272727274
+          },
+          {
+            "n": 56,
+            "p": 0.1503266778984089,
+            "observed": 0.4642857142857143
+          },
+          {
+            "n": 1,
+            "p": 0.22009285223544256,
+            "observed": 0.0
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          }
+        ]
+      }
+    },
+    "calibrated": {
+      "n": 2970,
+      "accuracy": 0.12760942760942762,
+      "auroc": 0.7927296226930992,
+      "macro_f1": 0.02328244628949186,
+      "nll": 3.450375403786758,
+      "brier": 0.9445031787335552,
+      "ece": 0.046977710004597086,
+      "bins": [
+        {
+          "n": 617,
+          "p": 0.0539732772560784,
+          "observed": 0.029173419773095625
+        },
+        {
+          "n": 2053,
+          "p": 0.09145371070447716,
+          "observed": 0.11690209449585971
+        },
+        {
+          "n": 255,
+          "p": 0.15752408099267423,
+          "observed": 0.3843137254901961
+        },
+        {
+          "n": 43,
+          "p": 0.21904268475903937,
+          "observed": 0.5348837209302325
+        },
+        {
+          "n": 2,
+          "p": 0.28211541035762167,
+          "observed": 0.0
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        }
+      ],
+      "confidence": {
+        "ece": 0.049252667690755335,
+        "bins": [
+          {
+            "n": 1146,
+            "p": 0.05234171066042799,
+            "observed": 0.05148342059336824
+          },
+          {
+            "n": 1627,
+            "p": 0.08758974603901715,
+            "observed": 0.14136447449293177
+          },
+          {
+            "n": 174,
+            "p": 0.15894069788815093,
+            "observed": 0.46551724137931033
+          },
+          {
+            "n": 22,
+            "p": 0.21913037786478903,
+            "observed": 0.4090909090909091
+          },
+          {
+            "n": 1,
+            "p": 0.28188917573737143,
+            "observed": 0.0
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          }
+        ]
+      }
+    }
+  },
+  "es": {
+    "raw": {
+      "n": 2937,
+      "accuracy": 0.09295199182839632,
+      "auroc": 0.7605763401425846,
+      "macro_f1": 0.01180846754387988,
+      "nll": 3.639759608197251,
+      "brier": 0.9615763577089036,
+      "ece": 0.013305803658062929,
+      "bins": [
+        {
+          "n": 1276,
+          "p": 0.05408074347895297,
+          "observed": 0.05172413793103448
+        },
+        {
+          "n": 1328,
+          "p": 0.08970050805846522,
+          "observed": 0.09789156626506024
+        },
+        {
+          "n": 323,
+          "p": 0.1546295635595834,
+          "observed": 0.23219814241486067
+        },
+        {
+          "n": 10,
+          "p": 0.21397403959740827,
+          "observed": 0.2
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        }
+      ],
+      "confidence": {
+        "ece": 0.013305803658062927,
+        "bins": [
+          {
+            "n": 1276,
+            "p": 0.05408074347895297,
+            "observed": 0.05172413793103448
+          },
+          {
+            "n": 1328,
+            "p": 0.08970050805846522,
+            "observed": 0.09789156626506024
+          },
+          {
+            "n": 323,
+            "p": 0.15462956355958343,
+            "observed": 0.23219814241486067
+          },
+          {
+            "n": 10,
+            "p": 0.2139740395974083,
+            "observed": 0.2
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          }
+        ]
+      }
+    },
+    "calibrated": {
+      "n": 2937,
+      "accuracy": 0.09295199182839632,
+      "auroc": 0.7600594500440806,
+      "macro_f1": 0.01180846754387988,
+      "nll": 3.6382119182125474,
+      "brier": 0.9635168387308483,
+      "ece": 0.02516531610787702,
+      "bins": [
+        {
+          "n": 423,
+          "p": 0.05744238413471759,
+          "observed": 0.04491725768321513
+        },
+        {
+          "n": 1650,
+          "p": 0.09440575397133467,
+          "observed": 0.06121212121212121
+        },
+        {
+          "n": 567,
+          "p": 0.16289512279638418,
+          "observed": 0.14638447971781304
+        },
+        {
+          "n": 283,
+          "p": 0.22430334320373782,
+          "observed": 0.23674911660777384
+        },
+        {
+          "n": 14,
+          "p": 0.28280159773250096,
+          "observed": 0.21428571428571427
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        }
+      ],
+      "confidence": {
+        "ece": 0.0191408669449872,
+        "bins": [
+          {
+            "n": 785,
+            "p": 0.05380701307370128,
+            "observed": 0.050955414012738856
+          },
+          {
+            "n": 1465,
+            "p": 0.0922190699480902,
+            "observed": 0.06621160409556313
+          },
+          {
+            "n": 493,
+            "p": 0.16504719035577484,
+            "observed": 0.1926977687626775
+          },
+          {
+            "n": 187,
+            "p": 0.22037465377767634,
+            "observed": 0.20855614973262032
+          },
+          {
+            "n": 7,
+            "p": 0.2806445614869615,
+            "observed": 0.2857142857142857
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          }
+        ]
+      }
+    }
+  },
+  "fr": {
+    "raw": {
+      "n": 2935,
+      "accuracy": 0.10562180579216354,
+      "auroc": 0.7483533695816799,
+      "macro_f1": 0.014291869234805337,
+      "nll": 3.6658812024557133,
+      "brier": 0.9613784285860058,
+      "ece": 0.035175226469631775,
+      "bins": [
+        {
+          "n": 1668,
+          "p": 0.05442792807031969,
+          "observed": 0.06115107913669065
+        },
+        {
+          "n": 1159,
+          "p": 0.08700352153242837,
+          "observed": 0.15012942191544434
+        },
+        {
+          "n": 106,
+          "p": 0.14666378517781528,
+          "observed": 0.32075471698113206
+        },
+        {
+          "n": 2,
+          "p": 0.20425819729769462,
+          "observed": 0.0
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        }
+      ],
+      "confidence": {
+        "ece": 0.03517522646963177,
+        "bins": [
+          {
+            "n": 1668,
+            "p": 0.054427928070319695,
+            "observed": 0.06115107913669065
+          },
+          {
+            "n": 1159,
+            "p": 0.08700352153242837,
+            "observed": 0.15012942191544434
+          },
+          {
+            "n": 106,
+            "p": 0.14666378517781528,
+            "observed": 0.32075471698113206
+          },
+          {
+            "n": 2,
+            "p": 0.20425819729769462,
+            "observed": 0.0
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          }
+        ]
+      }
+    },
+    "calibrated": {
+      "n": 2935,
+      "accuracy": 0.10562180579216354,
+      "auroc": 0.748869840883509,
+      "macro_f1": 0.014291869234805337,
+      "nll": 3.6421316653295652,
+      "brier": 0.9590512246567853,
+      "ece": 0.008513479991134816,
+      "bins": [
+        {
+          "n": 490,
+          "p": 0.05807186357792314,
+          "observed": 0.053061224489795916
+        },
+        {
+          "n": 1962,
+          "p": 0.09159864621923235,
+          "observed": 0.09123343527013252
+        },
+        {
+          "n": 400,
+          "p": 0.16269853326153086,
+          "observed": 0.19
+        },
+        {
+          "n": 80,
+          "p": 0.21595947555237474,
+          "observed": 0.35
+        },
+        {
+          "n": 3,
+          "p": 0.2761739708443966,
+          "observed": 0.3333333333333333
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        }
+      ],
+      "confidence": {
+        "ece": 0.019019704635903207,
+        "bins": [
+          {
+            "n": 1006,
+            "p": 0.05505669226913617,
+            "observed": 0.06560636182902585
+          },
+          {
+            "n": 1559,
+            "p": 0.08830456600309868,
+            "observed": 0.10006414368184734
+          },
+          {
+            "n": 333,
+            "p": 0.16102624363474113,
+            "observed": 0.21021021021021022
+          },
+          {
+            "n": 36,
+            "p": 0.21589427925450022,
+            "observed": 0.5
+          },
+          {
+            "n": 1,
+            "p": 0.27061711148852713,
+            "observed": 0.0
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          }
+        ]
+      }
+    }
+  },
+  "it": {
+    "raw": {
+      "n": 2908,
+      "accuracy": 0.06361760660247592,
+      "auroc": 0.7182316231000072,
+      "macro_f1": 0.009567707008522181,
+      "nll": 3.7667771192577404,
+      "brier": 0.9671888099387733,
+      "ece": 0.029825977885706668,
+      "bins": [
+        {
+          "n": 725,
+          "p": 0.0552086830647937,
+          "observed": 0.04689655172413793
+        },
+        {
+          "n": 1715,
+          "p": 0.09206537374155073,
+          "observed": 0.0629737609329446
+        },
+        {
+          "n": 452,
+          "p": 0.15563527790783308,
+          "observed": 0.08849557522123894
+        },
+        {
+          "n": 16,
+          "p": 0.21677418053497016,
+          "observed": 0.1875
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        }
+      ],
+      "confidence": {
+        "ece": 0.029825977885706668,
+        "bins": [
+          {
+            "n": 725,
+            "p": 0.0552086830647937,
+            "observed": 0.04689655172413793
+          },
+          {
+            "n": 1715,
+            "p": 0.09206537374155073,
+            "observed": 0.0629737609329446
+          },
+          {
+            "n": 452,
+            "p": 0.15563527790783308,
+            "observed": 0.08849557522123894
+          },
+          {
+            "n": 16,
+            "p": 0.21677418053497013,
+            "observed": 0.1875
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          }
+        ]
+      }
+    },
+    "calibrated": {
+      "n": 2908,
+      "accuracy": 0.06361760660247592,
+      "auroc": 0.7179516908152916,
+      "macro_f1": 0.009567707008522181,
+      "nll": 3.856001394869761,
+      "brier": 0.9743567463549953,
+      "ece": 0.0679539038349542,
+      "bins": [
+        {
+          "n": 204,
+          "p": 0.05670447447182319,
+          "observed": 0.03431372549019608
+        },
+        {
+          "n": 1570,
+          "p": 0.10028204439683755,
+          "observed": 0.050955414012738856
+        },
+        {
+          "n": 747,
+          "p": 0.16353776243076806,
+          "observed": 0.08165997322623829
+        },
+        {
+          "n": 359,
+          "p": 0.22502360470940713,
+          "observed": 0.09192200557103064
+        },
+        {
+          "n": 26,
+          "p": 0.2822637071902693,
+          "observed": 0.07692307692307693
+        },
+        {
+          "n": 2,
+          "p": 0.3428045783239819,
+          "observed": 1.0
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        }
+      ],
+      "confidence": {
+        "ece": 0.053965249665555,
+        "bins": [
+          {
+            "n": 399,
+            "p": 0.05419052881229261,
+            "observed": 0.045112781954887216
+          },
+          {
+            "n": 1586,
+            "p": 0.0954817983638349,
+            "observed": 0.053593947036569986
+          },
+          {
+            "n": 662,
+            "p": 0.16408162204866197,
+            "observed": 0.08459214501510574
+          },
+          {
+            "n": 247,
+            "p": 0.22219746579789004,
+            "observed": 0.0931174089068826
+          },
+          {
+            "n": 13,
+            "p": 0.28509961757479674,
+            "observed": 0.15384615384615385
+          },
+          {
+            "n": 1,
+            "p": 0.3363100504783741,
+            "observed": 1.0
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          }
+        ]
+      }
+    }
+  },
+  "ja": {
+    "raw": {
+      "n": 2912,
+      "accuracy": 0.08997252747252747,
+      "auroc": 0.701192610355746,
+      "macro_f1": 0.00912924883650072,
+      "nll": 3.8246793596112267,
+      "brier": 0.9693213119731596,
+      "ece": 0.031149499072821815,
+      "bins": [
+        {
+          "n": 2288,
+          "p": 0.050293061086202344,
+          "observed": 0.06468531468531469
+        },
+        {
+          "n": 604,
+          "p": 0.08836182060887582,
+          "observed": 0.1837748344370861
+        },
+        {
+          "n": 20,
+          "p": 0.1425797643475462,
+          "observed": 0.15
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        }
+      ],
+      "confidence": {
+        "ece": 0.03114949907282182,
+        "bins": [
+          {
+            "n": 2288,
+            "p": 0.05029306108620234,
+            "observed": 0.06468531468531469
+          },
+          {
+            "n": 604,
+            "p": 0.08836182060887582,
+            "observed": 0.1837748344370861
+          },
+          {
+            "n": 20,
+            "p": 0.1425797643475462,
+            "observed": 0.15
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          }
+        ]
+      }
+    },
+    "calibrated": {
+      "n": 2912,
+      "accuracy": 0.08997252747252747,
+      "auroc": 0.7013342799667505,
+      "macro_f1": 0.00912924883650072,
+      "nll": 3.849064884166697,
+      "brier": 0.9683239074788249,
+      "ece": 0.021702327189127124,
+      "bins": [
+        {
+          "n": 1346,
+          "p": 0.05683927354430923,
+          "observed": 0.0475482912332838
+        },
+        {
+          "n": 1334,
+          "p": 0.08569878180045823,
+          "observed": 0.1191904047976012
+        },
+        {
+          "n": 220,
+          "p": 0.16175332599321046,
+          "observed": 0.17727272727272728
+        },
+        {
+          "n": 12,
+          "p": 0.21661843536796166,
+          "observed": 0.0
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        }
+      ],
+      "confidence": {
+        "ece": 0.025834686529029895,
+        "bins": [
+          {
+            "n": 1916,
+            "p": 0.051173679401260996,
+            "observed": 0.05636743215031315
+          },
+          {
+            "n": 819,
+            "p": 0.08603587120669219,
+            "observed": 0.15995115995115994
+          },
+          {
+            "n": 172,
+            "p": 0.1549278589267942,
+            "observed": 0.13372093023255813
+          },
+          {
+            "n": 5,
+            "p": 0.21903273764468617,
+            "observed": 0.0
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          }
+        ]
+      }
+    }
+  },
+  "ko": {
+    "raw": {
+      "n": 2917,
+      "accuracy": 0.10284538909838875,
+      "auroc": 0.692238547958693,
+      "macro_f1": 0.009943360931695958,
+      "nll": 3.8461655039865086,
+      "brier": 0.9720955398466798,
+      "ece": 0.04986578814776941,
+      "bins": [
+        {
+          "n": 2533,
+          "p": 0.04931694339746628,
+          "observed": 0.09317015396762732
+        },
+        {
+          "n": 383,
+          "p": 0.07770733007723321,
+          "observed": 0.1671018276762402
+        },
+        {
+          "n": 1,
+          "p": 0.14022907240578497,
+          "observed": 0.0
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        }
+      ],
+      "confidence": {
+        "ece": 0.04986578814776941,
+        "bins": [
+          {
+            "n": 2533,
+            "p": 0.04931694339746628,
+            "observed": 0.09317015396762732
+          },
+          {
+            "n": 383,
+            "p": 0.07770733007723321,
+            "observed": 0.1671018276762402
+          },
+          {
+            "n": 1,
+            "p": 0.14022907240578494,
+            "observed": 0.0
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          }
+        ]
+      }
+    },
+    "calibrated": {
+      "n": 2917,
+      "accuracy": 0.10284538909838875,
+      "auroc": 0.6923617869759894,
+      "macro_f1": 0.009943360931695958,
+      "nll": 3.8646766872127913,
+      "brier": 0.9714159828661035,
+      "ece": 0.035871171590718676,
+      "bins": [
+        {
+          "n": 1619,
+          "p": 0.05638328880856057,
+          "observed": 0.0852378011117974
+        },
+        {
+          "n": 1261,
+          "p": 0.08393906126345341,
+          "observed": 0.126883425852498
+        },
+        {
+          "n": 36,
+          "p": 0.15452433879302818,
+          "observed": 0.05555555555555555
+        },
+        {
+          "n": 1,
+          "p": 0.20503216785166148,
+          "observed": 0.0
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        }
+      ],
+      "confidence": {
+        "ece": 0.045123097938096,
+        "bins": [
+          {
+            "n": 2198,
+            "p": 0.05039896185860912,
+            "observed": 0.09099181073703366
+          },
+          {
+            "n": 695,
+            "p": 0.08224731121823343,
+            "observed": 0.1410071942446043
+          },
+          {
+            "n": 24,
+            "p": 0.14845317280504636,
+            "observed": 0.08333333333333333
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          }
+        ]
+      }
+    }
+  },
+  "nl": {
+    "raw": {
+      "n": 2943,
+      "accuracy": 0.08834522595990486,
+      "auroc": 0.7252446823386577,
+      "macro_f1": 0.009606851681534368,
+      "nll": 3.7352873971174914,
+      "brier": 0.9661771904587264,
+      "ece": 0.008738006624175244,
+      "bins": [
+        {
+          "n": 1200,
+          "p": 0.051853081112354746,
+          "observed": 0.05583333333333333
+        },
+        {
+          "n": 1606,
+          "p": 0.09476515110478374,
+          "observed": 0.10149439601494396
+        },
+        {
+          "n": 136,
+          "p": 0.14762096587451573,
+          "observed": 0.22058823529411764
+        },
+        {
+          "n": 1,
+          "p": 0.20893486299027547,
+          "observed": 0.0
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        }
+      ],
+      "confidence": {
+        "ece": 0.008738006624175242,
+        "bins": [
+          {
+            "n": 1200,
+            "p": 0.05185308111235475,
+            "observed": 0.05583333333333333
+          },
+          {
+            "n": 1606,
+            "p": 0.09476515110478374,
+            "observed": 0.10149439601494396
+          },
+          {
+            "n": 136,
+            "p": 0.14762096587451573,
+            "observed": 0.22058823529411764
+          },
+          {
+            "n": 1,
+            "p": 0.20893486299027547,
+            "observed": 0.0
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          }
+        ]
+      }
+    },
+    "calibrated": {
+      "n": 2943,
+      "accuracy": 0.08834522595990486,
+      "auroc": 0.7248059171862775,
+      "macro_f1": 0.009606851681534368,
+      "nll": 3.768291529192246,
+      "brier": 0.9689478016624303,
+      "ece": 0.02360561727395924,
+      "bins": [
+        {
+          "n": 551,
+          "p": 0.05732021776908484,
+          "observed": 0.038112522686025406
+        },
+        {
+          "n": 1453,
+          "p": 0.09740149351946033,
+          "observed": 0.060564349621472814
+        },
+        {
+          "n": 855,
+          "p": 0.16112259059229522,
+          "observed": 0.1567251461988304
+        },
+        {
+          "n": 81,
+          "p": 0.21951405867519266,
+          "observed": 0.20987654320987653
+        },
+        {
+          "n": 3,
+          "p": 0.2743559512058052,
+          "observed": 0.0
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        }
+      ],
+      "confidence": {
+        "ece": 0.029155222209007885,
+        "bins": [
+          {
+            "n": 886,
+            "p": 0.052656321482906894,
+            "observed": 0.056433408577878104
+          },
+          {
+            "n": 1370,
+            "p": 0.09799309203924271,
+            "observed": 0.05766423357664233
+          },
+          {
+            "n": 645,
+            "p": 0.1567578527807729,
+            "observed": 0.1937984496124031
+          },
+          {
+            "n": 41,
+            "p": 0.22068133421753058,
+            "observed": 0.14634146341463414
+          },
+          {
+            "n": 1,
+            "p": 0.2676640418829601,
+            "observed": 0.0
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          }
+        ]
+      }
+    }
+  },
+  "non-en": {
+    "raw": {
+      "n": 29231,
+      "accuracy": 0.08911771749170401,
+      "auroc": 0.7248087433899438,
+      "macro_f1": 0.011477868320905013,
+      "nll": 3.7411474993339238,
+      "brier": 0.9660099412156876,
+      "ece": 0.017639789120176077,
+      "bins": [
+        {
+          "n": 15876,
+          "p": 0.05155250135679291,
+          "observed": 0.06046863189720333
+        },
+        {
+          "n": 12166,
+          "p": 0.08963560496815356,
+          "observed": 0.11729409830675654
+        },
+        {
+          "n": 1160,
+          "p": 0.15227812171314808,
+          "observed": 0.18362068965517242
+        },
+        {
+          "n": 29,
+          "p": 0.21467512214204384,
+          "observed": 0.1724137931034483
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        }
+      ],
+      "confidence": {
+        "ece": 0.017639789120176077,
+        "bins": [
+          {
+            "n": 15876,
+            "p": 0.05155250135679291,
+            "observed": 0.06046863189720333
+          },
+          {
+            "n": 12166,
+            "p": 0.08963560496815356,
+            "observed": 0.11729409830675654
+          },
+          {
+            "n": 1160,
+            "p": 0.15227812171314808,
+            "observed": 0.18362068965517242
+          },
+          {
+            "n": 29,
+            "p": 0.21467512214204384,
+            "observed": 0.1724137931034483
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          }
+        ]
+      }
+    },
+    "calibrated": {
+      "n": 29231,
+      "accuracy": 0.08911771749170401,
+      "auroc": 0.7246339394975913,
+      "macro_f1": 0.011477868320905013,
+      "nll": 3.757571685327749,
+      "brier": 0.966675049382331,
+      "ece": 0.010171538012589122,
+      "bins": [
+        {
+          "n": 7649,
+          "p": 0.05657540970842157,
+          "observed": 0.05190220943914237
+        },
+        {
+          "n": 15785,
+          "p": 0.09395557846777096,
+          "observed": 0.0808362369337979
+        },
+        {
+          "n": 4835,
+          "p": 0.15861609843332986,
+          "observed": 0.1563598759048604
+        },
+        {
+          "n": 914,
+          "p": 0.22244772142522642,
+          "observed": 0.1838074398249453
+        },
+        {
+          "n": 46,
+          "p": 0.28151453307288304,
+          "observed": 0.13043478260869565
+        },
+        {
+          "n": 2,
+          "p": 0.3428045783239819,
+          "observed": 1.0
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        }
+      ],
+      "confidence": {
+        "ece": 0.008186579656732449,
+        "bins": [
+          {
+            "n": 11859,
+            "p": 0.05192028757499223,
+            "observed": 0.058942575259296734
+          },
+          {
+            "n": 13343,
+            "p": 0.09361968199059895,
+            "observed": 0.08911039496365135
+          },
+          {
+            "n": 3451,
+            "p": 0.15805482398709655,
+            "observed": 0.17791944363952478
+          },
+          {
+            "n": 555,
+            "p": 0.22059748290975362,
+            "observed": 0.17657657657657658
+          },
+          {
+            "n": 22,
+            "p": 0.2822312778296626,
+            "observed": 0.18181818181818182
+          },
+          {
+            "n": 1,
+            "p": 0.3363100504783741,
+            "observed": 1.0
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          }
+        ]
+      }
+    }
+  },
+  "pl": {
+    "raw": {
+      "n": 2898,
+      "accuracy": 0.08074534161490683,
+      "auroc": 0.7062089537125048,
+      "macro_f1": 0.006394607388267496,
+      "nll": 3.815085220364553,
+      "brier": 0.9715982453931966,
+      "ece": 0.002751905742947522,
+      "bins": [
+        {
+          "n": 824,
+          "p": 0.05219896051384765,
+          "observed": 0.05218446601941747
+        },
+        {
+          "n": 2066,
+          "p": 0.0891335299859741,
+          "observed": 0.09244917715392062
+        },
+        {
+          "n": 8,
+          "p": 0.13911904133424147,
+          "observed": 0.0
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        }
+      ],
+      "confidence": {
+        "ece": 0.002751905742947522,
+        "bins": [
+          {
+            "n": 824,
+            "p": 0.05219896051384765,
+            "observed": 0.05218446601941747
+          },
+          {
+            "n": 2066,
+            "p": 0.0891335299859741,
+            "observed": 0.09244917715392062
+          },
+          {
+            "n": 8,
+            "p": 0.13911904133424144,
+            "observed": 0.0
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          }
+        ]
+      }
+    },
+    "calibrated": {
+      "n": 2898,
+      "accuracy": 0.08074534161490683,
+      "auroc": 0.7052450336831149,
+      "macro_f1": 0.006394607388267496,
+      "nll": 3.8684364447812416,
+      "brier": 0.976738816473857,
+      "ece": 0.030380610066259767,
+      "bins": [
+        {
+          "n": 365,
+          "p": 0.056723053870348324,
+          "observed": 0.04657534246575343
+        },
+        {
+          "n": 1777,
+          "p": 0.10552606269063737,
+          "observed": 0.08441193021947102
+        },
+        {
+          "n": 753,
+          "p": 0.15030089778363823,
+          "observed": 0.08897742363877822
+        },
+        {
+          "n": 3,
+          "p": 0.2142346256671539,
+          "observed": 0.0
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        }
+      ],
+      "confidence": {
+        "ece": 0.017111939614994867,
+        "bins": [
+          {
+            "n": 578,
+            "p": 0.05219358906691803,
+            "observed": 0.05190311418685121
+          },
+          {
+            "n": 1972,
+            "p": 0.10245570772501128,
+            "observed": 0.08924949290060852
+          },
+          {
+            "n": 347,
+            "p": 0.14747827635570934,
+            "observed": 0.08069164265129683
+          },
+          {
+            "n": 1,
+            "p": 0.2048889944231342,
+            "observed": 0.0
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          }
+        ]
+      }
+    }
+  },
+  "pt": {
+    "raw": {
+      "n": 2912,
+      "accuracy": 0.10508241758241758,
+      "auroc": 0.765719026663293,
+      "macro_f1": 0.013934891807707534,
+      "nll": 3.6419550169854364,
+      "brier": 0.9612256629791986,
+      "ece": 0.04219086580568849,
+      "bins": [
+        {
+          "n": 2104,
+          "p": 0.052635483648664945,
+          "observed": 0.07034220532319392
+        },
+        {
+          "n": 755,
+          "p": 0.08556398571857927,
+          "observed": 0.1880794701986755
+        },
+        {
+          "n": 53,
+          "p": 0.14706286716069283,
+          "observed": 0.3018867924528302
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        }
+      ],
+      "confidence": {
+        "ece": 0.04219086580568849,
+        "bins": [
+          {
+            "n": 2104,
+            "p": 0.052635483648664945,
+            "observed": 0.07034220532319392
+          },
+          {
+            "n": 755,
+            "p": 0.08556398571857927,
+            "observed": 0.1880794701986755
+          },
+          {
+            "n": 53,
+            "p": 0.14706286716069283,
+            "observed": 0.3018867924528302
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          }
+        ]
+      }
+    },
+    "calibrated": {
+      "n": 2912,
+      "accuracy": 0.10508241758241758,
+      "auroc": 0.7666306567585539,
+      "macro_f1": 0.013934891807707534,
+      "nll": 3.593156221698323,
+      "brier": 0.9572317911756745,
+      "ece": 0.023608797268807505,
+      "bins": [
+        {
+          "n": 832,
+          "p": 0.05880907799688081,
+          "observed": 0.04927884615384615
+        },
+        {
+          "n": 1799,
+          "p": 0.0872760079247819,
+          "observed": 0.1056142301278488
+        },
+        {
+          "n": 230,
+          "p": 0.15707681947040378,
+          "observed": 0.2608695652173913
+        },
+        {
+          "n": 51,
+          "p": 0.21653193160317405,
+          "observed": 0.29411764705882354
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        }
+      ],
+      "confidence": {
+        "ece": 0.03000189704779096,
+        "bins": [
+          {
+            "n": 1502,
+            "p": 0.0543113002910812,
+            "observed": 0.05992010652463382
+          },
+          {
+            "n": 1223,
+            "p": 0.0867084060807206,
+            "observed": 0.13409648405560098
+          },
+          {
+            "n": 165,
+            "p": 0.15920192703459451,
+            "observed": 0.26666666666666666
+          },
+          {
+            "n": 22,
+            "p": 0.2157365528272444,
+            "observed": 0.36363636363636365
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          }
+        ]
+      }
+    }
+  },
+  "zh": {
+    "raw": {
+      "n": 2920,
+      "accuracy": 0.08493150684931507,
+      "auroc": 0.7254224963503185,
+      "macro_f1": 0.007163437266582904,
+      "nll": 3.731814633577842,
+      "brier": 0.9627815742024602,
+      "ece": 0.046000835192047035,
+      "bins": [
+        {
+          "n": 1988,
+          "p": 0.048106998707481904,
+          "observed": 0.03169014084507042
+        },
+        {
+          "n": 914,
+          "p": 0.08834258236059246,
+          "observed": 0.19693654266958424
+        },
+        {
+          "n": 18,
+          "p": 0.1427307995619545,
+          "observed": 0.2777777777777778
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        }
+      ],
+      "confidence": {
+        "ece": 0.04600083519204705,
+        "bins": [
+          {
+            "n": 1988,
+            "p": 0.04810699870748192,
+            "observed": 0.03169014084507042
+          },
+          {
+            "n": 914,
+            "p": 0.08834258236059245,
+            "observed": 0.19693654266958424
+          },
+          {
+            "n": 18,
+            "p": 0.1427307995619545,
+            "observed": 0.2777777777777778
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          }
+        ]
+      }
+    },
+    "calibrated": {
+      "n": 2920,
+      "accuracy": 0.08493150684931507,
+      "auroc": 0.7263994123138185,
+      "macro_f1": 0.007163437266582904,
+      "nll": 3.7285773858889706,
+      "brier": 0.9589427045009776,
+      "ece": 0.05785038124809366,
+      "bins": [
+        {
+          "n": 1313,
+          "p": 0.05376660861900564,
+          "observed": 0.037319116527037316
+        },
+        {
+          "n": 1267,
+          "p": 0.09274285840066072,
+          "observed": 0.04656669297553275
+        },
+        {
+          "n": 329,
+          "p": 0.15670383596718337,
+          "observed": 0.42249240121580545
+        },
+        {
+          "n": 11,
+          "p": 0.21617423338593422,
+          "observed": 0.09090909090909091
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        },
+        {
+          "n": 0,
+          "p": null,
+          "observed": null
+        }
+      ],
+      "confidence": {
+        "ece": 0.03700476612776853,
+        "bins": [
+          {
+            "n": 1683,
+            "p": 0.04805769072450296,
+            "observed": 0.033273915626856804
+          },
+          {
+            "n": 1029,
+            "p": 0.09292139964810991,
+            "observed": 0.08454810495626822
+          },
+          {
+            "n": 204,
+            "p": 0.15351662337148267,
+            "observed": 0.5147058823529411
+          },
+          {
+            "n": 4,
+            "p": 0.2185236334057464,
+            "observed": 0.0
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          },
+          {
+            "n": 0,
+            "p": null,
+            "observed": null
+          }
+        ]
+      }
+    }
+  }
+}

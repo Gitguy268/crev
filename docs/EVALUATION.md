@@ -2,7 +2,7 @@
 
 All comparisons use source IDs selected independently of predictions. Run tests/check_panel.py and tests/check_stress.py with PYTHONPATH=src:scripts. The private validation fixture has 851 groups. The separate calibration set has 1964 groups and 3164 decisions. The full test set has 40300 groups with 50286 clean decisions. Ten non-English languages are represented separately.
 
-Use scripts/submit_student.py with a config stem and the --launch flag. Collect each exact version with scripts/collect_student.py before the next submission. The 0.5B sequence after training is calibration-05b, test-05b, openjev-08b, openjev-2b. Each export must use the chosen EMA and the same temperatures. An interrupted or partial prediction file does not establish a result.
+Use scripts/submit_student.py with a config stem and the --launch flag. Collect each exact version with scripts/collect_student.py before the next submission. The 0.5B sequence after training is calibration-05b, regions-05b, binding-05b, joined-validation-05b, joined-calibration-05b, joined-test-05b, openjev-08b, openjev-2b. Each export must use the chosen EMA and the same temperatures. An interrupted or partial prediction file does not establish a result.
 
 Temperature is fit by minimizing negative log likelihood over inverse temperatures in [0.05,20] for each primitive. A second temperature calibrates the log odds of the highest probability against observed top-label correctness for choice and score. Do not select candidates using test ECE. Report deterioration even when the calibration objective improved.
 

@@ -1,6 +1,6 @@
 # Veldiq
 
-Private research on single-pass multimodal decisions and visual grounding. The first 0.5B model has completed training and validation. Test comparisons, calibration on unseen data, native exports and release approval are pending. The 1B and 2B tiers have not started.
+Private research on single-pass multimodal decisions and visual grounding. The first 0.5B model [failed the held-out quality gate](docs/RESULTS.md). Moderation AUROC was 0.543 and its NLL rose from 0.325 to 4.058 after calibration. Comparison runs and native exports remain pending. The 1B and 2B tiers have not started.
 
 [Architecture](docs/ARCHITECTURE_DECISION.md) · [Data](docs/DATA.md) · [Training](docs/TRAINING.md) · [Evaluation](docs/EVALUATION.md) · [License audit](LICENSE_AUDIT.md) · [Pinned inputs](licenses.json)
 
@@ -15,7 +15,7 @@ The current checkpoint combines a frozen SmolVLM2 backbone, a decision head, a n
 | Documents | 100% | 65.1% | 100% | 100% | .992 |
 | Streams | 100% | 58.1% | 100% | 100% | .997 |
 
-The perfect columns reflect narrow procedural tasks. The score task counts two to five codes. Localization and presence use numeric controls in rendered layouts, with one present and one absent query per scene. The numbers do not establish performance on natural photographs or real interfaces. The binary documents column includes 34 generated policy questions. Independent moderation evaluation is pending.
+The perfect columns reflect narrow procedural tasks. The score task counts two to five codes. Localization and presence use numeric controls in rendered layouts, with one present and one absent query per scene. The numbers do not establish performance on natural photographs or real interfaces. The binary documents column includes 34 generated policy questions. The independent moderation results are substantially worse.
 
 [Per-source validation results](evals/combined_validation.json) show the remaining gaps. Choice accuracy was 24/220 on multilingual MASSIVE intents, 51/100 on iMet classes, 55/111 on simulated Roboarm movements and 34/60 on generated browser routes. Invoice classification (8/26) and grid direction (14/60) were below uniform chance. Do not rely on this checkpoint for live decisions.
 
