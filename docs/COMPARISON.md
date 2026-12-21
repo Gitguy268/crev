@@ -39,7 +39,34 @@ A positive difference favors Veldiq. The generated scenes and routes reuse train
 
 ## OpenJev 2B
 
-Pending verification.
+[Full metrics](../evals/matched-2B-metrics.json) · [Baseline results](../evals/2B-metrics.json)
+
+| Slice | n | Veldiq accuracy | Baseline accuracy | Difference | Veldiq F1 | Baseline F1 | Veldiq AUROC | Baseline AUROC |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| domain/documents/choice | 4303 | 45.27% | 53.94% | -8.67% | 0.9478 | 0.9679 | 0.5844 | 0.7536 |
+| domain/documents/noul | 9426 | 91.14% | 80.80% | +10.34% | 0.5732 | 0.6637 | 0.5941 | 0.9107 |
+| domain/documents/score | 120 | 100.00% | 96.67% | +3.33% | 1.0000 | 0.9636 | 1.0000 | 0.9967 |
+| domain/general/choice | 560 | 55.36% | 65.54% | -10.18% | 0.7929 | 0.4780 | 0.8924 | 0.9771 |
+| domain/general/noul | 120 | 100.00% | 96.67% | +3.33% | 1.0000 | 0.9666 | 1.0000 | 0.9981 |
+| domain/general/score | 120 | 100.00% | 85.00% | +15.00% | 1.0000 | 0.8488 | 1.0000 | 0.9346 |
+| domain/gui/choice | 360 | 62.22% | 88.06% | -25.83% | 0.7162 | 0.7548 | 0.8666 | 0.9739 |
+| domain/gui/noul | 120 | 100.00% | 95.83% | +4.17% | 1.0000 | 0.9583 | 1.0000 | 0.9986 |
+| domain/gui/score | 120 | 100.00% | 78.33% | +21.67% | 1.0000 | 0.7701 | 1.0000 | 0.9149 |
+| domain/streams/choice | 423 | 58.87% | 64.78% | -5.91% | 0.9409 | 0.9541 | 0.8375 | 0.8860 |
+| domain/streams/noul | 120 | 99.17% | 99.17% | +0.00% | 0.9917 | 0.9917 | 1.0000 | 0.9997 |
+| domain/streams/score | 120 | 99.17% | 82.50% | +16.67% | 0.9916 | 0.8324 | 0.9998 | 0.9590 |
+| source/fincalc/choice | 4000 | 43.73% | 52.28% | -8.55% | 0.2268 | 0.5128 | 0.5531 | 0.7393 |
+| source/imet/choice | 100 | 46.00% | 88.00% | -42.00% | 0.4522 | 0.7692 | 0.9209 | 0.9868 |
+| source/massive/choice | 220 | 10.91% | 68.18% | -57.27% | 0.0103 | 0.6231 | 0.7347 | 0.9741 |
+| source/moderation/noul | 9249 | 90.97% | 80.64% | +10.34% | 0.4925 | 0.6516 | 0.5431 | 0.9080 |
+| source/roboarm/choice | 63 | 52.38% | 33.33% | +19.05% | 0.2292 | 0.1667 | 0.7323 | 0.6271 |
+| source/routes-documents/choice | 63 | 34.92% | 65.08% | -30.16% | 0.1725 | 0.5357 | 0.4710 | 0.7523 |
+| source/routes-documents/noul | 57 | 100.00% | 71.93% | +28.07% | 1.0000 | 0.7039 | 1.0000 | 0.6886 |
+| source/routes-gui/choice | 120 | 62.50% | 64.17% | -1.67% | 0.0179 | 0.0878 | 0.7788 | 0.8162 |
+| source/routes-streams/choice | 120 | 25.83% | 62.50% | -36.67% | 0.1026 | 0.5384 | 0.5044 | 0.8975 |
+| source/scenes/choice | 960 | 78.23% | 76.67% | +1.56% | 0.9875 | 0.7718 | 0.9612 | 0.9495 |
+| source/scenes/noul | 480 | 99.79% | 97.29% | +2.50% | 0.9979 | 0.9729 | 1.0000 | 0.9991 |
+| source/scenes/score | 480 | 99.79% | 85.62% | +14.17% | 0.9980 | 0.8563 | 1.0000 | 0.9568 |
 
 ## Separate text study
 

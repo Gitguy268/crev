@@ -10,5 +10,6 @@ The original training run used 1,040 reversed targets. It is disqualified. These
 | joined_calibration | calibration | 60 | 60.00% | 40.00% | 56.45% |
 | joined_test | test | 120 | 54.17% | 45.83% | 56.50% |
 | 0.8B | test | 120 | 57.50% | 42.50% | 56.50% |
+| 2B | test | 120 | 48.33% | 51.67% | 65.72% |
 
 [Detailed corrected metrics](../evals/motion_corrected.json) include stress and reorder results. The historical aggregates for choice, any affected domain and any pooled language metrics that include motion are superseded. Only motion labels were changed. Per-language MASSIVE, Civil Comments, text-only routing, numeric grounding and all non-choice metrics are unaffected.
