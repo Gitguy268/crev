@@ -25,3 +25,9 @@ https://github.com/openai/moderation-api-release
 
 Roboto Regular from Google Fonts, Apache 2.0
 https://github.com/googlefonts/roboto-2
+
+intfloat/multilingual-e5-small, MIT
+https://huggingface.co/intfloat/multilingual-e5-small/tree/614241f622f53c4eeff9890bdc4f31cfecc418b3
+
+datasets/google/civil_comments, CC0-1.0
+https://huggingface.co/datasets/google/civil_comments/tree/f2970eb3a55777454c94069077cc8d9b5866312d

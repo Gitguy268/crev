@@ -230,5 +230,21 @@
     "role": "runtime",
     "url": "https://github.com/python/cpython/blob/v3.13.16/LICENSE",
     "evidence": "Kaggle preinstalled interpreter. PSF section 2 grants royalty-free commercial use with notice retention. No redistribution."
+  },
+  {
+    "name": "intfloat/multilingual-e5-small",
+    "url": "https://huggingface.co/intfloat/multilingual-e5-small/tree/614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "spdx": "MIT",
+    "role": "base",
+    "evidence": "The author marks the complete multilingual E5 small encoder MIT. Use only its safetensors, configuration and tokenizer with remote code disabled."
+  },
+  {
+    "name": "datasets/google/civil_comments",
+    "url": "https://huggingface.co/datasets/google/civil_comments/tree/f2970eb3a55777454c94069077cc8d9b5866312d",
+    "revision": "f2970eb3a55777454c94069077cc8d9b5866312d",
+    "spdx": "CC0-1.0",
+    "role": "train/eval",
+    "evidence": "Google publishes Civil Comments as CC0. Public domain dedication permits commercial adaptation. Only raw comments and annotation fractions for supervised training and independent evaluation. Keep texts private."
   }
 ]

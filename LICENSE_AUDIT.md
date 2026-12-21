@@ -42,8 +42,13 @@ Preinstalled packages reported by the two T4 jobs. Versions checked against PyPI
 
 * [Python 3.13.16](https://github.com/python/cpython/blob/v3.13.16/LICENSE) · runtime · PSF-2.0. Kaggle preinstalled interpreter. PSF section 2 grants royalty-free commercial use with notice retention. No redistribution. Challenge also confirmed Pillow 13.0.0 as audited above.
 
+* [intfloat/multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small/tree/614241f622f53c4eeff9890bdc4f31cfecc418b3) · base · MIT. The author marks the complete multilingual E5 small encoder MIT. Use only its safetensors, configuration and tokenizer with remote code disabled.
+
+* [datasets/google/civil_comments](https://huggingface.co/datasets/google/civil_comments/tree/f2970eb3a55777454c94069077cc8d9b5866312d) · train/eval · CC0-1.0. Google publishes Civil Comments as CC0. Public domain dedication permits commercial adaptation. Only raw comments and annotation fractions for supervised training and independent evaluation. Keep texts private.
+
 ## Exclusions
 
 * [AI2 GUI data](https://huggingface.co/datasets/allenai/MolmoPoint-GUISyn/tree/24bb3e990bb1e48796d80ade9dbc858dda695e75) has conflicting Apache metadata and ODC-BY terms in the card, plus third party terms.
 * [Decision Index](https://huggingface.co/spaces/multimodalart/jev-decision-index/tree/bc93d1d519daa7151ea620382197a748a0c63481) lacks a blanket license for benchmark redistribution. Review individual task sources. No leaderboard assets copied.
 * No LFM weights, CC BY-NC OpenJev fork, unlicensed scripts or benchmark test rows in training.
+* [Aegis 2.0](https://huggingface.co/datasets/nvidia/Aegis-AI-Content-Safety-Dataset-2.0/tree/d86bb8bedff51d25ac834ab7838f1cc61acb7a2c) includes mixed upstream material and synthetic outputs from teachers outside this project's allowlist. Excluded from ingestion.
