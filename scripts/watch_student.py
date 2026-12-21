@@ -11,6 +11,23 @@ from matched import matched
 from score_choice_study import run as score_choice
 
 
+def advance_corrected(p):
+    student=p["student_v2"]
+    if student["overfit"]=="PENDING":
+        submit("v2-sanity-05b",True)
+    elif student["overfit"]!="PASS":
+        return False
+    elif student["training"]=="PENDING":
+        submit("v2-start-05b",True)
+    elif student["training"]=="PAUSED" and student["last_training"].startswith("lucasvandeweerd/veldiq-v2-start-05b/"):
+        submit("v2-train-05b",True)
+    elif student["training"]=="COMPLETE" and student["resume"]=="PASS" and "route" not in student:
+        submit("v2-route-05b",True)
+    else:
+        return False
+    return True
+
+
 def advance():
     preflight(200_000_000)
     p = read("state/progress.json")
@@ -33,7 +50,7 @@ def advance():
                   ("joined_calibration","joined-calibration-05b"),("joined_test","joined-test-05b"),
                   ("0.8B","openjev-08b"),("text","text-05b"),
                   ("text_calibration","text-calibration-05b"),("text_test","text-test-05b"),
-                  ("2B","openjev-2b"),("route","route-05b")]
+                  ("2B","openjev-2b")]
         for key,recipe in sequence:
             if key not in student:
                 submit(recipe,True)
@@ -52,7 +69,7 @@ def advance():
                     score_choice()
                 if key in ("0.8B","2B") and f"evals/matched-{key}-metrics.json" not in p["artifacts"]:
                     matched(key)
-        return False
+        return advance_corrected(read("state/progress.json"))
     else:
         return False
     return True

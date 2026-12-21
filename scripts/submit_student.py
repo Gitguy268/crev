@@ -59,6 +59,17 @@ def submit(name, launch):
     assert p["gates"][:2] == ["PASS", "PASS"] and p["phase"] == 2
     recipe = read(f"configs/{name}.json")
     config = recipe["config"]
+    corrected=config.get("corrected",False)
+    student=p["student_v2" if corrected else "student"]
+    if launch and p["metrics"].get("motion_audit",{}).get("student_v1")=="QUARANTINED":
+        assert corrected or config.get("baseline") or config.get("text_eval") or config.get("text"), "Rejected v1 decision labels"
+    if corrected:
+        assert name.startswith("v2-") and p["metrics"]["motion_audit"]["status"]=="CORRECTED"
+        packs=[config["split"]] if "split" in config else ["student"]+(["validation"] if "validation" in config else [])
+        for pack in packs:
+            file="inputs" if pack=="student" else pack
+            key="validation" if pack=="validation" and "split" not in config else "manifest"
+            assert config[key]==p["artifacts"][f"datasets/{pack}-v2/{file}.json"]["sha256"]
     parent = None
     if config.get("text_eval"):
         split=config["text_eval"]
@@ -66,8 +77,8 @@ def submit(name, launch):
         assert config["encoder"]==read("configs/text-05b.json")["config"]["encoder"]
         assert config["manifest"]==p["artifacts"][f"datasets/text-{split}-v1/text.json"]["sha256"]
         if launch:
-            assert p["student"]["text"]=="COMPLETE" and "text_"+split not in p["student"]
-            branch=p["student"]["text_branch"]
+            assert student["text"]=="COMPLETE" and "text_"+split not in student
+            branch=student["text_branch"]
             sha=p["artifacts"][branch["best"]]["sha256"]
             assert hashlib.sha256((ROOT/branch["best"]).read_bytes()).hexdigest()==sha
             ref,=[k for k,v in p["metrics"].items() if isinstance(v,dict) and v.get("best_sha256")==sha]
@@ -75,19 +86,19 @@ def submit(name, launch):
             assert min(result["en"],result["non_en"])>.2
             parent=dict(ref=ref,sha256=sha)
             if split=="test":
-                assert p["student"]["text_calibration"]=="COMPLETE"
-                assert p["metrics"][p["student"]["text_calibration_ref"]]["parent"]==parent
+                assert student["text_calibration"]=="COMPLETE"
+                assert p["metrics"][student["text_calibration_ref"]]["parent"]==parent
                 path="evals/text_calibration-metrics.json"
                 assert hashlib.sha256((ROOT/path).read_bytes()).hexdigest()==p["artifacts"][path]["sha256"]
     elif config.get("text"):
         assert config["encoder"] in [[r["name"],r["revision"]] for r in read("licenses.json")
                                      if r["role"]=="base" and r["spdx"]=="MIT"]
-        assert p["student"]["training"]=="COMPLETE" and p["student"]["resume"]=="PASS"
+        assert student["training"]=="COMPLETE" and student["resume"]=="PASS"
         if launch:
-            assert p["student"].get("text") in (None,"PAUSED")
+            assert student.get("text") in (None,"PAUSED")
             assert config["manifest"]==p["artifacts"]["datasets/text-fit-v1/text.json"]["sha256"]
-            if p["student"].get("text")=="PAUSED":
-                branch=p["student"]["text_branch"]
+            if student.get("text")=="PAUSED":
+                branch=student["text_branch"]
                 ref=branch["last_training"]
                 data=p["metrics"][ref]
                 assert ref.rsplit("/",1)[0]!="lucasvandeweerd/veldiq-"+name
@@ -97,52 +108,52 @@ def submit(name, launch):
         previous = recipe["resume"]
         assert read(f"configs/{previous}.json")["config"] == config
         if launch:
-            assert p["student"]["training"] == "PAUSED"
-            ref = p["student"]["last_training"]
+            assert student["training"] == "PAUSED"
+            ref = student["last_training"]
             assert ref.rsplit("/", 1)[0] == "lucasvandeweerd/veldiq-" + previous
             data = p["metrics"][ref]
             parent = dict(step=data["step"], sha256=data["checkpoint"], ref=ref)
-            path = ROOT / p["student"]["checkpoint"]
+            path = ROOT / student["checkpoint"]
             assert hashlib.sha256(path.read_bytes()).hexdigest() == parent["sha256"]
     if "baseline" in config:
         assert config["baseline"] in ("0.8B","2B") and config["split"] == "test"
         if launch:
-            assert "COMPLETE" in [p["student"].get("test"),p["student"].get("joined_test")]
+            assert "COMPLETE" in [student.get("test"),student.get("joined_test")]
     elif launch and "split" in config:
-        assert p["student"]["training"] == "COMPLETE" and p["student"]["resume"] == "PASS"
-        best = p["student"]["best"]
+        assert student["training"] == "COMPLETE" and student["resume"] == "PASS"
+        best = student["best"]
         digest = hashlib.sha256((ROOT / best).read_bytes()).hexdigest()
         assert digest == p["artifacts"][best]["sha256"]
         refs = [key for key,v in p["metrics"].items() if isinstance(v,dict) and v.get("best_sha256") == digest]
         ref, = refs
         parent = dict(ref=ref,sha256=digest)
         if config.get("joined"):
-            assert p["student"]["binding"] == "COMPLETE"
+            assert student["binding"] == "COMPLETE"
             for branch in ("region_branch","binding_branch"):
-                part = p["student"][branch]
+                part = student[branch]
                 digest = p["artifacts"][part["best"]]["sha256"]
                 assert hashlib.sha256((ROOT/part["best"]).read_bytes()).hexdigest()==digest
                 parent[branch]=dict(ref=part["last_training"],sha256=digest)
             if config["split"]!="validation":
-                assert p["student"].get("joined_validation")=="COMPLETE"
-                assert p["metrics"][p["student"]["joined_validation_ref"]]["parent"]==parent
+                assert student.get("joined_validation")=="COMPLETE"
+                assert p["metrics"][student["joined_validation_ref"]]["parent"]==parent
     elif config.get("binding"):
         if launch:
-            assert p["student"]["regions"]=="COMPLETE"
-            det=p["student"]["region_branch"]
+            assert student["regions"]=="COMPLETE"
+            det=student["region_branch"]
             digest=p["artifacts"][det["best"]]["sha256"]
             assert hashlib.sha256((ROOT / det["best"]).read_bytes()).hexdigest()==digest
             parent=dict(ref=det["last_training"],sha256=digest)
     elif config.get("regions"):
-        assert p["student"]["training"] == "COMPLETE" and p["student"]["resume"] == "PASS"
+        assert student["training"] == "COMPLETE" and student["resume"] == "PASS"
     elif config.get("route"):
-        assert p["student"]["training"]=="COMPLETE" and p["student"]["resume"]=="PASS"
         if launch:
-            assert "route" not in p["student"]
+            assert student["training"]=="COMPLETE" and student["resume"]=="PASS"
+            assert "route" not in student
     elif launch and not config.get("text") and not config.get("text_eval") and not config["sanity"]:
-        assert p["student"]["overfit"] == "PASS"
+        assert student["overfit"] == "PASS"
         if not parent:
-            assert p["student"]["training"] == "PENDING"
+            assert student["training"] == "PENDING"
     folder = ROOT / "state" / name
     preflight()
     folder.mkdir(exist_ok=True)
@@ -162,8 +173,8 @@ def submit(name, launch):
         metadata["dataset_sources"] = ["lucasvandeweerd/veldiq-" + config["split"] + "-v1"]
         if config["split"] == "test" and launch and "baseline" not in config:
             calibration="joined_calibration" if config.get("joined") else "calibration"
-            assert p["student"].get(calibration) == "COMPLETE"
-            assert p["metrics"][p["student"][calibration+"_ref"]]["parent"] == parent
+            assert student.get(calibration) == "COMPLETE"
+            assert p["metrics"][student[calibration+"_ref"]]["parent"] == parent
     elif config.get("text_eval"):
         metadata["dataset_sources"]=["lucasvandeweerd/veldiq-text-"+config["text_eval"]+"-v1"]
     elif config.get("text"):
@@ -172,6 +183,8 @@ def submit(name, launch):
         metadata["dataset_sources"] = ["lucasvandeweerd/veldiq-regions-v1"]
     elif config.get("binding") or config.get("route") or (not config["sanity"] and not recipe.get("pause")):
         metadata["dataset_sources"].append("lucasvandeweerd/veldiq-validation-v1")
+    if corrected:
+        metadata["dataset_sources"]=[ref.removesuffix("-v1")+"-v2" for ref in metadata["dataset_sources"]]
     stop_s = recipe.get("stop_s", config["stop_s"])
     assert 0 < stop_s <= 39000 and stop_s+120 <= recipe["limit_s"] <= 39500
     source = bundle(config, stop_s, parent, recipe.get("pause"))
@@ -209,9 +222,9 @@ def submit(name, launch):
     ref = slug + "/" + match[1]
     p["active_kaggle_runs"].append(ref)
     p["kaggle_runs"][ref] = "SUBMITTED"
-    p["student"]["dataset"] = metadata["dataset_sources"][0]
+    student["dataset"] = metadata["dataset_sources"][0]
     key=job_key(config)
-    p["student"][key] = "SUBMITTED"
+    student[key] = "SUBMITTED"
     write("state/quota_ledger.json",ledger)
     record(p, ["state/quota_ledger.json",f"configs/{name}.json",f"state/{name}/student.py"])
     print(ref, flush=True)

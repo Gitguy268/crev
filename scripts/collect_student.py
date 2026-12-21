@@ -21,6 +21,7 @@ def collect_scores(p, ledger, job, ref, config, name, v):
     import gzip
     from collections import Counter
     from calibrate import fit
+    student=p["student_v2" if config.get("corrected") else "student"]
     split = config["split"]
     folder = Path("evals") / f"{name}-v{v}"
     preflight(1_500_000_000)
@@ -34,7 +35,7 @@ def collect_scores(p, ledger, job, ref, config, name, v):
     assert data["split"] == split and data["manifest"] == config["manifest"]
     assert 0 < data["seconds"] < job["limit_s"]
     if "baseline" not in config:
-        assert data["parent"]["sha256"] == p["artifacts"][p["student"]["best"]]["sha256"]
+        assert data["parent"]["sha256"] == p["artifacts"][student["best"]]["sha256"]
         assert data["parameters"] == config.get("parameters",460994498)
     else:
         assert data["parameters"] > 0 and not data["parent"]
@@ -79,8 +80,8 @@ def collect_scores(p, ledger, job, ref, config, name, v):
     split = config.get("baseline",split)
     if config.get("joined"):
         split="joined_"+split
-    p["student"][split] = "COMPLETE" if complete else "PARTIAL"
-    p["student"][split+"_ref"] = ref
+    student[split] = "COMPLETE" if complete else "PARTIAL"
+    student[split+"_ref"] = ref
     p["metrics"][ref] = data
     p["active_kaggle_runs"].remove(ref)
     job.update(actual_gpu_h=data["seconds"]/3600,
@@ -103,6 +104,7 @@ def collect():
     job, = [r for r in ledger["runs"] if r["kernel"] == slug and r["version"] == int(v)]
     recipe = read(f"configs/{name}.json")
     config = recipe["config"]
+    student=p["student_v2" if config.get("corrected") else "student"]
     status = re.search(r"KernelWorkerStatus\.([A-Z_]+)", command("kaggle","kernels","status",ref))[1]
     print(ref, status, flush=True)
     job.update(observed=datetime.datetime.now(datetime.UTC).isoformat(), status=status)
@@ -114,7 +116,7 @@ def collect():
     write("state/quota_ledger.json", ledger)
     key=job_key(config)
     p["kaggle_runs"][ref] = status
-    p["student"][key] = status if status != "COMPLETE" else "VERIFYING"
+    student[key] = status if status != "COMPLETE" else "VERIFYING"
     record(p, ["state/quota_ledger.json"])
     if status in {"QUEUED","RUNNING","SUBMITTED","STARTING"}:
         return
@@ -139,27 +141,27 @@ def collect():
     with (ROOT / ckpt).open("rb") as f:
         assert hashlib.file_digest(f, "sha256").hexdigest() == data["checkpoint"]
     assert data["start_step"] < data["step"] <= data["steps"]
-    branch = p["student"]
+    branch = student
     if config.get("binding"):
-        assert data["parent"]["sha256"] == p["artifacts"][p["student"]["region_branch"]["best"]]["sha256"]
+        assert data["parent"]["sha256"] == p["artifacts"][student["region_branch"]["best"]]["sha256"]
         assert data["manifest"]==config["manifest"] and data["steps"]*config["batch"]==21000*config["epochs"]
-        branch=p["student"].setdefault("binding_branch",{})
+        branch=student.setdefault("binding_branch",{})
     elif config.get("route"):
         assert data["manifest"]==config["manifest"] and data["samples"]==2183
         assert data["steps"]*config["batch"]==2183*config["epochs"]
-        branch=p["student"].setdefault("route_branch",{})
+        branch=student.setdefault("route_branch",{})
     elif config.get("text"):
         import math
         assert data["manifest"]==config["manifest"]
         assert data["steps"]==math.ceil(267669/config["batch"])*config["epochs"]
-        branch=p["student"].setdefault("text_branch",{})
+        branch=student.setdefault("text_branch",{})
         if data["start_step"]:
             assert data["parent"]["ref"]==branch["last_training"]
             assert data["start_step"]==p["metrics"][branch["last_training"]]["step"]
     elif config.get("regions"):
         assert data["manifest"] == config["manifest"]
         assert data["steps"]*config["batch"] == 5200*config["epochs"]
-        branch = p["student"].setdefault("region_branch",{})
+        branch = student.setdefault("region_branch",{})
     else:
         assert data["samples"] == (2 if config["sanity"] else 8160)
         assert data["steps"] * config["batch"] == data["samples"] * config["epochs"]
@@ -181,25 +183,25 @@ def collect():
     p["metrics"][ref] = data
     p["active_kaggle_runs"].remove(ref)
     if config.get("regions") or config.get("binding") or config.get("text") or config.get("route"):
-        p["student"][key] = "COMPLETE" if data["step"] == data["steps"] else "PAUSED"
+        student[key] = "COMPLETE" if data["step"] == data["steps"] else "PAUSED"
         branch.update(checkpoint=str(ckpt),last_training=ref)
     elif config["sanity"]:
         passed = data.get("overfit") and data["step"] == data["steps"] and data["restore"] == 50
         passed = passed and data["replay_max_abs"] <= 1e-6 and data["losses"][-1][1] < .03
-        p["student"][key] = "PASS" if passed else "FAILED"
+        student[key] = "PASS" if passed else "FAILED"
         if not passed:
             incident(ref, "Overfit or checkpoint replay missed the threshold. Full training blocked.")
     else:
-        p["student"][key] = "COMPLETE" if data["step"] == data["steps"] else "PAUSED"
+        student[key] = "COMPLETE" if data["step"] == data["steps"] else "PAUSED"
         if "resume" in recipe:
-            previous = p["student"]["last_training"]
+            previous = student["last_training"]
             parent = p["metrics"][previous]
             assert data["parent"] == dict(sha256=parent["checkpoint"],step=parent["step"],ref=previous)
             assert data["start_step"] == parent["step"]
-            p["student"]["resume"] = "PASS"
-        p["student"].update(checkpoint=str(ckpt),last_training=ref)
+            student["resume"] = "PASS"
+        student.update(checkpoint=str(ckpt),last_training=ref)
     record(p, files)
-    print(p["student"], data["losses"][-3:])
+    print(student, data["losses"][-3:])
 
 
 if __name__ == "__main__":
